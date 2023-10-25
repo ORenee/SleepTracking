@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'dreams/views/dreams_component.dart';
+import 'dreams/views/SleepStatsView.dart';
 import 'dreams/presenter/dreams_presenter.dart';
+import 'dreams/presenter/SleepStatsPresenter.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,6 +54,6 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreen extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
-    return new HomePage(new BasicPresenter(), title: 'Sweet Dreams', key: Key("UNITS"),);
+    return new SleepStats(new BasicPresenter(), title: 'Sleep Stats', key: Key("UNITS"),);
   }
 }
