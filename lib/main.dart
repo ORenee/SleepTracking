@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
                   child: Text('Begin'),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return SplashScreen();
+                      return SleepStatsScreen();
                     }));
                   },
                 )
@@ -46,14 +46,14 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class SplashScreen extends StatefulWidget {
+class SleepStatsScreen extends StatefulWidget {
   @override
-  _SplashScreen createState() => _SplashScreen();
+  _SleepStatsScreen createState() => _SleepStatsScreen();
 }
 
-class _SplashScreen extends State<SplashScreen> {
+class _SleepStatsScreen extends State<SleepStatsScreen> {
   @override
   Widget build(BuildContext context) {
-    return new SleepStats(new BasicPresenter(), title: 'Sleep Stats', key: Key("UNITS"),);
+    return new SleepStatsView(new StatsPresenter(), title: 'Sleep Stats', key: Key("UNITS"),);
   }
 }
