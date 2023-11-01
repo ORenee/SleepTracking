@@ -1,14 +1,13 @@
 {
   "project_info": {
-    "project_number": "1024418120932",
-    "firebase_url": "https://copypasterepeat-ff4a8-default-rtdb.firebaseio.com",
-    "project_id": "copypasterepeat-ff4a8",
-    "storage_bucket": "copypasterepeat-ff4a8.appspot.com"
+    "project_number": "292393671832",
+    "project_id": "copypasterepeat-8d74c",
+    "storage_bucket": "copypasterepeat-8d74c.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1024418120932:android:e79b2782aa355769e098f1",
+        "mobilesdk_app_id": "1:292393671832:android:611f33af62d5fbdd3b44ed",
         "android_client_info": {
           "package_name": "com.example.copypasterepeat"
         }
@@ -16,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDop1345FMoTTduj6WIk9ORsyv5nz71RPg"
+          "current_key": "AIzaSyBbw3bMyEdf_fHl9S70oDVd86asgBY3oBQ"
         }
       ],
       "services": {

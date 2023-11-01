@@ -4,7 +4,8 @@ import 'dreams/views/dreams_component.dart';
 import 'dreams/views/SleepStatsView.dart';
 import 'dreams/presenter/dreams_presenter.dart';
 import 'dreams/presenter/SleepStatsPresenter.dart';
-
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(MyApp());
@@ -13,6 +14,8 @@ void main() {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+
+    Firebase.initializeApp();
     return MaterialApp(
       home: Builder(
         builder: (context) => Scaffold(

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:units/dreams/viewmodel/Database.dart';
+import 'package:units/dreams/viewmodel/SleepData.dart';
 
 import '../views/SleepStatsView.dart';
 import '../viewmodel/dreams_viewmodel.dart';
@@ -15,6 +17,7 @@ class SleepStatsPresenter {
 class StatsPresenter implements SleepStatsPresenter{
   UNITSViewModel _viewModel = UNITSViewModel();
   StatsView _view = StatsView();
+  Database database = Database();
 
   BasicPresenter() {
     this._viewModel = _viewModel;
@@ -37,7 +40,11 @@ class StatsPresenter implements SleepStatsPresenter{
 
   @override
   List<StatsSeries> getStatsData() {
-    //TODO: get data
+    List<SleepData> data = database.getSleepData("reneeolds");
+    print(" ---------------------------------- ");
+    print(data.length);
+    print(" ---------------------------------- ");
+
     charts.Color color = charts.ColorUtil.fromDartColor(Colors.green); //charts.Color.fromHex(code: "4EA217");
     final series = <StatsSeries>[StatsSeries(date: DateTime(2023, 10, 30), timeAsleep: 8, barColor: color),
       StatsSeries(date: DateTime(2023, 10, 31), timeAsleep: 7, barColor: color),

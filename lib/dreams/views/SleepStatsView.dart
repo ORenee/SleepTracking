@@ -34,15 +34,15 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
 
   @override
   Widget build(BuildContext context) {
-    getStatsData();
+    getStatsData(); // populate sleep stats from database
 
     return Scaffold(
       body: ListView(
           children: [
-          StatsChart(
+          StatsChart( // chart for sleep data
             data: statsData,
           ),
-            Container(
+            Container( // sleep journal box
               margin: const EdgeInsets.all(25.0),
               padding: const EdgeInsets.all(15.0),
               decoration: BoxDecoration(
@@ -65,7 +65,7 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
                 ),
                 )
               ),
-            Container(
+            Container( // health info box
                 margin: const EdgeInsets.all(25.0),
                 padding: const EdgeInsets.all(15.0),
                 decoration: BoxDecoration(
@@ -97,7 +97,7 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
 
   ElevatedButton addDreamButton() {
     return ElevatedButton(
-      onPressed: getStatsData,
+      onPressed: getStatsData, // TODO: navigate to add dream journal entry
       style: ElevatedButton.styleFrom(
           backgroundColor: Colors.blueAccent.shade700,
           textStyle: TextStyle(color: Colors.white70)
@@ -111,7 +111,7 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
 
   ElevatedButton viewJournalButton() {
     return ElevatedButton(
-      onPressed: getStatsData,
+      onPressed: getStatsData, // TODO: navigate to dream journal overview
       style: ElevatedButton.styleFrom(
           backgroundColor: Colors.blueAccent.shade700,
           textStyle: TextStyle(color: Colors.white70)
@@ -125,7 +125,7 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
 
   ElevatedButton viewHealthButton() {
     return ElevatedButton(
-      onPressed: getStatsData,
+      onPressed: getStatsData, // TODO: navigate to health information overview
       style: ElevatedButton.styleFrom(
           backgroundColor: Colors.blueAccent.shade700,
           textStyle: TextStyle(color: Colors.white70)
@@ -135,11 +135,6 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
         style: TextStyle(fontSize: 16.9),
       ),
     );
-  }
-
-  _fieldFocusChange(BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
-    currentFocus.unfocus();
-    FocusScope.of(context).requestFocus(nextFocus);
   }
 
 
