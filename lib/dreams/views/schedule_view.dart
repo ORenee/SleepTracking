@@ -1,55 +1,74 @@
+import 'package:flutter/material.dart';
 
+class SchedulePage extends StatefulWidget {
+  const SchedulePage({Key? key}) : super(key: key);
 
-/*
-Schedule Psuedocode/layout:
-
-monday:
-{wake up time}
-{go to sleep time}
-
-tuesday:
-{wake up time}
-{go to sleep time}
-
-... and so on
-
-*/
-
-class Day {
-
-  Day(String Name) {
-    dayName = Name;
-  }
-
-  String dayName = "";
-  List<int> wakeUpTime = [];
-  List<int> bedTime = [];
-
-  void setWakeUpAlarm(int hour, int minute) {
-    wakeUpTime = [hour, minute];
-  }
-
-  void setBedTimeAlarm(int hour, int minute) {
-    bedTime = [hour, minute];
-  }
-
-  List<int> getWakeUpAlarm() {
-    return wakeUpTime;
-  }
-
-  List<int> getBedTimeAlarm() {
-    return bedTime;
-  }
-
+  @override
+  _HomePageState createState() => _HomePageState();
 }
 
-class Schedule {
-  Day Monday = new Day("Monday");
-  Day Tuesday = new Day("Tuesday");
-  Day Wednesday = new Day("Wednesday");
-  Day Thursday = new Day("Thursday");
-  Day Friday = new Day("Friday");
-  Day Saturday = new Day("Saturday");
-  Day Sunday = new Day("Sunday");
+class _HomePageState extends State<SchedulePage> {
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return Scaffold(
+  //     backgroundColor: Colors.deepPurpleAccent,
+  //     appBar: AppBar(
+  //       centerTitle: true,
+  //       backgroundColor: Colors.deepPurpleAccent,
+  //       elevation: 0.0,
+  //       title: const Text("Weekly Schedule"),
+  //     ),
+  //   );
+  // }
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        children: [
+
+          //monday
+          Container(
+            constraints: BoxConstraints.expand(
+              height: Theme.of(context).textTheme.headlineMedium!.fontSize! * 1.1 + 200.0,
+            ),
+            padding: const EdgeInsets.all(8.0),
+            margin: const EdgeInsets.all(50.0),
+            color: Colors.purple,
+            alignment: Alignment.center,
+            // height: 69,
+            // width: 400,
+            child: Text('Monday',
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineMedium!
+                  .copyWith(color: Colors.white)),
+          ),
+
+          //tuesday
+          Container(
+            constraints: BoxConstraints.expand(
+              height: Theme.of(context).textTheme.headlineMedium!.fontSize! * 1.1 + 200.0,
+            ),
+            padding: const EdgeInsets.all(8.0),
+            margin: const EdgeInsets.all(50.0),
+            color: Colors.purple,
+            alignment: Alignment.center,
+            // height: 69,
+            // width: 400,
+            child: Text('Tuesday',
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineMedium!
+                    .copyWith(color: Colors.white)),
+            // margin: const EdgeInsets.all(50.0),
+            // color: Colors.purple,
+            // alignment: Alignment.center,
+            // height: 69,
+            // width: 400,
+          )
+        ],
+      )
+    );
+  }
 }
