@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:units/dreams/viewmodel/Database.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
@@ -10,7 +12,7 @@ import '../utils/StatsSeries.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
 
 class SleepStatsPresenter {
-  List<StatsSeries> getStatsData(){ List<StatsSeries> series = []; return series;}
+  Future<List<StatsSeries>> getStatsData() async { List<StatsSeries> series = []; return series;}
   set statsDataView(StatsView value){}
 }
 
@@ -39,11 +41,12 @@ class StatsPresenter implements SleepStatsPresenter{
   }
 
   @override
-  List<StatsSeries> getStatsData() {
-    List<SleepData> data = database.getSleepData("reneeolds");
+  Future<List<StatsSeries>> getStatsData() async {
+    final data = await database.getSleepData("reneeolds");
     print(" ---------------------------------- ");
     print(data.length);
     print(" ---------------------------------- ");
+
 
     charts.Color color = charts.ColorUtil.fromDartColor(Colors.green); //charts.Color.fromHex(code: "4EA217");
     final series = <StatsSeries>[StatsSeries(date: DateTime(2023, 10, 30), timeAsleep: 8, barColor: color),

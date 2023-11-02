@@ -16,7 +16,7 @@ class SleepStatsView extends StatefulWidget {
 }
 
 class StatsView{
-  void getStatsData(){}
+  Future<void> getStatsData() async {}
 }
 
 class _StatsPageState extends State<SleepStatsView> implements StatsView{
@@ -24,8 +24,8 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
   List<StatsSeries> statsData = [];
 
   @override
-  void getStatsData(){
-    statsData = this.widget.presenter.getStatsData();
+  Future<void> getStatsData() async {
+    statsData = await this.widget.presenter.getStatsData();
   }
 
 
@@ -34,7 +34,7 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
 
   @override
   Widget build(BuildContext context) {
-    getStatsData(); // populate sleep stats from database
+     getStatsData(); // populate sleep stats from database
 
     return Scaffold(
       body: ListView(
