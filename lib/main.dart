@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'dreams/views/SleepLogView.dart';
 import 'dreams/views/dreams_component.dart';
 import 'dreams/presenter/dreams_presenter.dart';
 
@@ -31,7 +32,7 @@ class MyApp extends StatelessWidget {
                   child: Text('Begin'),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return SplashScreen();
+                      return SleepLogScreen();
                     }));
                   },
                 )
