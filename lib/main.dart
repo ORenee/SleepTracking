@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'dreams/views/SleepLogView.dart';
 import 'dreams/views/dreams_component.dart';
 import 'dreams/views/SleepStatsView.dart';
 import 'dreams/presenter/dreams_presenter.dart';
@@ -36,6 +37,7 @@ class MyApp extends StatelessWidget {
                   child: Text('Begin'),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                      //return SleepLogScreen();
                       return SleepStatsScreen();
                     }));
                   },
@@ -46,6 +48,19 @@ class MyApp extends StatelessWidget {
         )
       )
     );
+  }
+}
+
+class SplashScreen extends StatefulWidget {
+  @override
+  _SplashScreen createState() => _SplashScreen();
+}
+
+class _SplashScreen extends State<SplashScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return new HomePage(
+      new BasicPresenter(), title: 'Sweet Dreams', key: Key("UNITS"),);
   }
 }
 
