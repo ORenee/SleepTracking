@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:units/dreams/presenter/AlarmPresenter.dart';
 
 import 'dreams/views/dreams_component.dart';
 import 'dreams/presenter/dreams_presenter.dart';
+import 'dreams/presenter/AlarmPresenter.dart';
+import 'dreams/views/AlarmComponent.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +34,7 @@ class MyApp extends StatelessWidget {
                   child: Text('Begin'),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return SplashScreen();
+                      return AlarmScreen();
                     }));
                   },
                 )
@@ -53,5 +56,17 @@ class _SplashScreen extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return new HomePage(new BasicPresenter(), title: 'Sweet Dreams', key: Key("UNITS"),);
+  }
+}
+
+class AlarmScreen extends StatefulWidget {
+  @override
+  _AlarmScreen createState() => _AlarmScreen();
+}
+
+class _AlarmScreen extends State<AlarmScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return new AlarmHomePage(new BasicAlarmPresenter(), title: 'Alarms', key: Key("UNITS"),);
   }
 }
