@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 import 'dreams/views/SleepLogView.dart';
 import 'dreams/views/dreams_component.dart';
+import 'dreams/views/SleepStatsView.dart';
 import 'dreams/presenter/dreams_presenter.dart';
-
+import 'dreams/presenter/SleepStatsPresenter.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(MyApp());
@@ -12,6 +15,8 @@ void main() {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+
+    Firebase.initializeApp();
     return MaterialApp(
       home: Builder(
         builder: (context) => Scaffold(
@@ -32,7 +37,8 @@ class MyApp extends StatelessWidget {
                   child: Text('Begin'),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return SleepLogScreen();
+                      //return SleepLogScreen();
+                      return SleepStatsScreen();
                     }));
                   },
                 )
@@ -53,6 +59,19 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreen extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
-    return new HomePage(new BasicPresenter(), title: 'Sweet Dreams', key: Key("UNITS"),);
+    return new HomePage(
+      new BasicPresenter(), title: 'Sweet Dreams', key: Key("UNITS"),);
+  }
+}
+
+class SleepStatsScreen extends StatefulWidget {
+  @override
+  _SleepStatsScreen createState() => _SleepStatsScreen();
+}
+
+class _SleepStatsScreen extends State<SleepStatsScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return new SleepStatsView(new StatsPresenter(), title: 'Sleep Stats', key: Key("UNITS"),);
   }
 }
