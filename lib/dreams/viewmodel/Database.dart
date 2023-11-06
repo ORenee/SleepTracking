@@ -5,7 +5,6 @@ import 'package:units/dreams/utils/constants.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
 class Database {
-  //static
 
 final database = FirebaseFirestore.instance.collection("SleepStats");
   /* Database details
