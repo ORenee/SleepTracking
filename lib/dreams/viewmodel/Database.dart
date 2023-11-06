@@ -13,28 +13,22 @@ final database = FirebaseFirestore.instance.collection("SleepStats");
  * - to get minutes, do remainder ( x % y )
  */
 
-Database(){
-}
-
 Future<List<SleepData>> getSleepData(String username) async {
   var data = <SleepData>{};
-  final docRef = database.get().then(
+  final docRef = await database.get().then(
       (querySnapshot) {
         for(var docSnapShot in querySnapshot.docs){
-          int wakeUpTotal = docSnapShot.get('WakeTimeMin') ?? ""; // database stores times in minutes
-          DateTime wakeUp = DateTime(docSnapShot.get("Year") ?? "",
-              docSnapShot.get("Month") ?? "",
-              docSnapShot.get("Day") ?? "",
-              wakeUpTotal ~/ 60,
-              wakeUpTotal % 60);
-          int bedTimeTotal = docSnapShot.get("BedTimeMin") ?? "";
-          DateTime bedTime = DateTime(docSnapShot.get("Year") ?? "",
-              docSnapShot.get("Month") ?? "",
-              docSnapShot.get("Day") ?? "",
-              bedTimeTotal ~/ 60,
-              bedTimeTotal % 60);
-          data.add(SleepData(bedTime, wakeUp));
-          print(data.length);
+          int wakeUpMinutes = docSnapShot.get('WakeTimeMin') ?? ""; // database stores times in minutes
+          TimeOfDay wakeUp = TimeOfDay(hour: wakeUpMinutes ~/ 60, minute: wakeUpMinutes % 60);
+
+          int bedTimeMinutes = docSnapShot.get("BedTimeMin") ?? "";
+          TimeOfDay bedTime = TimeOfDay(hour: bedTimeMinutes ~/ 60, minute: bedTimeMinutes % 60);
+
+          DateTime date = DateTime(docSnapShot.get("Year") ?? "",
+            docSnapShot.get("Month") ?? "",
+            docSnapShot.get("Day") ?? "");
+
+          data.add(SleepData(date, bedTime, wakeUp));
         }
         return data.toList(growable: true);
       },

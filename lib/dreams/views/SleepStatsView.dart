@@ -3,25 +3,25 @@ import 'package:flutter/material.dart';
 import '../views/dreams_view.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/StatsSeries.dart';
-import '../views/viewComponents/StatsChart.dart';
+import '../views/components/StatsChart.dart';
 
-class SleepStatsView extends StatefulWidget {
+class SleepStatsPage extends StatefulWidget {
   final SleepStatsPresenter presenter;
 
-  SleepStatsView(this.presenter, {required Key? key, required this.title}) : super(key: key);
+  SleepStatsPage(this.presenter, {required Key? key, required this.title}) : super(key: key);
   final String title;
 
   @override
-  _StatsPageState createState() => _StatsPageState();
+  _SleepStatsPageState createState() => _SleepStatsPageState();
 }
 
-class StatsView{
+class SleepStatsView{
   Future<void> getStatsData() async {}
 }
 
-class _StatsPageState extends State<SleepStatsView> implements StatsView{
+class _SleepStatsPageState extends State<SleepStatsPage> implements SleepStatsView{
 
-  List<StatsSeries> statsData = [];
+  List<StatsSeries> statsData = <StatsSeries>[];
 
   @override
   Future<void> getStatsData() async {
@@ -29,19 +29,26 @@ class _StatsPageState extends State<SleepStatsView> implements StatsView{
   }
 
 
-  var _formKey = GlobalKey<FormState>();
-
-
   @override
   Widget build(BuildContext context) {
-     getStatsData(); // populate sleep stats from database
 
     return Scaffold(
       body: ListView(
           children: [
-          StatsChart( // chart for sleep data
-            data: statsData,
+          FutureBuilder(
+              future: getStatsData(), // populate sleep stats from database
+              builder: (context, snapshot) {
+                if(snapshot.hasError){
+                  print("Error with getting sleep data from database");
+                }
+                return Container (
+                    child: StatsChart( // chart for sleep data
+                      data: statsData,
+                    )
+                );
+              }
           ),
+
             Container( // sleep journal box
               margin: const EdgeInsets.all(25.0),
               padding: const EdgeInsets.all(15.0),

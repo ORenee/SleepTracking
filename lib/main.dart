@@ -72,6 +72,6 @@ class SleepStatsScreen extends StatefulWidget {
 class _SleepStatsScreen extends State<SleepStatsScreen> {
   @override
   Widget build(BuildContext context) {
-    return new SleepStatsView(new StatsPresenter(), title: 'Sleep Stats', key: Key("UNITS"),);
+    return new SleepStatsPage(new StatsPresenter(), title: 'Sleep Stats', key: Key("UNITS"),);
   }
 }
