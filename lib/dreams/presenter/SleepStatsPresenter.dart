@@ -6,12 +6,12 @@ import '../views/SleepStatsView.dart';
 import '../utils/StatsSeries.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
 
-class SleepStatsPresenter {
+class SleepStatsPresenterBase {
   Future<List<StatsSeries>> getStatsData() async { return <StatsSeries>[];}
   set statsDataView(SleepStatsView value){}
 }
 
-class StatsPresenter implements SleepStatsPresenter{
+class SleepStatsPresenter implements SleepStatsPresenterBase{
   SleepStatsView _view = SleepStatsView();
   Database database = Database();
 
@@ -37,5 +37,4 @@ class StatsPresenter implements SleepStatsPresenter{
 
     return series;
   }
-
 }
