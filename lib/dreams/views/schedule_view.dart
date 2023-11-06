@@ -21,54 +21,382 @@ class _HomePageState extends State<SchedulePage> {
   //     ),
   //   );
   // }
+
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        children: [
-
-          //monday
-          Container(
-            constraints: BoxConstraints.expand(
-              height: Theme.of(context).textTheme.headlineMedium!.fontSize! * 1.1 + 200.0,
-            ),
-            padding: const EdgeInsets.all(8.0),
-            margin: const EdgeInsets.all(50.0),
-            color: Colors.purple,
-            alignment: Alignment.center,
-            // height: 69,
-            // width: 400,
-            child: Text('Monday',
-              style: Theme.of(context)
+    return MaterialApp(
+      home: Scaffold(
+        body: ListView(
+          children: [
+            //monday
+            Text('Monday',
+                  style: Theme.of(context)
                   .textTheme
                   .headlineMedium!
-                  .copyWith(color: Colors.white)),
-          ),
+                  .copyWith(color: Colors.blue)),
+            Container(
+                  padding: const EdgeInsets.all(8.0),
+                  margin: const EdgeInsets.all(10.0),
+                  color: Colors.purple,
+                  alignment: Alignment.center,
+                  child: Text('[Wake time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+                ),
+            Container(
+                padding: const EdgeInsets.all(8.0),
+                margin: const EdgeInsets.all(10.0),
+                color: Colors.purple,
+                alignment: Alignment.center,
+                child: Text('[Bed time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+              ),
 
-          //tuesday
-          Container(
-            constraints: BoxConstraints.expand(
-              height: Theme.of(context).textTheme.headlineMedium!.fontSize! * 1.1 + 200.0,
-            ),
-            padding: const EdgeInsets.all(8.0),
-            margin: const EdgeInsets.all(50.0),
-            color: Colors.purple,
-            alignment: Alignment.center,
-            // height: 69,
-            // width: 400,
-            child: Text('Tuesday',
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineMedium!
-                    .copyWith(color: Colors.white)),
-            // margin: const EdgeInsets.all(50.0),
-            // color: Colors.purple,
-            // alignment: Alignment.center,
-            // height: 69,
-            // width: 400,
-          )
-        ],
-      )
+              //tuesday
+              Text('Tuesday',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium!
+                      .copyWith(color: Colors.blue)),
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                margin: const EdgeInsets.all(10.0),
+                color: Colors.purple,
+                alignment: Alignment.center,
+                child: Text('[Wake time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+              ),
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                margin: const EdgeInsets.all(10.0),
+                color: Colors.purple,
+                alignment: Alignment.center,
+                child: Text('[Bed time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+              ),
+
+            //wednesday
+              Text('Wednesday',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium!
+                      .copyWith(color: Colors.blue)),
+              Container(
+                    padding: const EdgeInsets.all(8.0),
+                    margin: const EdgeInsets.all(10.0),
+                    color: Colors.purple,
+                    alignment: Alignment.center,
+                    child: Text('[Wake time]',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(color: Colors.white)),
+                  ),
+              Container(
+                    padding: const EdgeInsets.all(8.0),
+                    margin: const EdgeInsets.all(10.0),
+                    color: Colors.purple,
+                    alignment: Alignment.center,
+                    child: Text('[Bed time]',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(color: Colors.white)),
+                  ),
+
+                  //thursday
+              Text('Thursday',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium!
+                      .copyWith(color: Colors.blue)),
+              Container(
+                    padding: const EdgeInsets.all(8.0),
+                    margin: const EdgeInsets.all(10.0),
+                    color: Colors.purple,
+                    alignment: Alignment.center,
+                    // height: 69,
+                    // width: 400,
+                    child: Text('[Wake time]',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(color: Colors.white)),
+                  ),
+              Container(
+                    padding: const EdgeInsets.all(8.0),
+                    margin: const EdgeInsets.all(10.0),
+                    color: Colors.purple,
+                    alignment: Alignment.center,
+                    // height: 69,
+                    // width: 400,
+                    child: Text('[Bed time]',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(color: Colors.white)),
+                  ),
+
+                  //friday
+              Text('Friday',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium!
+                      .copyWith(color: Colors.blue)),
+              Container(
+                    padding: const EdgeInsets.all(8.0),
+                    margin: const EdgeInsets.all(10.0),
+                    color: Colors.purple,
+                    alignment: Alignment.center,
+                    child: Text('[Wake time]',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(color: Colors.white)),
+                  ),
+              Container(
+                    padding: const EdgeInsets.all(8.0),
+                    margin: const EdgeInsets.all(10.0),
+                    color: Colors.purple,
+                    alignment: Alignment.center,
+                    child: Text('[Bed time]',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium!
+                            .copyWith(color: Colors.white)),
+                  ),
+            //saturday
+              Text('Saturday',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium!
+                      .copyWith(color: Colors.blue)),
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                margin: const EdgeInsets.all(10.0),
+                color: Colors.purple,
+                alignment: Alignment.center,
+                child: Text('[Wake time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+              ),
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                margin: const EdgeInsets.all(10.0),
+                color: Colors.purple,
+                alignment: Alignment.center,
+                child: Text('[Bed time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+              ),
+
+              //sunday
+              Text('Sunday',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium!
+                      .copyWith(color: Colors.blue)),
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                margin: const EdgeInsets.all(10.0),
+                color: Colors.purple,
+                alignment: Alignment.center,
+                child: Text('[Wake time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+              ),
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                margin: const EdgeInsets.all(10.0),
+                color: Colors.purple,
+                alignment: Alignment.center,
+                child: Text('[Bed time]',
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineMedium!
+                        .copyWith(color: Colors.white)),
+              )
+
+          ],
+        ),
+      ),
     );
   }
 }
+
+// return Center(
+    //   child: Column(
+    //     children: [
+    //       Spacer(),
+    //
+    //       //monday
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Wake time]',
+    //           style: Theme.of(context)
+    //               .textTheme
+    //               .headlineMedium!
+    //               .copyWith(color: Colors.white)),
+    //       ),
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Bed time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //
+    //       Spacer(),
+    //
+    //       //tuesday
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Wake time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Bed time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //
+    //       Spacer(),
+    //       //wednesday
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Wake time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Bed time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //
+    //       Spacer(),
+    //
+    //       //thursday
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Wake time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Bed time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //
+    //       Spacer(),
+    //
+    //       //friday
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Wake time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //       Container(
+    //         padding: const EdgeInsets.all(8.0),
+    //         margin: const EdgeInsets.all(10.0),
+    //         color: Colors.purple,
+    //         alignment: Alignment.center,
+    //         // height: 69,
+    //         // width: 400,
+    //         child: Text('[Bed time]',
+    //             style: Theme.of(context)
+    //                 .textTheme
+    //                 .headlineMedium!
+    //                 .copyWith(color: Colors.white)),
+    //       ),
+    //
+    //       Spacer()
+    //
+    //     ],
+    //   )
+    // );
+//   }
+// }
