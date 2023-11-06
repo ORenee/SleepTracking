@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
+import 'package:intl/intl.dart';
 import 'package:units/dreams/utils/StatsSeries.dart';
 import '~/../StatsChart.dart';
 
@@ -13,9 +14,9 @@ class StatsChart extends StatelessWidget {
       charts.Series(
           id: "Stats",
           data: data,
-          domainFn: (StatsSeries series, _) => series.date.day.toString(), //TODO: display day of the week name
+          domainFn: (StatsSeries series, _) => DateFormat('EEEE').format(series.date), // displays day of the week name
           measureFn: (StatsSeries series, _) => series.timeAsleep,
-          colorFn: (StatsSeries series, _) => series.barColor
+          colorFn: (StatsSeries series, _) => series.barColor //charts.Color(r: 131, g: 199, b: 96)
       )
     ];
 
