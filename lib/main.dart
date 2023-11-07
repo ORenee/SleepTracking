@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
                   child: Text('Begin'),
                   onPressed: () {
                     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return AlarmScreen();
+                      return SplashScreen();
                     }));
                   },
                 )
