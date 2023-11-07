@@ -1,12 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../views/dreams_view.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/StatsSeries.dart';
 import '../views/components/StatsChart.dart';
 
 class SleepStatsPage extends StatefulWidget {
-  final SleepStatsPresenter presenter;
+  final SleepStatsPresenterBase presenter;
 
   SleepStatsPage(this.presenter, {required Key? key, required this.title}) : super(key: key);
   final String title;

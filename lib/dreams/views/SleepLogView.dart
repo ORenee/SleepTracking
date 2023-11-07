@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:units/dreams/presenter/SleepLogPresenter.dart';
 import 'package:units/dreams/utils/SleepQuality.dart';
 import 'package:units/dreams/views/components/TimeSelector.dart';
 import 'package:intl/intl.dart';
@@ -6,25 +7,29 @@ import 'package:intl/intl.dart';
 class SleepLogView {
   void updateAsleepTime(TimeOfDay newTime){}
   void updateAwakeTime(TimeOfDay newTime){}
-  void updateHasDream(bool dream){}
-  void updateHasNightmare(bool nightmare){}
+  void updateHadDream(bool dream){}
+  void updateHadNightmare(bool nightmare){}
   void updateSleepQuality(SleepQuality quality){}
   void updateTimesWokenUp(int count){}
 }
 
-class SleepLogScreen extends StatefulWidget {
+class SleepLogPage extends StatefulWidget {
+  final SleepLogPresenter presenter;
+
+  SleepLogPage(this.presenter);
+
   @override
-  _SleepLogScreenState createState() => _SleepLogScreenState();
+  _SleepLogPageState createState() => _SleepLogPageState();
 }
 
-class _SleepLogScreenState extends State<SleepLogScreen> implements SleepLogView {
+class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
   //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
   TimeOfDay asleepTime = TimeOfDay.now();
   TimeOfDay awakeTime = TimeOfDay.now();
   DateTime date = DateTime.now();
-  bool hasDream = false;
-  bool hasNightmare = false;
-  SleepQuality? selectedSleepQuality = SleepQuality.excellent;
+  bool hadDream = false;
+  bool hadNightmare = false;
+  SleepQuality selectedSleepQuality = SleepQuality.excellent;
   int timesWokenUp = 1;
 
 
@@ -75,28 +80,28 @@ class _SleepLogScreenState extends State<SleepLogScreen> implements SleepLogView
               Row(
                   children: [
                     Checkbox(
-                      value: hasDream,
+                      value: hadDream,
                       onChanged: (selected) {
                         if (selected != null) {
-                          updateHasDream(selected);
+                          updateHadDream(selected);
 
                           // Reset nightmare checkbox if dream checkbox is unselected
                           if(!selected)
-                            updateHasNightmare(false);
+                            updateHadNightmare(false);
                         }
                       },
                     ),
-                    Text('Dreamt')
+                    Text('Had a Dream')
                   ]
               ),
               Row(
                   children: [
                     Checkbox(
-                      value: hasNightmare,
+                      value: hadNightmare,
                       // Only enable the nightmare checkbox if the user has dreamt
-                      onChanged: !hasDream ? null : (selected) {
+                      onChanged: !hadDream ? null : (selected) {
                         if (selected != null)
-                          updateHasNightmare(selected);
+                          updateHadNightmare(selected);
                       },
                     ),
                     Text('Had a Nightmare')
@@ -120,7 +125,7 @@ class _SleepLogScreenState extends State<SleepLogScreen> implements SleepLogView
                   onCountChanged: updateTimesWokenUp
               ),
               ElevatedButton(
-                  onPressed: () { }, // TODO: log sleep details in database
+                  onPressed: () { widget.presenter.onLogClicked(asleepTime, awakeTime, date, hadDream, hadNightmare, selectedSleepQuality, timesWokenUp); },
                   child: Text('Log Sleep Data'),
               ),
             ],
@@ -145,16 +150,16 @@ class _SleepLogScreenState extends State<SleepLogScreen> implements SleepLogView
   }
 
   @override
-  void updateHasDream(bool dream) {
+  void updateHadDream(bool dream) {
     setState(() {
-      hasDream = dream;
+      hadDream = dream;
     });
   }
 
   @override
-  void updateHasNightmare(bool nightmare) {
+  void updateHadNightmare(bool nightmare) {
     setState(() {
-      hasNightmare = nightmare;
+      hadNightmare = nightmare;
     });
   }
 
