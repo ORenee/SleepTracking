@@ -25,7 +25,7 @@ class SleepStatsPresenter implements SleepStatsPresenterBase{
 
   @override
   Future<List<StatsSeries>> getStatsData() async {
-    final data = await database.getSleepData("reneeolds");
+    final data = await database.getSleepData("katie sjobeck");
     List<StatsSeries> series = <StatsSeries>[];
     StatsSeries currentSeries;
     data.forEach((element){
