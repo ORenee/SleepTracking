@@ -1,16 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:units/dreams/utils/StatsSeries.dart';
+import '../utils/SleepQuality.dart';
 
 
 class SleepData {
-
   late Duration timeAsleep; // needs to be late because it's defined within constructor
   TimeOfDay bedTime;
   TimeOfDay wakeUpTime;
   DateTime date;
+  bool hadDream;
+  bool hadNightmare;
+  SleepQuality sleepQuality;
+  int timesWokenUp;
 
   // constructor - auto assigns values to variables
-  SleepData(this.date, this.bedTime, this.wakeUpTime){
+  SleepData(
+      this.bedTime,
+      this.wakeUpTime,
+      this.date,
+      this.hadDream,
+      this.hadNightmare,
+      this.sleepQuality,
+      this.timesWokenUp
+  ){
     int bedTimeMinutes = (bedTime.hour * 60) + bedTime.minute;
     int wakeUpMinutes = (wakeUpTime.hour * 60) + wakeUpTime.minute;
     int minutesAsleep = 0;
@@ -27,6 +38,11 @@ class SleepData {
       minutesAsleep = wakeUpMinutes - bedTimeMinutes;
     }
     timeAsleep = Duration(days: 0, hours: minutesAsleep ~/ 60, minutes: minutesAsleep % 60);
+  }
+
+  // Takes a TimeOfDay object and converts it to minutes
+  int timeToMinutes(TimeOfDay time) {
+    return (time.hour * 60) + time.minute;
   }
 
   TimeOfDay getBedTime(){
