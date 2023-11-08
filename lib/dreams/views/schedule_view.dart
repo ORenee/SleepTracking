@@ -57,47 +57,12 @@ class _HomePageState extends State<SchedulePage> {
 
   @override
   Widget build(BuildContext context) {
-    const backroundColor = const Color(0xff83C760);
-
-    String alarmTime = '11:00am';
-
-    String dayOfWeek = '';
+    String wakeTime = '9:00am';
+    String sleepTime = '11:00pm';
 
     final ButtonStyle editButtonStyle = ElevatedButton.styleFrom(
       //alignment: Align
       padding: EdgeInsets.all(12),
-    );
-
-     Container testContainer = Container(
-        padding: const EdgeInsets.all(8.0),
-        margin: const EdgeInsets.all(10.0),
-        color: Color(0xfffb607f),
-        alignment: Alignment.center,
-        child: Text(alarmTime,
-            style: Theme.of(context)
-                .textTheme
-                .headlineMedium!
-                .copyWith(color: Colors.white)),);
-
-    Row testRow = Row(
-        children: [
-          Text('Monday',
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium!
-                  .copyWith(color: Colors.white)),
-          Spacer(),
-          ElevatedButton(
-            style: editButtonStyle,
-            onPressed: () {
-              // Navigator.of(context).push(
-              // MaterialPageRoute(builder: (context) => _EditPageState()),
-              //   );
-              },
-            child:
-            Text('Edit Schedule'),
-          ),
-        ]
     );
 
     return MaterialApp(
@@ -105,392 +70,101 @@ class _HomePageState extends State<SchedulePage> {
         backgroundColor: Color(0xff83C760),
         body: ListView(
           children: [
+              //monday
+              buildRow(context, editButtonStyle, 'Monday'),
+              buildWakeContainer(context, wakeTime),
+              buildSleepContainer(context, sleepTime),
 
-            //monday
-            testRow,
-            //  Row(
-            //   children: [
-            //   Text('Monday',
-            //       style: Theme.of(context)
-            //       .textTheme
-            //       .headlineMedium!
-            //       .copyWith(color: Colors.white)),
-            //
-            //    Spacer(),
-            //
-            //    // Align(
-            //    //   alignment: Alignment.centerRight,
-            //      ElevatedButton(
-            //       style: editButtonStyle,
-            //       onPressed: () { },
-            //       child:
-            //         Text('Edit Schedule'),
-            //       ),
-            //
-            // ]),
-            testContainer,
-            //Container(
-                //   padding: const EdgeInsets.all(8.0),
-                //   margin: const EdgeInsets.all(10.0),
-                //   color: Color(0xfffb607f),
-                //   alignment: Alignment.center,
-                //   child: Text(wakeTime,
-                //     style: Theme.of(context)
-                //         .textTheme
-                //         .headlineMedium!
-                //         .copyWith(color: Colors.white)),
-                // ),
-            testContainer,
-            // Container(
-            //     padding: const EdgeInsets.all(8.0),
-            //     margin: const EdgeInsets.all(10.0),
-            //     color: Color(0xfffb607f),
-            //     alignment: Alignment.center,
-            //     child: Text('[Bed time]',
-            //         style: Theme.of(context)
-            //             .textTheme
-            //             .headlineMedium!
-            //             .copyWith(color: Colors.white)),
-            //   ),
 
               //tuesday
-              Text('Tuesday',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.blue)),
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                margin: const EdgeInsets.all(10.0),
-                color: Color(0xfffb607f),
-                alignment: Alignment.center,
-                child: Text('[Wake time]',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium!
-                        .copyWith(color: Colors.white)),
-              ),
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                margin: const EdgeInsets.all(10.0),
-                color: Color(0xfffb607f),
-                alignment: Alignment.center,
-                child: Text('[Bed time]',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium!
-                        .copyWith(color: Colors.white)),
-              ),
+              buildRow(context, editButtonStyle, "Tuesday"),
+              buildWakeContainer(context, wakeTime),
+              buildSleepContainer(context, sleepTime),
 
             //wednesday
-              Text('Wednesday',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.blue)),
-              Container(
-                    padding: const EdgeInsets.all(8.0),
-                    margin: const EdgeInsets.all(10.0),
-                    color: Color(0xfffb607f),
-                    alignment: Alignment.center,
-                    child: Text('[Wake time]',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(color: Colors.white)),
-                  ),
-              Container(
-                    padding: const EdgeInsets.all(8.0),
-                    margin: const EdgeInsets.all(10.0),
-                    color: Color(0xfffb607f),
-                    alignment: Alignment.center,
-                    child: Text('[Bed time]',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(color: Colors.white)),
-                  ),
+
+              buildRow(context, editButtonStyle, "Wednesday"),
+              buildWakeContainer(context, wakeTime),
+              buildSleepContainer(context, sleepTime),
 
                   //thursday
-              Text('Thursday',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.blue)),
-              Container(
-                    padding: const EdgeInsets.all(8.0),
-                    margin: const EdgeInsets.all(10.0),
-                    color: Color(0xfffb607f),
-                    alignment: Alignment.center,
-                    // height: 69,
-                    // width: 400,
-                    child: Text('[Wake time]',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(color: Colors.white)),
-                  ),
-              Container(
-                    padding: const EdgeInsets.all(8.0),
-                    margin: const EdgeInsets.all(10.0),
-                    color: Color(0xfffb607f),
-                    alignment: Alignment.center,
-                    child: Text('[Bed time]',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(color: Colors.white)),
-                  ),
+              buildRow(context, editButtonStyle, "Thursday"),
+              buildWakeContainer(context, wakeTime),
+              buildSleepContainer(context, sleepTime),
 
                   //friday
-              Text('Friday',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.blue)),
-              Container(
-                    padding: const EdgeInsets.all(8.0),
-                    margin: const EdgeInsets.all(10.0),
-                    color: Color(0xfffb607f),
-                    alignment: Alignment.center,
-                    child: Text('[Wake time]',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(color: Colors.white)),
-                  ),
-              Container(
-                    padding: const EdgeInsets.all(8.0),
-                    margin: const EdgeInsets.all(10.0),
-                    color: Color(0xfffb607f),
-                    alignment: Alignment.center,
-                    child: Text('[Bed time]',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium!
-                            .copyWith(color: Colors.white)),
-                  ),
+              buildRow(context, editButtonStyle, 'Friday'),
+              buildWakeContainer(context, wakeTime),
+              buildSleepContainer(context, sleepTime),
+
             //saturday
-              Text('Saturday',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.blue)),
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                margin: const EdgeInsets.all(10.0),
-                color: Color(0xfffb607f),
-                alignment: Alignment.center,
-                child: Text('[Wake time]',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium!
-                        .copyWith(color: Colors.white)),
-              ),
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                margin: const EdgeInsets.all(10.0),
-                color: Color(0xfffb607f),
-                alignment: Alignment.center,
-                child: Text('[Bed time]',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium!
-                        .copyWith(color: Colors.white)),
-              ),
+              buildRow(context, editButtonStyle, 'Saturday'),
+              buildWakeContainer(context, wakeTime),
+              buildSleepContainer(context, sleepTime),
 
               //sunday
-              Text('Sunday',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.blue)),
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                margin: const EdgeInsets.all(10.0),
-                color: Color(0xfffb607f),
-                alignment: Alignment.center,
-                child: Text('[Wake time]',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium!
-                        .copyWith(color: Colors.white)),
-              ),
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                margin: const EdgeInsets.all(10.0),
-                color: Color(0xfffb607f),
-                alignment: Alignment.center,
-                child: Text('[Bed time]',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium!
-                        .copyWith(color: Colors.white)),
-              )
-
+              buildRow(context, editButtonStyle, 'Sunday'),
+              buildWakeContainer(context, wakeTime),
+              buildSleepContainer(context, sleepTime),
           ],
         ),
       ),
     );
   }
+
+  //default container for each weekday, the only difference between these two is...
+  //wether it is for sleepTime or wakeTime
+  Container buildSleepContainer(BuildContext context, String sleepTime) {
+    return Container(
+              padding: const EdgeInsets.all(8.0),
+              margin: const EdgeInsets.all(10.0),
+              color: Color(0xfffb607f),
+              alignment: Alignment.center,
+              child: Text(sleepTime,
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineMedium!
+                      .copyWith(color: Colors.white)),
+            );
+  }
+
+  Container buildWakeContainer(BuildContext context, String wakeTime) {
+    return Container(
+      padding: const EdgeInsets.all(8.0),
+      margin: const EdgeInsets.all(10.0),
+      color: Color(0xfffb607f),
+      alignment: Alignment.center,
+      child: Text(wakeTime,
+          style: Theme.of(context)
+              .textTheme
+              .headlineMedium!
+              .copyWith(color: Colors.white)),
+    );
+  }
+
+  //default row for the text and the edit button
+  Row buildRow(BuildContext context, ButtonStyle editButtonStyle, String dayOfWeek) {
+    return Row(
+      children: [
+        Text(dayOfWeek,
+            style: Theme.of(context)
+                .textTheme
+                .headlineMedium!
+                .copyWith(color: Colors.white)),
+        Spacer(),
+        ElevatedButton(
+          style: editButtonStyle,
+          onPressed: () {
+            // Navigator.of(context).push(
+            // MaterialPageRoute(builder: (context) => _EditPageState()),
+            //   );
+            },
+          child:
+          Text('Edit Schedule'),
+        ),
+      ]
+  );
+  }
+
 }
 
-// return Center(
-    //   child: Column(
-    //     children: [
-    //       Spacer(),
-    //
-    //       //monday
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Wake time]',
-    //           style: Theme.of(context)
-    //               .textTheme
-    //               .headlineMedium!
-    //               .copyWith(color: Colors.white)),
-    //       ),
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Bed time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //
-    //       Spacer(),
-    //
-    //       //tuesday
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Wake time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Bed time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //
-    //       Spacer(),
-    //       //wednesday
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Wake time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Bed time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //
-    //       Spacer(),
-    //
-    //       //thursday
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Wake time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Bed time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //
-    //       Spacer(),
-    //
-    //       //friday
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Wake time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //       Container(
-    //         padding: const EdgeInsets.all(8.0),
-    //         margin: const EdgeInsets.all(10.0),
-    //         color: Colors.purple,
-    //         alignment: Alignment.center,
-    //         // height: 69,
-    //         // width: 400,
-    //         child: Text('[Bed time]',
-    //             style: Theme.of(context)
-    //                 .textTheme
-    //                 .headlineMedium!
-    //                 .copyWith(color: Colors.white)),
-    //       ),
-    //
-    //       Spacer()
-    //
-    //     ],
-    //   )
-    // );
-//   }
-// }
