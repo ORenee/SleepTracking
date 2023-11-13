@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:units/dreams/views/components/Navigation.dart';
 
 class SchedulePage extends StatefulWidget {
   const SchedulePage({Key? key}) : super(key: key);
@@ -65,8 +66,9 @@ class _HomePageState extends State<SchedulePage> {
       padding: EdgeInsets.all(12),
     );
 
-    return MaterialApp(
-      home: Scaffold(
+    return Scaffold(
+      appBar: navBar("Schedule"),
+      endDrawer: hamburgerMenu(context),
         backgroundColor: Color(0xff83C760),
         body: ListView(
           children: [
@@ -108,8 +110,7 @@ class _HomePageState extends State<SchedulePage> {
               buildSleepContainer(context, sleepTime),
           ],
         ),
-      ),
-    );
+      );
   }
 
   //default container for each weekday, the only difference between these two is...

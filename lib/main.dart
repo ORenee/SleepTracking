@@ -10,6 +10,8 @@ import 'package:units/dreams/views/schedule_view.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dreams/views/dreams_component.dart';
 import 'dreams/presenter/dreams_presenter.dart';
+import 'dreams/views/components/Navigation.dart';
+import 'package:units/dreams/views/components/Constants.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,67 +24,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return MaterialApp(
-        home: Builder(
-            builder: (context) => Scaffold(
-              appBar: AppBar( // top bar
-                title: Text("SleepyR"),
-              ),
-              endDrawer: Drawer( // hamburger menu
-                child: ListView(
-                  children: [
-                    ListTile( // home page link
-                      leading: Icon(
-                        Icons.home,
-                      ),
-                      title: const Text('Home'),
-                      onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                          //return SleepLogPage(new SleepLogPresenter());
-                          // return SleepStatsPage(new SleepStatsPresenter(), key: key, title: "Sleep Stats Page",);
-                          return SchedulePage();
-                          // return AlarmHomePage(AlarmPresenter(), key: key, title: "Alarm Page");
-                          // return Calendar(key: key);
-                        }));
-                      },
-                    ),
-                    ListTile( // calendar page link
-                      leading: Icon(
-                        Icons.calendar_month,
-                      ),
-                      title: const Text('Calendar'),
-                      onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                          //return SleepLogPage(new SleepLogPresenter());
-                          // return SleepStatsPage(new SleepStatsPresenter(), key: key, title: "Sleep Stats Page",);
-                          //return SchedulePage();
-                          // return AlarmHomePage(AlarmPresenter(), key: key, title: "Alarm Page");
-                          return Calendar(key: key);
-                        }));
-                      },
-                    ),
-                    ListTile( // statistics page link
-                      leading: Icon(
-                        Icons.bar_chart,
-                      ),
-                      title: const Text('Statistics'),
-                      onTap: () {
-                        Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                          //return SleepLogPage(new SleepLogPresenter());
-                          return SleepStatsPage(new SleepStatsPresenter(), key: key, title: "Sleep Stats Page",);
-                          //return SchedulePage();
-                          // return AlarmHomePage(AlarmPresenter(), key: key, title: "Alarm Page");
-                          //return Calendar(key: key);
-                        }));
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              body: SchedulePage()
-            )
-        )
+        home: SchedulePage()
     );
   }
+
+
 }
 
 class SplashScreen extends StatefulWidget {

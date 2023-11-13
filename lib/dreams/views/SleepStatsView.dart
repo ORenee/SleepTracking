@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/StatsSeries.dart';
 import '../views/components/StatsChart.dart';
+import 'package:units/dreams/views/components/Navigation.dart';
 
 class SleepStatsPage extends StatefulWidget {
   final SleepStatsPresenterBase presenter;
 
-  SleepStatsPage(this.presenter, {required Key? key, required this.title}) : super(key: key);
-  final String title;
+  SleepStatsPage(this.presenter) : super();
 
   @override
   _SleepStatsPageState createState() => _SleepStatsPageState();
@@ -32,6 +32,8 @@ class _SleepStatsPageState extends State<SleepStatsPage> implements SleepStatsVi
   Widget build(BuildContext context) {
 
     return Scaffold(
+      appBar: navBar("Statistics"),
+      endDrawer: hamburgerMenu(context),
       body: ListView(
           children: [
           FutureBuilder(
