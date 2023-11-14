@@ -27,7 +27,7 @@ Drawer hamburgerMenu(BuildContext context) {
           title: const Text('Home'),
           onTap: () {
             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-              return SchedulePage();
+              return SchedulePage(); // Edit this return statement to change what page it goes to
             }));
           },
         ),
@@ -49,9 +49,19 @@ Drawer hamburgerMenu(BuildContext context) {
           title: const Text('Statistics'),
           onTap: () {
             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-              //return SleepLogPage(new SleepLogPresenter());
               return SleepStatsPage(new SleepStatsPresenter());
-              // return AlarmHomePage(AlarmPresenter(), key: key, title: "Alarm Page");
+              // return AlarmHomePage(AlarmPresenter());
+            }));
+          },
+        ),
+        ListTile( // statistics page link
+          leading: Icon(
+            Icons.bed_rounded,
+          ),
+          title: const Text('Enter Sleep Data'),
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+              return SleepLogPage(new SleepLogPresenter());
             }));
           },
         ),

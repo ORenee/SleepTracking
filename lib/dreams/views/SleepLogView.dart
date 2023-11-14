@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/utils/SleepQuality.dart';
+import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/components/TimeSelector.dart';
 import 'package:intl/intl.dart';
+import 'package:units/dreams/views/components/Navigation.dart';
 
 class SleepLogView {
   void updateAsleepTime(TimeOfDay newTime){}
@@ -47,6 +50,8 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
     }
 
     return Scaffold(
+      appBar: navBar("Sleep Log"),
+      endDrawer: hamburgerMenu(context),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -125,7 +130,12 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
                   onCountChanged: updateTimesWokenUp
               ),
               ElevatedButton(
-                  onPressed: () { widget.presenter.onLogClicked(asleepTime, awakeTime, date, hadDream, hadNightmare, selectedSleepQuality, timesWokenUp); },
+                  onPressed: () {
+                    widget.presenter.onLogClicked(asleepTime, awakeTime, date, hadDream, hadNightmare, selectedSleepQuality, timesWokenUp);
+                    Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                      return SleepStatsPage(new SleepStatsPresenter());
+                    }));
+                    },
                   child: Text('Log Sleep Data'),
               ),
             ],

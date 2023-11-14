@@ -10,4 +10,5 @@ class AppColors {
   static Color green = Color.fromRGBO(131, 199, 96, 1);
 
   static Color white = Color.fromRGBO(255, 255, 255, 1);
+  static Color black = Color.fromRGBO(0, 0, 0, 1);
 }

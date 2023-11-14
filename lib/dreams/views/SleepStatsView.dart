@@ -1,5 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/views/SleepLogView.dart';
+import 'package:units/dreams/views/components/Constants.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/StatsSeries.dart';
 import '../views/components/StatsChart.dart';
@@ -14,12 +17,12 @@ class SleepStatsPage extends StatefulWidget {
   _SleepStatsPageState createState() => _SleepStatsPageState();
 }
 
-class SleepStatsView{
+class SleepStatsView {
   Future<void> getStatsData() async {}
 }
 
-class _SleepStatsPageState extends State<SleepStatsPage> implements SleepStatsView{
-
+class _SleepStatsPageState extends State<SleepStatsPage>
+    implements SleepStatsView {
   List<StatsSeries> statsData = <StatsSeries>[];
 
   @override
@@ -27,94 +30,93 @@ class _SleepStatsPageState extends State<SleepStatsPage> implements SleepStatsVi
     statsData = await this.widget.presenter.getStatsData();
   }
 
-
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-      appBar: navBar("Statistics"),
-      endDrawer: hamburgerMenu(context),
-      body: ListView(
-          children: [
+        appBar: navBar("Statistics"),
+        endDrawer: hamburgerMenu(context),
+        backgroundColor: AppColors.lightPink,
+        body: ListView(children: [
           FutureBuilder(
               future: getStatsData(), // populate sleep stats from database
               builder: (context, snapshot) {
-                if(snapshot.hasError){
+                if (snapshot.hasError) {
                   print("Error with getting sleep data from database");
                 }
-                return Container (
-                    child: StatsChart( // chart for sleep data
-                      data: statsData,
-                    )
-                );
-              }
-          ),
-
-            Container( // sleep journal box
+                return Container(
+                    margin: const EdgeInsets.all(25.0),
+                    padding: const EdgeInsets.all(15.0),
+                    decoration: BoxDecoration(color: AppColors.white),
+                    child: Column(children: [
+                      StatsChart(// chart for sleep data
+                        data: statsData,
+                      ),
+                      SizedBox(height: 30),
+                      addDreamButton(),
+                ]));
+              }),
+          Container(
+              // sleep journal box
               margin: const EdgeInsets.all(25.0),
               padding: const EdgeInsets.all(15.0),
-              decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey)
-              ),
+              decoration: BoxDecoration(color: AppColors.white),
               child: Center(
                 child: Column(
-
                   children: <Widget>[
-                    Text('Sleep Journal', style: TextStyle( // your text
-                        fontSize: 30.0,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black)
-                    ),
+                    Text('Sleep Journal',
+                        style: TextStyle(
+                            // your text
+                            fontSize: 30.0,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black)),
                     SizedBox(height: 30),
                     addDreamButton(), // your button beneath text
                     SizedBox(height: 30),
                     viewJournalButton(), // your button beneath text
                   ],
                 ),
-                )
+              )),
+          Container(
+              // health info box
+              margin: const EdgeInsets.all(25.0),
+              padding: const EdgeInsets.all(15.0),
+              decoration: BoxDecoration(
+                color: AppColors.white,
               ),
-            Container( // health info box
-                margin: const EdgeInsets.all(25.0),
-                padding: const EdgeInsets.all(15.0),
-                decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey)
+              child: Center(
+                child: Column(
+                  children: <Widget>[
+                    Text('Health Information',
+                        style: TextStyle(
+                            // your text
+                            fontSize: 30.0,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black)),
+                    SizedBox(height: 30),
+                    viewHealthButton(), // your button beneath text
+                  ],
                 ),
-                child: Center(
-                  child: Column(
-
-                    children: <Widget>[
-                      Text('Health Information', style: TextStyle( // your text
-                          fontSize: 30.0,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black)
-                      ),
-                      SizedBox(height: 30),
-                      viewHealthButton(), // your button beneath text
-                    ],
-                  ),
-                )
-            ),
-        ]
-      )
-
-    );
-
-
-
+              )),
+        ]));
   }
 
   ElevatedButton addDreamButton() {
+    return primaryButton();
+  }
+
+  ElevatedButton primaryButton() {
     return ElevatedButton(
-      onPressed: getStatsData, // TODO: navigate to add dream journal entry
-      style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.blueAccent.shade700,
-          textStyle: TextStyle(color: Colors.white70)
-      ),
-      child: Text(
-        'Add dream',
-        style: TextStyle(fontSize: 16.9),
-      ),
-    );
+    onPressed: () {
+      Navigator.push(context,MaterialPageRoute(builder: (context) => SleepLogPage(new SleepLogPresenter())));
+      },
+    style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.darkPink,
+        textStyle: TextStyle(color: AppColors.white)),
+    child: Text(
+      'Add sleep data',
+      style: TextStyle(fontSize: 16.9),
+    ),
+  );
   }
 
   ElevatedButton viewJournalButton() {
@@ -122,8 +124,7 @@ class _SleepStatsPageState extends State<SleepStatsPage> implements SleepStatsVi
       onPressed: getStatsData, // TODO: navigate to dream journal overview
       style: ElevatedButton.styleFrom(
           backgroundColor: Colors.blueAccent.shade700,
-          textStyle: TextStyle(color: Colors.white70)
-      ),
+          textStyle: TextStyle(color: Colors.white70)),
       child: Text(
         'View',
         style: TextStyle(fontSize: 16.9),
@@ -136,14 +137,11 @@ class _SleepStatsPageState extends State<SleepStatsPage> implements SleepStatsVi
       onPressed: getStatsData, // TODO: navigate to health information overview
       style: ElevatedButton.styleFrom(
           backgroundColor: Colors.blueAccent.shade700,
-          textStyle: TextStyle(color: Colors.white70)
-      ),
+          textStyle: TextStyle(color: Colors.white70)),
       child: Text(
         'View',
         style: TextStyle(fontSize: 16.9),
       ),
     );
   }
-
-
 }
