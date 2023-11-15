@@ -10,3 +10,4 @@ class Alarm {
   String alarmTime = "00:00";
 
 }
+

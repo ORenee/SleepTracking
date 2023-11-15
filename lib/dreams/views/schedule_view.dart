@@ -2,57 +2,14 @@ import 'package:flutter/material.dart';
 import '../presenter/AlarmPresenter.dart';
 import 'AlarmComponent.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../utils/Alarm.dart';
+
 
 class SchedulePage extends StatefulWidget {
-  const SchedulePage({Key? key}) : super(key: key);
-
+  SchedulePage({Key? key}) : super(key: key);
+  static List<Alarm> alarmList = [new Alarm(1, 1), new Alarm(1,2)];
   @override
   _HomePageState createState() => _HomePageState();
-}
-
-class EditPage extends StatefulWidget {
-   const EditPage({Key? key}) : super(key: key);
-
-   @override
-   _HomePageState createState () => _HomePageState();
-
-}
-
-class _EditPageState extends State<EditPage> {
-
-  final ButtonStyle editButtonStyle = ElevatedButton.styleFrom(
-    //alignment: Align
-    padding: EdgeInsets.all(12),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        backgroundColor: Color(0xff83C760),
-        body: ListView(
-          children: [
-             Row(
-              children: [
-              Text('Monday',
-                  style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium!
-                  .copyWith(color: Colors.white)),
-               Spacer(),
-                 ElevatedButton(
-                  style: editButtonStyle,
-                  onPressed: () { },
-                  child:
-                    Text('Edit Schedule'),
-                  ),
-            ]),
-          ],
-        ),
-      ),
-    );
-  }
-
 }
 
 
@@ -77,7 +34,7 @@ class _HomePageState extends State<SchedulePage> {
           children: [
               //monday
               buildRow(context, editButtonStyle, 'Monday'),
-              buildWakeContainer(context, wakeTime),
+              buildWakeContainer(context, SchedulePage.alarmList[1].alarmTime),
               buildSleepContainer(context, sleepTime),
 
 
