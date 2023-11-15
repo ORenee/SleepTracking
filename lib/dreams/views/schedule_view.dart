@@ -70,6 +70,8 @@ class _HomePageState extends State<SchedulePage> {
 
     return MaterialApp(
       home: Scaffold(
+        appBar: navBar("Schedule"),
+        endDrawer: hamburgerMenu(context),
         backgroundColor: Color(0xff83C760),
         body: ListView(
           children: [
@@ -119,16 +121,25 @@ class _HomePageState extends State<SchedulePage> {
   //wether it is for sleepTime or wakeTime
   Container buildSleepContainer(BuildContext context, String sleepTime) {
     return Container(
-              padding: const EdgeInsets.all(8.0),
-              margin: const EdgeInsets.all(10.0),
-              color: Color(0xfffb607f),
-              alignment: Alignment.center,
-              child: Text(sleepTime,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.white)),
-            );
+      padding: const EdgeInsets.all(8.0),
+      margin: const EdgeInsets.all(10.0),
+      color: Color(0xfffb607f),
+      alignment: Alignment.center,
+      child: TextButton(
+        onPressed: () {
+          Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+            return AlarmHomePage(AlarmPresenter());
+          }));
+        },
+        child: Text(
+          sleepTime,
+          style: Theme.of(context)
+              .textTheme
+              .headlineMedium!
+              .copyWith(color: Colors.white),
+        ),
+      ),
+    );
   }
 
   Container buildWakeContainer(BuildContext context, String wakeTime) {
@@ -137,11 +148,20 @@ class _HomePageState extends State<SchedulePage> {
       margin: const EdgeInsets.all(10.0),
       color: Color(0xfffb607f),
       alignment: Alignment.center,
-      child: Text(wakeTime,
+      child: TextButton(
+        onPressed: () {
+          Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+            return AlarmHomePage(AlarmPresenter());
+          }));
+        },
+        child: Text(
+          wakeTime,
           style: Theme.of(context)
               .textTheme
               .headlineMedium!
-              .copyWith(color: Colors.white)),
+              .copyWith(color: Colors.white),
+        ),
+      ),
     );
   }
 
@@ -158,10 +178,9 @@ class _HomePageState extends State<SchedulePage> {
         ElevatedButton(
           style: editButtonStyle,
           onPressed: () {
-            // Navigator.of(context).push(
-            // MaterialPageRoute(builder: (context) => _EditPageState()),
-            //   );
-            },
+            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+            return AlarmHomePage(AlarmPresenter());
+            }));},
           child:
           Text('Edit Schedule'),
         ),
