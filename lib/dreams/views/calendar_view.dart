@@ -1,9 +1,10 @@
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
 import 'package:flutter/material.dart';
+import 'package:units/dreams/views/components/Navigation.dart';
 
 class Calendar extends StatefulWidget {
-  const Calendar({Key? key}):super(key:key);
+  const Calendar():super();
 
   @override
   State<Calendar> createState() => _MyHomePageState();
@@ -33,7 +34,8 @@ class _MyHomePageState extends State<Calendar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Habit Calendar')),
+      appBar: navBar("Calendar"),
+      endDrawer: hamburgerMenu(context),
       body: ListView(
         children: [
           TableCalendar(

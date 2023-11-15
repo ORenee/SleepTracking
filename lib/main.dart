@@ -1,48 +1,34 @@
 import 'package:flutter/material.dart';
-
+import 'package:units/dreams/presenter/AlarmPresenter.dart';
+import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
+import 'package:units/dreams/views/AlarmComponent.dart';
+import 'package:units/dreams/views/SleepLogView.dart';
+import 'package:units/dreams/views/SleepStatsView.dart';
+import 'package:units/dreams/views/calendar_view.dart';
+import 'package:units/dreams/views/schedule_view.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'dreams/views/dreams_component.dart';
 import 'dreams/presenter/dreams_presenter.dart';
+import 'dreams/views/components/Navigation.dart';
+import 'package:units/dreams/views/components/Constants.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+
     return MaterialApp(
-      home: Builder(
-        builder: (context) => Scaffold(
-          appBar: AppBar(
-            title: Text("Sweet Dreams"),
-          ),
-          body: Center(
-            child: Column(
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.only(top: 20.0, bottom: 20.0),
-                  child: Text("Sweet Dreams!",style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blueAccent), textScaleFactor: 3,)
-                  ,),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                      primary: Colors.blueAccent
-                  ),
-                  child: Text('Begin'),
-                  onPressed: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return SplashScreen();
-                      //SchedulePage()
-                    }));
-                  },
-                )
-              ],
-            )
-          ),
-        )
-      )
+        home: SchedulePage()
     );
   }
+
+
 }
 
 class SplashScreen extends StatefulWidget {
@@ -57,9 +43,3 @@ class _SplashScreen extends State<SplashScreen> {
       new BasicPresenter(), title: 'Sweet Dreams', key: Key("UNITS"),);
   }
 }
-
-class SleepStatsScreen extends StatefulWidget {
-  @override
-  _SleepStatsScreen createState() => _SleepStatsScreen();
-}
-
