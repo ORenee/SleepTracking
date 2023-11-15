@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../presenter/AlarmPresenter.dart';
+import 'AlarmComponent.dart';
 
 class SchedulePage extends StatefulWidget {
   const SchedulePage({Key? key}) : super(key: key);
@@ -156,9 +157,9 @@ class _HomePageState extends State<SchedulePage> {
         ElevatedButton(
           style: editButtonStyle,
           onPressed: () {
-            // Navigator.of(context).push(
-            // MaterialPageRoute(builder: (context) => _EditPageState()),
-            //   );
+            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+              return AlarmHomePage(AlarmPresenter(), key: key, title: "Alarm Page");
+            }));
             },
           child:
           Text('Edit Schedule'),
