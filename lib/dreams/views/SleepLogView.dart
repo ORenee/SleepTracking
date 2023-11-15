@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/utils/SleepQuality.dart';
+import 'package:units/dreams/views/SleepStatsView.dart';
+import 'package:units/dreams/views/components/CustomWidgets.dart';
 import 'package:units/dreams/views/components/TimeSelector.dart';
 import 'package:intl/intl.dart';
+import 'package:units/dreams/views/components/Navigation.dart';
 
 class SleepLogView {
-  void updateAsleepTime(TimeOfDay newTime){}
-  void updateAwakeTime(TimeOfDay newTime){}
-  void updateHadDream(bool dream){}
-  void updateHadNightmare(bool nightmare){}
-  void updateSleepQuality(SleepQuality quality){}
-  void updateTimesWokenUp(int count){}
+  void updateAsleepTime(TimeOfDay newTime) {}
+
+  void updateAwakeTime(TimeOfDay newTime) {}
+
+  void updateHadDream(bool dream) {}
+
+  void updateHadNightmare(bool nightmare) {}
+
+  void updateSleepQuality(SleepQuality quality) {}
+
+  void updateTimesWokenUp(int count) {}
 }
 
 class SleepLogPage extends StatefulWidget {
@@ -32,21 +41,19 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
   SleepQuality selectedSleepQuality = SleepQuality.excellent;
   int timesWokenUp = 1;
 
-
   @override
   Widget build(BuildContext context) {
     final List<DropdownMenuEntry<SleepQuality>> sleepQualityEntries =
-      <DropdownMenuEntry<SleepQuality>>[];
+        <DropdownMenuEntry<SleepQuality>>[];
     // Convert all the values of SleepQuality enum into DropDownMenuEntry
-    for(final SleepQuality descriptor in SleepQuality.values) {
-      sleepQualityEntries.add(
-        DropdownMenuEntry<SleepQuality> (
-          value: descriptor, label: descriptor.name
-        )
-      );
+    for (final SleepQuality descriptor in SleepQuality.values) {
+      sleepQualityEntries.add(DropdownMenuEntry<SleepQuality>(
+          value: descriptor, label: descriptor.name));
     }
 
     return Scaffold(
+      appBar: navBar("Sleep Log"),
+      endDrawer: hamburgerMenu(context),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -56,9 +63,7 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
               Padding(padding: EdgeInsets.all(15)),
               Text(
                 DateFormat("EEEE MMMM d, y").format(date),
-                style: TextStyle(
-                    fontSize: 20
-                ),
+                style: TextStyle(fontSize: 20),
               ),
               Padding(padding: EdgeInsets.all(10)),
               Text('Asleep At'),
@@ -77,44 +82,39 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
                 },
               ),
               Padding(padding: EdgeInsets.all(5)),
-              Row(
-                  children: [
-                    Checkbox(
-                      value: hadDream,
-                      onChanged: (selected) {
-                        if (selected != null) {
-                          updateHadDream(selected);
+              Row(children: [
+                Checkbox(
+                  value: hadDream,
+                  onChanged: (selected) {
+                    if (selected != null) {
+                      updateHadDream(selected);
 
-                          // Reset nightmare checkbox if dream checkbox is unselected
-                          if(!selected)
-                            updateHadNightmare(false);
-                        }
-                      },
-                    ),
-                    Text('Had a Dream')
-                  ]
-              ),
-              Row(
-                  children: [
-                    Checkbox(
-                      value: hadNightmare,
-                      // Only enable the nightmare checkbox if the user has dreamt
-                      onChanged: !hadDream ? null : (selected) {
-                        if (selected != null)
-                          updateHadNightmare(selected);
-                      },
-                    ),
-                    Text('Had a Nightmare')
-                  ]
-              ),
+                      // Reset nightmare checkbox if dream checkbox is unselected
+                      if (!selected) updateHadNightmare(false);
+                    }
+                  },
+                ),
+                Text('Had a Dream')
+              ]),
+              Row(children: [
+                Checkbox(
+                  value: hadNightmare,
+                  // Only enable the nightmare checkbox if the user has dreamt
+                  onChanged: !hadDream
+                      ? null
+                      : (selected) {
+                          if (selected != null) updateHadNightmare(selected);
+                        },
+                ),
+                Text('Had a Nightmare')
+              ]),
               Padding(padding: EdgeInsets.all(5)),
               Text('Sleep Quality'),
               Padding(padding: EdgeInsets.all(2)),
               DropdownMenu<SleepQuality>(
                 dropdownMenuEntries: sleepQualityEntries,
                 onSelected: (SleepQuality? quality) {
-                  if(quality != null)
-                    updateSleepQuality(quality);
+                  if (quality != null) updateSleepQuality(quality);
                 },
                 initialSelection: selectedSleepQuality,
               ),
@@ -122,12 +122,26 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
               Text('Woke Up'),
               TimesWokenUpCounter(
                   initialCount: timesWokenUp,
-                  onCountChanged: updateTimesWokenUp
+                  onCountChanged: updateTimesWokenUp),
+              Padding(padding: EdgeInsets.all(10)),
+              PrimaryButton(
+                title: "Log sleep data",
+                onPress: () {
+                  widget.presenter.onLogClicked(
+                      asleepTime,
+                      awakeTime,
+                      date,
+                      hadDream,
+                      hadNightmare,
+                      selectedSleepQuality,
+                      timesWokenUp);
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (BuildContext context) {
+                    return SleepStatsPage(new SleepStatsPresenter());
+                  }));
+                },
               ),
-              ElevatedButton(
-                  onPressed: () { widget.presenter.onLogClicked(asleepTime, awakeTime, date, hadDream, hadNightmare, selectedSleepQuality, timesWokenUp); },
-                  child: Text('Log Sleep Data'),
-              ),
+
             ],
           ),
         ),
@@ -179,11 +193,8 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
 }
 
 class TimesWokenUpCounter extends StatefulWidget {
-  const TimesWokenUpCounter({
-    super.key,
-    required this.initialCount,
-    required this.onCountChanged
-  });
+  const TimesWokenUpCounter(
+      {super.key, required this.initialCount, required this.onCountChanged});
 
   final int initialCount;
   final Function(int) onCountChanged;
@@ -199,20 +210,20 @@ class _TimesWokenUpCounterState extends State<TimesWokenUpCounter> {
     return Row(
       children: [
         IconButton(
-            onPressed: (count == 1) ? null : () {
-              count--;
-              widget.onCountChanged(count);
-            },
-            icon: Icon(Icons.remove_circle_outline)
-        ),
+            onPressed: (count == 1)
+                ? null
+                : () {
+                    count--;
+                    widget.onCountChanged(count);
+                  },
+            icon: Icon(Icons.remove_circle_outline)),
         Text(count.toString() + " ${(count == 1) ? 'time' : 'times'}"),
         IconButton(
             onPressed: () {
               count++;
               widget.onCountChanged(count);
             },
-            icon: Icon(Icons.add_circle_outline)
-        )
+            icon: Icon(Icons.add_circle_outline))
       ],
     );
   }

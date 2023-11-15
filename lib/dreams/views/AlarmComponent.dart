@@ -4,13 +4,12 @@ import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
 import '../presenter/AlarmPresenter.dart';
 import '../views/AlarmView.dart';
 import '../viewmodel/AlarmViewModel.dart';
+import 'package:units/dreams/views/components/Navigation.dart';
 
 class AlarmHomePage extends StatefulWidget {
   final AlarmPresenter presenter;
 
-  AlarmHomePage(this.presenter, {required Key? key, required this.title})
-      : super(key: key);
-  final String title;
+  AlarmHomePage(this.presenter);
 
   @override
   _AlarmHomePageState createState() => _AlarmHomePageState();
@@ -41,10 +40,8 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Alarms'),
-        centerTitle: true,
-      ),
+      appBar: navBar("Add Alarm"),
+      endDrawer: hamburgerMenu(context),
       body: Center(
           child: Column(children: <Widget>[
         SizedBox(height: 30),
