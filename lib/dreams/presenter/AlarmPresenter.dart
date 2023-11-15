@@ -4,12 +4,15 @@ import 'package:units/dreams/views/AlarmView.dart';
 import '../views/AlarmComponent.dart';
 import '../viewmodel/AlarmViewModel.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+import '../views/schedule_view.dart';
+import '../utils/Alarm.dart';
 
 class AlarmPresenter {
   void onAlarmCreateClicked(int hoursEntered, int minutesEntered) {}
   void onAlarmViewClicked() {}
   set alarmView(AlarmView value) {}
 }
+
 
 class BasicAlarmPresenter implements AlarmPresenter {
   AlarmViewModel _alarmViewModel = AlarmViewModel();
@@ -26,6 +29,7 @@ class BasicAlarmPresenter implements AlarmPresenter {
 
   @override
   void onAlarmCreateClicked(int hoursEntered, int minutesEntered) {
+    final newAlarm = Alarm(hoursEntered, minutesEntered);
     FlutterAlarmClock.createAlarm(hoursEntered, minutesEntered);
   }
 
