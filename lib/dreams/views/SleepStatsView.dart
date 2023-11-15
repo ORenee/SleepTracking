@@ -52,6 +52,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                       StatsChart(
                         // chart for sleep data
                         data: statsData,
+
                       ),
                       SizedBox(height: 30),
                       PrimaryButton(
@@ -77,7 +78,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                     Text('Sleep Journal',
                         style: TextStyle(
                           // your text
-                            fontSize: 30.0,
+                            fontSize: 26.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
                     SizedBox(height: 40),
@@ -120,7 +121,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                     Text('Health Information',
                         style: TextStyle(
                           // your text
-                            fontSize: 30.0,
+                            fontSize: 26.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
                     SizedBox(height: 30),
