@@ -7,6 +7,7 @@ import '../presenter/SleepStatsPresenter.dart';
 import '../utils/StatsSeries.dart';
 import '../views/components/StatsChart.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../views/components/CustomWidgets.dart';
 
 class SleepStatsPage extends StatefulWidget {
   final SleepStatsPresenterBase presenter;
@@ -48,15 +49,25 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                     padding: const EdgeInsets.all(15.0),
                     decoration: BoxDecoration(color: AppColors.white),
                     child: Column(children: [
-                      StatsChart(// chart for sleep data
+                      StatsChart(
+                        // chart for sleep data
                         data: statsData,
                       ),
                       SizedBox(height: 30),
-                      addDreamButton(),
-                ]));
+                      PrimaryButton(
+                        title: "Add sleep data",
+                        onPress: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      SleepLogPage(new SleepLogPresenter())));
+                        },
+                      ),
+                    ]));
               }),
           Container(
-              // sleep journal box
+            // sleep journal box
               margin: const EdgeInsets.all(25.0),
               padding: const EdgeInsets.all(15.0),
               decoration: BoxDecoration(color: AppColors.white),
@@ -65,19 +76,39 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                   children: <Widget>[
                     Text('Sleep Journal',
                         style: TextStyle(
-                            // your text
+                          // your text
                             fontSize: 30.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
-                    SizedBox(height: 30),
-                    addDreamButton(), // your button beneath text
-                    SizedBox(height: 30),
-                    viewJournalButton(), // your button beneath text
+                    SizedBox(height: 40),
+                    PrimaryButton(
+                      title: "Add dream",
+                      onPress: () {
+                        // TODO: navigate to add dream page
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    SleepStatsPage(new SleepStatsPresenter())));
+                      },
+                    ),
+                    SizedBox(height: 40),
+                    PrimaryButton(
+                      title: "View",
+                      onPress: () {
+                        // TODO: navigate to view dreams page
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    SleepStatsPage(new SleepStatsPresenter())));
+                      },
+                    ), // your button beneath text
                   ],
                 ),
               )),
           Container(
-              // health info box
+            // health info box
               margin: const EdgeInsets.all(25.0),
               padding: const EdgeInsets.all(15.0),
               decoration: BoxDecoration(
@@ -88,60 +119,25 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                   children: <Widget>[
                     Text('Health Information',
                         style: TextStyle(
-                            // your text
+                          // your text
                             fontSize: 30.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
                     SizedBox(height: 30),
-                    viewHealthButton(), // your button beneath text
+                    PrimaryButton(
+                      title: "View",
+                      onPress: () {
+                        // TODO: navigate to view health info page
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    SleepStatsPage(new SleepStatsPresenter())));
+                      },
+                    ), // your button beneath text
                   ],
                 ),
               )),
         ]));
-  }
-
-  ElevatedButton addDreamButton() {
-    return primaryButton();
-  }
-
-  ElevatedButton primaryButton() {
-    return ElevatedButton(
-    onPressed: () {
-      Navigator.push(context,MaterialPageRoute(builder: (context) => SleepLogPage(new SleepLogPresenter())));
-      },
-    style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.darkPink,
-        textStyle: TextStyle(color: AppColors.white)),
-    child: Text(
-      'Add sleep data',
-      style: TextStyle(fontSize: 16.9),
-    ),
-  );
-  }
-
-  ElevatedButton viewJournalButton() {
-    return ElevatedButton(
-      onPressed: getStatsData, // TODO: navigate to dream journal overview
-      style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.blueAccent.shade700,
-          textStyle: TextStyle(color: Colors.white70)),
-      child: Text(
-        'View',
-        style: TextStyle(fontSize: 16.9),
-      ),
-    );
-  }
-
-  ElevatedButton viewHealthButton() {
-    return ElevatedButton(
-      onPressed: getStatsData, // TODO: navigate to health information overview
-      style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.blueAccent.shade700,
-          textStyle: TextStyle(color: Colors.white70)),
-      child: Text(
-        'View',
-        style: TextStyle(fontSize: 16.9),
-      ),
-    );
   }
 }
