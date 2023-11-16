@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import '../presenter/SleepStatsPresenter.dart';
@@ -97,12 +99,11 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                     PrimaryButton(
                       title: "View",
                       onPress: () {
-                        // TODO: navigate to view dreams page
                         Navigator.push(
                             context,
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    SleepStatsPage(new SleepStatsPresenter())));
+                                    DreamsPage(new DreamsPresenter())));
                       },
                     ), // your button beneath text
                   ],
