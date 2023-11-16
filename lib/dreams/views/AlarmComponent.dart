@@ -1,10 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+import 'package:units/dreams/views/schedule_view.dart';
 import '../presenter/AlarmPresenter.dart';
 import '../views/AlarmView.dart';
 import '../viewmodel/AlarmViewModel.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../utils/AlarmList.dart';
+import '../utils/Alarm.dart';
 
 class AlarmHomePage extends StatefulWidget {
   final AlarmPresenter presenter;
@@ -21,11 +24,16 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
   void initState() {
     super.initState();
     this.widget.presenter.alarmView = this;
+    print(SchedulePage.alarmList.isEmpty);
   }
 
   @override
   void onAlarmCreateClicked(int hoursEntered, int minutesEntered) {
-    this.widget.presenter.onAlarmCreateClicked(hoursEntered, minutesEntered);
+    SchedulePage.alarmList.last.setAlarmValues(hoursEntered, minutesEntered);
+    // SchedulePage.alarmList.length
+    print(SchedulePage.alarmList.last.alarmTime + "------------------");
+    FlutterAlarmClock.createAlarm(hoursEntered, minutesEntered);
+    //this.widget.presenter.onAlarmCreateClicked(hoursEntered, minutesEntered);
   }
 
   @override
