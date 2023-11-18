@@ -12,6 +12,11 @@ import 'dreams/views/dreams_component.dart';
 import 'dreams/presenter/dreams_presenter.dart';
 import 'dreams/views/components/Navigation.dart';
 import 'package:units/dreams/views/components/Constants.dart';
+import 'dreams/views/welcome_screen.dart';
+import 'dreams/views/home_screen.dart';
+import 'dreams/views/login_screen.dart';
+import 'dreams/views/signup_screen.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,24 +27,14 @@ void main() async {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-
     return MaterialApp(
-        home: SchedulePage()
+      initialRoute: 'welcome_screen',
+      routes: {
+        'welcome_screen': (context) => WelcomeScreen(),
+        'registration_screen': (context) => RegistrationScreen(),
+        'login_screen': (context) => LoginScreen(),
+        'home_screen': (context) => SchedulePage()
+      },
     );
-  }
-
-
-}
-
-class SplashScreen extends StatefulWidget {
-  @override
-  _SplashScreen createState() => _SplashScreen();
-}
-
-class _SplashScreen extends State<SplashScreen> {
-  @override
-  Widget build(BuildContext context) {
-    return new HomePage(
-      new BasicPresenter(), title: 'Sweet Dreams', key: Key("UNITS"),);
   }
 }
