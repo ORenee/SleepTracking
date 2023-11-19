@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:units/dreams/utils/SleepQuality.dart';
+import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
 import '../viewmodel/Database.dart';
@@ -13,7 +13,7 @@ class SleepLogPresenterBase {
       DateTime date,
       bool hadDream,
       bool hadNightmare,
-      SleepQuality sleepQuality,
+      Quality sleepQuality,
       int timesWokenUp
   ) {
 
@@ -30,7 +30,7 @@ class SleepLogPresenter implements SleepLogPresenterBase {
       DateTime date,
       bool hadDream,
       bool hadNightmare,
-      SleepQuality sleepQuality,
+      Quality sleepQuality,
       int timesWokenUp
   ) {
     SleepData newData = SleepData(asleepTime, awakeTime, date, hadDream, hadNightmare, sleepQuality, timesWokenUp);

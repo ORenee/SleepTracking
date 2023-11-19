@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:units/dreams/utils/SleepQuality.dart';
-import 'package:units/dreams/utils/constants.dart';
+import 'package:units/dreams/utils/Quality.dart';
+import 'package:units/dreams/utils/Constants.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
 class Database {
@@ -69,28 +69,28 @@ Future<List<SleepData>> getSleepData(String username) async {
 
             // TODO: make this conversion better(future sprint, once it is actually used)
             String sleepQualityString = docSnapShot.get(SLEEP_QUALITY_FIELD);
-            SleepQuality sleepQuality;
+            Quality sleepQuality;
             switch(sleepQualityString) {
               case "Excellent":
-                sleepQuality = SleepQuality.excellent;
+                sleepQuality = Quality.excellent;
                 break;
               case "Very Good":
-                sleepQuality = SleepQuality.veryGood;
+                sleepQuality = Quality.veryGood;
                 break;
               case "Good":
-                sleepQuality = SleepQuality.good;
+                sleepQuality = Quality.good;
                 break;
               case "Decent":
-                sleepQuality = SleepQuality.decent;
+                sleepQuality = Quality.decent;
                 break;
               case "Poor":
-                sleepQuality = SleepQuality.poor;
+                sleepQuality = Quality.poor;
                 break;
               case "Terrible":
-                sleepQuality = SleepQuality.terrible;
+                sleepQuality = Quality.terrible;
                 break;
               default:
-                sleepQuality = SleepQuality.excellent;
+                sleepQuality = Quality.excellent;
             }
 
             data.add(SleepData(bedTime, wakeUp, date, hadDream, hadNightmare, sleepQuality, timesWokenUp));

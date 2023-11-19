@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:charts_flutter/flutter.dart' as charts;
 import 'package:intl/intl.dart';
 import 'package:units/dreams/utils/StatsSeries.dart';
-import '~/../Constants.dart';
+
+import '../../utils/Constants.dart';
 
 class StatsChart extends StatelessWidget {
   final List<StatsSeries> data;

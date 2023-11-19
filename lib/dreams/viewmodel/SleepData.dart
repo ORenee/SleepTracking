@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../utils/SleepQuality.dart';
+import '../utils/Quality.dart';
 
 
 class SleepData {
@@ -9,7 +9,7 @@ class SleepData {
   DateTime date;
   bool hadDream;
   bool hadNightmare;
-  SleepQuality sleepQuality;
+  Quality sleepQuality;
   int timesWokenUp;
 
   // constructor - auto assigns values to variables

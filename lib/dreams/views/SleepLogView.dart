@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/SleepLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
-import 'package:units/dreams/utils/SleepQuality.dart';
+import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/components/CustomWidgets.dart';
 import 'package:units/dreams/views/components/TimeSelector.dart';
@@ -17,7 +17,7 @@ class SleepLogView {
 
   void updateHadNightmare(bool nightmare) {}
 
-  void updateSleepQuality(SleepQuality quality) {}
+  void updateSleepQuality(Quality quality) {}
 
   void updateTimesWokenUp(int count) {}
 }
@@ -38,16 +38,16 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
   DateTime date = DateTime.now();
   bool hadDream = false;
   bool hadNightmare = false;
-  SleepQuality selectedSleepQuality = SleepQuality.excellent;
+  Quality selectedSleepQuality = Quality.excellent;
   int timesWokenUp = 1;
 
   @override
   Widget build(BuildContext context) {
-    final List<DropdownMenuEntry<SleepQuality>> sleepQualityEntries =
-        <DropdownMenuEntry<SleepQuality>>[];
+    final List<DropdownMenuEntry<Quality>> sleepQualityEntries =
+        <DropdownMenuEntry<Quality>>[];
     // Convert all the values of SleepQuality enum into DropDownMenuEntry
-    for (final SleepQuality descriptor in SleepQuality.values) {
-      sleepQualityEntries.add(DropdownMenuEntry<SleepQuality>(
+    for (final Quality descriptor in Quality.values) {
+      sleepQualityEntries.add(DropdownMenuEntry<Quality>(
           value: descriptor, label: descriptor.name));
     }
 
@@ -111,9 +111,9 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
               Padding(padding: EdgeInsets.all(5)),
               Text('Sleep Quality'),
               Padding(padding: EdgeInsets.all(2)),
-              DropdownMenu<SleepQuality>(
+              DropdownMenu<Quality>(
                 dropdownMenuEntries: sleepQualityEntries,
-                onSelected: (SleepQuality? quality) {
+                onSelected: (Quality? quality) {
                   if (quality != null) updateSleepQuality(quality);
                 },
                 initialSelection: selectedSleepQuality,
@@ -178,7 +178,7 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
   }
 
   @override
-  void updateSleepQuality(SleepQuality sleepQuality) {
+  void updateSleepQuality(Quality sleepQuality) {
     setState(() {
       selectedSleepQuality = sleepQuality;
     });

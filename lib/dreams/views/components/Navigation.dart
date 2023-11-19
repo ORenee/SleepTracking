@@ -7,7 +7,7 @@ import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/calendar_view.dart';
 import 'package:units/dreams/views/schedule_view.dart';
-import 'package:units/dreams/views/components/Constants.dart';
+import '../../utils/Constants.dart';
 
 AppBar navBar(String title) {
   return AppBar( // top bar
