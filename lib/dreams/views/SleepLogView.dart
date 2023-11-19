@@ -52,7 +52,7 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
     }
 
     return Scaffold(
-      appBar: navBar("Sleep Log"),
+      appBar: navBar("Sleep Log", context),
       endDrawer: hamburgerMenu(context),
       body: Center(
         child: Padding(

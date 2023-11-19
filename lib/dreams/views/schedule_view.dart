@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 
 class SchedulePage extends StatefulWidget {
@@ -67,7 +68,12 @@ class _HomePageState extends State<SchedulePage> {
     );
 
     return Scaffold(
-      appBar: navBar("Schedule"),
+      appBar: AppBar(
+        // schedule has it's own appbar so it never has a back arrow on it
+        backgroundColor: AppColors.darkGreen,
+        title: Text("Schedule"),
+        automaticallyImplyLeading: false,
+      ),
       endDrawer: hamburgerMenu(context),
         backgroundColor: Color(0xff83C760),
         body: ListView(

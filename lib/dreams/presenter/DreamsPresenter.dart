@@ -7,7 +7,7 @@ import '../utils/StatsSeries.dart';
 
 class DreamsPresenterBase {
   Future<List<Dream>> getDreams() async { return <Dream>[];}
-  Future<Dream> getDream() async {return Dream(DateTime.now(), "", "");}
+  Future<Dream> getDream(int id) async {return Dream(DateTime.now(), "", "");}
 }
 
 class DreamsPresenter implements DreamsPresenterBase{
@@ -32,7 +32,7 @@ class DreamsPresenter implements DreamsPresenterBase{
     return dreams;
   }
 
-  Future<Dream> getDream() async {
+  Future<Dream> getDream(int id) async {
     return Dream(DateTime(2023, 11, 5), "Spooky", "This is the description of the dream.");
   }
 }

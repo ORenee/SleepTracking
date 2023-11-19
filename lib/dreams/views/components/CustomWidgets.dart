@@ -68,11 +68,7 @@ class SecondaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(left: 10, top: 0, right: 10, bottom: 0),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6!),
-        //when button is dissable means isSelected = false the color is with 50% opacity
-      ),
+      padding: EdgeInsets.only(left: 0, top: 0, right: 10, bottom: 0),
       child: TextButton(
         onPressed: isSelected!
             ? onPress

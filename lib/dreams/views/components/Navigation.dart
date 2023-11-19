@@ -1,20 +1,33 @@
+
 import 'package:flutter/material.dart';
-import 'package:units/dreams/presenter/AlarmPresenter.dart';
 import 'package:units/dreams/presenter/SleepLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
-import 'package:units/dreams/views/AlarmComponent.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/calendar_view.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 
-AppBar navBar(String title) {
+// Can specify a specific page to navigate back to.
+// If a page is not specified, it just goes back to the last page you visited
+AppBar navBar(String title, BuildContext context, { Function? onPress }) {
   return AppBar( // top bar
     backgroundColor: AppColors.darkGreen,
     title: Text(title),
+    leading: IconButton(
+      icon: Icon(Icons.arrow_back),
+      onPressed: () {
+        if(onPress == null){
+          Navigator.of(context).pop();
+        }
+        else{
+          onPress();
+        }
+      },
+    )
   );
 }
+
 
 Drawer hamburgerMenu(BuildContext context) {
   return Drawer( // hamburger menu

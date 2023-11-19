@@ -9,8 +9,12 @@ class Dream {
 
   Dream(this.date, this.title, this.description);
 
-  String getDateFormatted(){
+  String getDateFormattedShort(){
     return DateFormat("M/d").format(date);
+  }
+
+  String getDateFormattedLong(){
+    return DateFormat(DateFormat.MONTH_WEEKDAY_DAY).format(date);
   }
 
   String getTitle(){

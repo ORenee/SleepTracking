@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/Dream.dart';
 import 'package:units/dreams/views/AddDreamView.dart';
+import 'package:units/dreams/views/DreamDetailsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import '../utils/StatsSeries.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
@@ -32,7 +33,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: navBar("Dreams"),
+        appBar: navBar("Dreams", context),
         endDrawer: hamburgerMenu(context),
         backgroundColor: AppColors.lightPink,
         body: ListView(children: [
@@ -45,7 +46,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                   Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => AddDreamsPage(this.widget.presenter, 1)));
+                          builder: (context) => AddDreamsPage(this.widget.presenter, 0)));
                 },
                 title: "Add dream",
               ))),
@@ -85,13 +86,13 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                   context,
                                                   MaterialPageRoute(
                                                       builder: (context) =>
-                                                          DreamsPage(
-                                                              new DreamsPresenter())));
+                                                          DreamDetailsPage(
+                                                              new DreamsPresenter(), 1)));
                                             },
                                             child: Row(
                                               children: [
                                                 Text(
-                                                  dream.getDateFormatted(),
+                                                  dream.getDateFormattedShort(),
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                       fontSize: 20,
