@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/AlarmPresenter.dart';
-import 'package:units/dreams/presenter/SleepLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/views/AlarmComponent.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
@@ -9,10 +8,12 @@ import 'package:units/dreams/views/calendar_view.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import '../../utils/Constants.dart';
 
-AppBar navBar(String title) {
+// square brackets = optional parameter
+AppBar navBar(String title, [PreferredSizeWidget? tabBar]) {
   return AppBar( // top bar
     backgroundColor: AppColors.darkGreen,
     title: Text(title),
+    bottom: tabBar,
   );
 }
 
@@ -54,17 +55,17 @@ Drawer hamburgerMenu(BuildContext context) {
             }));
           },
         ),
-        ListTile( // statistics page link
-          leading: Icon(
-            Icons.bed_rounded,
-          ),
-          title: const Text('Enter Sleep Data'),
-          onTap: () {
-            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-              return SleepLogPage(new SleepLogPresenter());
-            }));
-          },
-        ),
+        // ListTile( // statistics page link
+        //   leading: Icon(
+        //     Icons.bed_rounded,
+        //   ),
+        //   title: const Text('Enter Sleep Data'),
+        //   onTap: () {
+        //     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+        //       return SleepLogPage(new SleepLogPresenter());
+        //     }));
+        //   },
+        // ),
       ],
     ),
   );

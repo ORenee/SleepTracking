@@ -6,32 +6,28 @@ import 'components/DailyJournalEntry.dart';
 import 'components/Navigation.dart';
 
 class DailyJournalLogView {
-
+  // TODO
 }
 
-class DailyEventsLogPage extends StatefulWidget {
+class DailyJournalLogPage extends StatefulWidget {
   //final EatingHabitsPresenter presenter;
 
-  DailyEventsLogPage();
+  DailyJournalLogPage();
 
   @override
-  _DailyEventsLogPageState createState() => _DailyEventsLogPageState();
+  _DailyJournalLogPageState createState() => _DailyJournalLogPageState();
 }
 
-class _DailyEventsLogPageState extends State<DailyEventsLogPage> implements DailyJournalLogView {
+class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements DailyJournalLogView {
   //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
   DateTime date = DateTime.now();
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: navBar("Sleep Log"),
-      endDrawer: hamburgerMenu(context),
-      resizeToAvoidBottomInset : false,
       body: SingleChildScrollView(
         child: Padding(
-            padding: const EdgeInsets.all(15),
+            padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

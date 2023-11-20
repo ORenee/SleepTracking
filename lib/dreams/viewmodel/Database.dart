@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:intl/intl.dart';
 import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/utils/Constants.dart';
+import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
 class Database {
@@ -14,8 +16,8 @@ final database = FirebaseFirestore.instance.collection("SleepStats");
    * - to get minutes, do remainder ( x % y )
    */
 
-Future<List<SleepData>> getSleepData(String username) async {
-  var data = <SleepData>{};
+Future<List<DailyLogData>> getSleepData(String username) async {
+  var data = <DailyLogData>{};
   DateTime todaysDate = DateTime.now();
   DateTime lastWeek = todaysDate.subtract(Duration(days: 7));
   bool sameMonth = todaysDate.month == lastWeek.month;
@@ -93,7 +95,13 @@ Future<List<SleepData>> getSleepData(String username) async {
                 sleepQuality = Quality.excellent;
             }
 
-            data.add(SleepData(bedTime, wakeUp, date, hadDream, hadNightmare, sleepQuality, timesWokenUp));
+            data.add(
+              DailyLogData(
+                  date,
+                  username,
+                  SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp)
+              )
+            );
           }
           return data.toList(growable: true);
         },
@@ -102,19 +110,47 @@ Future<List<SleepData>> getSleepData(String username) async {
     return data.toList(growable: true);
   }
 
-  void pushSleepData(SleepData data, String username) {
+  void pushSleepData(DailyLogData data) {
     // TODO: add key for data with username and date(future sprint)
-    database.doc().set({
-      USERNAME_FIELD : username,
+    database.doc(getDocumentID(data.username, data.date)).set({
+      USERNAME_FIELD : data.username,
       DAY_FIELD : data.date.day,
       MONTH_FIELD : data.date.month,
       YEAR_FIELD : data.date.year,
-      BED_TIME_FIELD : data.timeToMinutes(data.bedTime),
-      WAKE_TIME_FIELD : data.timeToMinutes(data.wakeUpTime),
-      HAD_DREAM_FIELD : data.hadDream,
-      HAD_NIGHTMARE_FIELD : data.hadNightmare,
-      SLEEP_QUALITY_FIELD : data.sleepQuality.name,
-      TIMES_WOKEN_UP_FIELD : data.timesWokenUp
+      BED_TIME_FIELD : data.sleepData.timeToMinutes(data.sleepData.bedTime),
+      WAKE_TIME_FIELD : data.sleepData.timeToMinutes(data.sleepData.wakeUpTime),
+      HAD_DREAM_FIELD : data.sleepData.hadDream,
+      HAD_NIGHTMARE_FIELD : data.sleepData.hadNightmare,
+      SLEEP_QUALITY_FIELD : data.sleepData.sleepQuality.name,
+      TIMES_WOKEN_UP_FIELD : data.sleepData.timesWokenUp
     });
+  }
+
+  // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
+  Future<DailyLogData> createLogFromDatabase(DateTime date, String username) async {
+    DailyLogData test = DailyLogData(date, username, SleepData.empty());
+    await database.doc(getDocumentID(username, date)).get().then (
+        (querySnapshot) {
+          if(querySnapshot.exists) {
+            test = DailyLogData(
+                date,
+                username,
+                SleepData(
+                  TimeOfDay.now(),
+                  TimeOfDay.now(),
+                  true,
+                  true,
+                  Quality.poor,
+                  5
+                )
+            );
+          }
+        }
+    );
+    return test;
+  }
+
+  String getDocumentID(String username, DateTime date) {
+    return username + ": " + DateFormat("yyyy-MM-dd").format(date);
   }
 }

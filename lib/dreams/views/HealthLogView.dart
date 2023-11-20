@@ -5,20 +5,20 @@ import 'package:intl/intl.dart';
 import 'components/CustomWidgets.dart';
 import 'components/Navigation.dart';
 
-class EatingHabitsLogView {
-
+class HealthLogView {
+  // TODO
 }
 
-class EatingHabitsLogPage extends StatefulWidget {
+class HealthLogPage extends StatefulWidget {
   //final EatingHabitsPresenter presenter;
 
-  EatingHabitsLogPage();
+  HealthLogPage();
 
   @override
-  _EatingHabitsLogPageState createState() => _EatingHabitsLogPageState();
+  _HealthLogPageState createState() => _HealthLogPageState();
 }
 
-class _EatingHabitsLogPageState extends State<EatingHabitsLogPage> implements EatingHabitsLogView {
+class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView {
   //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
   DateTime date = DateTime.now();
 
@@ -26,9 +26,7 @@ class _EatingHabitsLogPageState extends State<EatingHabitsLogPage> implements Ea
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: navBar("Sleep Log"),
-      endDrawer: hamburgerMenu(context),
-      body: Center(
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
@@ -112,7 +110,7 @@ class _EatingHabitsLogPageState extends State<EatingHabitsLogPage> implements Ea
               ),
               Padding(padding: EdgeInsets.all(20)),
               PrimaryButton(
-                title: "Log Eating Habits",
+                title: "Log Health Data",
                 onPress: () {
                   // TODO
                 },

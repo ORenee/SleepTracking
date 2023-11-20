@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/AlarmPresenter.dart';
-import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/views/AlarmComponent.dart';
 import 'package:units/dreams/views/DailyJournalLogView.dart';
-import 'package:units/dreams/views/EatingHabitsLogView.dart';
+import 'package:units/dreams/views/DailyLogView.dart';
+import 'package:units/dreams/views/HealthLogView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/calendar_view.dart';
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return MaterialApp(
-        home: DailyEventsLogPage()
+        home: DailyLogPage(DailyLogPresenter())
     );
   }
 }

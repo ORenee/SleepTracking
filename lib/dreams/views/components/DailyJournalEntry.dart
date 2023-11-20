@@ -72,7 +72,7 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
           Padding(padding: EdgeInsets.all(10)),
           Row(
             children: [
-              PrimaryButton(title: 'Entry', onPress: () { /* TODO */ }),
+              PrimaryButton(title: 'Log Journal Entry', onPress: () { /* TODO */ }),
               Padding(padding: EdgeInsets.all(10)),
               PrimaryButton(title: 'Delete', onPress: () { /* TODO */}),
             ],
