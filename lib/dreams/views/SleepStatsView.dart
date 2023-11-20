@@ -144,7 +144,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                                 builder: (context) =>
                                     SleepStatsPage(new SleepStatsPresenter())));
                       },
-                    ), // your button beneath text
+                    ),
                   ],
                 ),
               )),

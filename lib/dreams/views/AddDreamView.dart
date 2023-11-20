@@ -5,7 +5,6 @@ import 'package:units/dreams/viewmodel/Dream.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
 import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
-import '../utils/StatsSeries.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 import '../views/components/CustomWidgets.dart';
 
@@ -44,9 +43,7 @@ class _AddDreamsState extends State<AddDreamsPage> implements AddDreamsView {
               future: getDream(), // get dream from database
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  print("Error with getting dream " +
-                      this.widget.id +
-                      " from database");
+                  print("Error with getting dream " + this.widget.id + " from database");
                 }
                 return Container(
                     margin: const EdgeInsets.all(25.0),
@@ -65,6 +62,8 @@ class _AddDreamsState extends State<AddDreamsPage> implements AddDreamsView {
                               Spacer(),
                               IconButton(
                                   onPressed: () {
+                                    // if this is an add dream, go back to viewing all dreams.
+                                    // If this is an edit dream, go back to view the dream
                                     if(this.widget.id == 0){
                                       Navigator.push(context, MaterialPageRoute(builder: (context) => DreamsPage(this.widget.presenter)));
                                     }
@@ -109,11 +108,13 @@ class _AddDreamsState extends State<AddDreamsPage> implements AddDreamsView {
                             controller: TextEditingController(text: dream.getDescription()), // auto fill if editing
                           ),
 
+                          // save button
                           Padding(padding: EdgeInsets.all(15)),
                           Center(
                            child: PrimaryButton(
                               title: "Save",
                               onPress: () {
+                                //TODO: add database save
                                 Navigator.push(context, MaterialPageRoute(builder: (context) => DreamDetailsPage(this.widget.presenter, 1)));
                               },
                           )),

@@ -5,7 +5,6 @@ import 'package:units/dreams/viewmodel/Dream.dart';
 import 'package:units/dreams/views/AddDreamView.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
-import '../utils/StatsSeries.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 import '../views/components/CustomWidgets.dart';
 
@@ -39,17 +38,18 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
         body: ListView(children: [
           Container(
               margin: const EdgeInsets.only(top: 25),
-          child:  Align(
-            alignment: Alignment.center,
-              child: PrimaryButton(
-                onPress: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => AddDreamsPage(this.widget.presenter, 0)));
-                },
-                title: "Add dream",
-              ))),
+              child: Align(
+                  alignment: Alignment.center,
+                  child: PrimaryButton(
+                    onPress: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  AddDreamsPage(this.widget.presenter, 0)));
+                    },
+                    title: "Add dream",
+                  ))),
           FutureBuilder(
               future: getDreams(), // populate dreams from database
               builder: (context, snapshot) {
@@ -59,15 +59,16 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                 return Container(
                     margin: const EdgeInsets.all(25.0),
                     child: Column(
-                        children: dreams
-                            .map<Widget>(
-                                (dream) => // for each element in dreams, create a button
+                        children: // for each element in dreams, create a button card
+                          dreams.map<Widget>(
+                                (dream) =>
                                     Container(
                                         margin: EdgeInsets.only(
                                             left: 0,
                                             top: 10,
                                             right: 0,
-                                            bottom: 10),
+                                            bottom: 10
+                                        ),
                                         child: TextButton(
                                             style: ButtonStyle(
                                               backgroundColor:
@@ -79,7 +80,8 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                           left: 15,
                                                           top: 30,
                                                           right: 15,
-                                                          bottom: 30)),
+                                                          bottom: 30)
+                                              ),
                                             ),
                                             onPressed: () {
                                               Navigator.push(
@@ -98,8 +100,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                       fontSize: 20,
                                                       color: AppColors.green),
                                                 ),
-                                                Spacer(),
-                                                // makes it so there is the maximum amount of space between the elements as possible
+                                                Spacer(), // makes it so there is the maximum amount of space between the elements as possible
                                                 Container(
                                                     width: 250,
                                                     child: Expanded(

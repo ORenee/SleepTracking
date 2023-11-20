@@ -3,11 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/Dream.dart';
 import 'package:units/dreams/views/AddDreamView.dart';
-import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
-import '../utils/StatsSeries.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
-import '../views/components/CustomWidgets.dart';
 
 class DreamDetailsPage extends StatefulWidget {
   final DreamsPresenterBase presenter;
