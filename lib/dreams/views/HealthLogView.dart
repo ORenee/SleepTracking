@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:units/dreams/views/components/MeasurementTextField.dart';
 
+import '../presenter/SleepStatsPresenter.dart';
 import '../viewmodel/HealthData.dart';
+import 'SleepStatsView.dart';
 import 'components/CustomWidgets.dart';
 import 'components/Navigation.dart';
 
@@ -82,7 +84,13 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
               Padding(padding: EdgeInsets.all(20)),
               PrimaryButton(
                 title: "Log Health Data",
-                onPress: () { widget.onLogClicked(widget.healthData); }
+                onPress: () {
+                  widget.onLogClicked(widget.healthData);
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (BuildContext context) {
+                    return SleepStatsPage(new SleepStatsPresenter());
+                  }));
+                }
               ),
             ]
           ),

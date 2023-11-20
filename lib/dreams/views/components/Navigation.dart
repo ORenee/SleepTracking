@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/AlarmPresenter.dart';
+import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/views/AlarmComponent.dart';
+import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/calendar_view.dart';
@@ -56,17 +58,17 @@ Drawer hamburgerMenu(BuildContext context) {
             }));
           },
         ),
-        // ListTile( // statistics page link
-        //   leading: Icon(
-        //     Icons.bed_rounded,
-        //   ),
-        //   title: const Text('Enter Sleep Data'),
-        //   onTap: () {
-        //     Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-        //       return SleepLogPage(new SleepLogPresenter());
-        //     }));
-        //   },
-        // ),
+        ListTile( // statistics page link
+          leading: Icon(
+            Icons.bed_rounded,
+          ),
+          title: const Text('Enter Sleep Data'),
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+              return DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck");
+            }));
+          },
+        ),
       ],
     ),
   );

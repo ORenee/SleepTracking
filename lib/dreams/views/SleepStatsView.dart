@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:units/dreams/presenter/DailyLogPresenter.dart';
+import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/Constants.dart';
@@ -56,11 +58,12 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                       PrimaryButton(
                         title: "Add sleep data",
                         onPress: () {
-                          // Navigator.push(
-                          //     context,
-                          //     MaterialPageRoute(
-                          //         builder: (context) =>
-                          //             SleepLogPage(new SleepLogPresenter())));
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      // TODO: add option to choose what day you are editing
+                                      DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck")));
                         },
                       ),
                     ]));
