@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:units/dreams/views/components/Constants.dart';
+import '../../utils/Constants.dart';
 
 class PrimaryButton extends StatelessWidget {
 //Here we make some parameters optional because they remain same in alot of screens in Flutter app

@@ -1,0 +1,136 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:units/dreams/views/components/MeasurementTextField.dart';
+
+import '../presenter/SleepStatsPresenter.dart';
+import '../viewmodel/HealthData.dart';
+import 'SleepStatsView.dart';
+import 'components/CustomWidgets.dart';
+import 'components/Navigation.dart';
+
+class HealthLogView {
+  void updateCaloriesConsumed(int calories) {}
+  void updateCaffeineConsumed(int caffeine) {}
+  void updateSugarConsumed(int sugar) {}
+  void updateHoursExercised(int hours) {}
+  void updateMinutesExercised(int minutes) {}
+}
+
+class HealthLogPage extends StatefulWidget {
+  final Function (HealthData data) onLogClicked;
+  final HealthData healthData;
+
+  HealthLogPage(this.healthData, this.onLogClicked);
+
+  @override
+  _HealthLogPageState createState() => _HealthLogPageState();
+}
+
+
+class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView {
+  //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Calories Consumed'),
+              MeasurementTextField(
+                  initialValue: widget.healthData.calories,
+                  unit: 'calories',
+                  onChanged: (newValue) { updateCaloriesConsumed(newValue); }
+              ),
+              Padding(padding: EdgeInsets.all(20)),
+              Text('Caffeine Consumed'),
+              MeasurementTextField(
+                  initialValue: widget.healthData.caffeine,
+                  unit: 'mg',
+                  onChanged: updateCaffeineConsumed
+              ),
+              Padding(padding: EdgeInsets.all(20)),
+              Text('Sugar Consumed'),
+              MeasurementTextField(
+                  initialValue: 0,
+                  unit: 'grams',
+                  onChanged: (newValue) { }
+              ),
+              Padding(padding: EdgeInsets.all(20)),
+              Text('Time Exercised'),
+              Row(
+                children: [
+                  Expanded (
+                    child: MeasurementTextField(
+                      initialValue: widget.healthData.hoursExercised,
+                      unit: 'hours',
+                      onChanged: updateHoursExercised,
+                    )
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+                  Expanded(
+                    child: MeasurementTextField(
+                      initialValue: widget.healthData.minutesExercised,
+                      unit: 'minutes',
+                      onChanged: updateMinutesExercised,
+                    )
+                  )
+                ],
+              ),
+              Padding(padding: EdgeInsets.all(20)),
+              PrimaryButton(
+                title: "Log Health Data",
+                onPress: () {
+                  widget.onLogClicked(widget.healthData);
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (BuildContext context) {
+                    return SleepStatsPage(new SleepStatsPresenter());
+                  }));
+                }
+              ),
+            ]
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void updateCaloriesConsumed(int calories) {
+    setState(() {
+      widget.healthData.calories = calories;
+    });
+  }
+
+  @override
+  void updateCaffeineConsumed(int caffeine) {
+    setState(() {
+      widget.healthData.caffeine = caffeine;
+    });
+  }
+
+  @override
+  void updateSugarConsumed(int sugar) {
+    setState(() {
+      widget.healthData.sugar = sugar;
+    });
+  }
+
+  @override
+  void updateHoursExercised(int hours) {
+    setState(() {
+      widget.healthData.hoursExercised = hours;
+    });
+  }
+
+  @override
+  void updateMinutesExercised(int minutes) {
+    setState(() {
+      widget.healthData.minutesExercised = minutes;
+    });
+  }
+}

@@ -16,14 +16,6 @@ class DreamsPresenter implements DreamsPresenterBase{
 
   @override
   Future<List<Dream>> getDreams() async {
-    final data = await database.getSleepData("katie sjobeck");
-    List<StatsSeries> series = <StatsSeries>[];
-    StatsSeries currentSeries;
-    data.forEach((element){
-      currentSeries = StatsSeries(date: element.getDate(),
-          timeAsleep: element.getTimeAsleep().inHours);
-      series.add(currentSeries);
-    });
 
     final dreams = <Dream>[];
     dreams.add(Dream(DateTime(2023, 11, 5), "Spooky", "This is the description of the dream."));
