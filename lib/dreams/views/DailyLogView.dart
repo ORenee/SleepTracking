@@ -60,8 +60,8 @@ class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
             return TabBarView(
               children: [ // Pages must be in the same order as their corresponding tabs
                 DailyJournalLogPage(),
-                SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(newData, widget.date, widget.username);}),
-                HealthLogPage(HealthData.empty(), (newData) { }),
+                SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(log, newData);}),
+                HealthLogPage(log.healthData, (newData) { widget.presenter.onHealthLogClicked(log, newData);}),
               ],
             );
           }

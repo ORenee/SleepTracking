@@ -6,6 +6,8 @@ import 'package:units/dreams/utils/Constants.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
+import 'HealthData.dart';
+
 class Database {
 
 final database = FirebaseFirestore.instance.collection("SleepStats");
@@ -65,7 +67,7 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     return data.toList(growable: true);
   }
 
-  void pushSleepData(DailyLogData data) {
+  void pushData(DailyLogData data) {
     database.doc(getDocumentID(data.username, data.date)).set({
       USERNAME_FIELD : data.username,
       DAY_FIELD : data.date.day,
@@ -76,13 +78,18 @@ Future<List<DailyLogData>> getSleepData(String username) async {
       HAD_DREAM_FIELD : data.sleepData.hadDream,
       HAD_NIGHTMARE_FIELD : data.sleepData.hadNightmare,
       SLEEP_QUALITY_FIELD : data.sleepData.sleepQuality.name,
-      TIMES_WOKEN_UP_FIELD : data.sleepData.timesWokenUp
+      TIMES_WOKEN_UP_FIELD : data.sleepData.timesWokenUp,
+      CALORIES_CONSUMED_FIELD : data.healthData.calories,
+      CAFFEINE_CONSUMED_FIELD : data.healthData.caffeine,
+      SUGAR_CONSUMED_FIELD : data.healthData.sugar,
+      HOURS_EXERCISED_FIELD : data.healthData.hoursExercised,
+      MINUTES_EXERCISED_FIELD : data.healthData.minutesExercised,
     });
   }
 
   // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
   Future<DailyLogData> getDatabaseEntry(DateTime date, String username) async {
-    DailyLogData data = DailyLogData(date, username, SleepData.empty());
+    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty());
     await database.doc(getDocumentID(username, date)).get().then (
         (querySnapshot) {
           if(querySnapshot.exists) {
@@ -112,7 +119,18 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     // converts string to Quality enum
     Quality sleepQuality = Quality.values.byName(sleepQualityString.toLowerCase());
 
-    return DailyLogData(date, username, SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp));
+    int caloriesConsumed = docSnapShot.get(CALORIES_CONSUMED_FIELD);
+    int caffeineConsumed = docSnapShot.get(CAFFEINE_CONSUMED_FIELD);
+    int sugarConsumed = docSnapShot.get(SUGAR_CONSUMED_FIELD);
+    int hoursExercised = docSnapShot.get(HOURS_EXERCISED_FIELD);
+    int minutesExercised = docSnapShot.get(MINUTES_EXERCISED_FIELD);
+
+    return DailyLogData(
+        date,
+        username,
+        SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp),
+        HealthData(caloriesConsumed, caffeineConsumed, sugarConsumed, hoursExercised, minutesExercised),
+    );
   }
 
   String getDocumentID(String username, DateTime date) {

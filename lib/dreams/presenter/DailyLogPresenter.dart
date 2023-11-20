@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/utils/Quality.dart';
+import 'package:units/dreams/viewmodel/HealthData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
 import '../viewmodel/DailyLogData.dart';
@@ -7,7 +8,8 @@ import '../viewmodel/Database.dart';
 
 class DailyLogPresenterBase {
   Future<DailyLogData> getDailyLog(DateTime date, String username) async { return DailyLogData.empty();}
-  void onSleepLogClicked(SleepData newData, DateTime date, String username) { }
+  void onSleepLogClicked(DailyLogData dailyLogData, SleepData sleepData) {}
+  void onHealthLogClicked(DailyLogData dailyLogData, HealthData healthData) {}
 }
 
 class DailyLogPresenter implements DailyLogPresenterBase {
@@ -19,7 +21,20 @@ class DailyLogPresenter implements DailyLogPresenterBase {
   }
 
   @override
-  void onSleepLogClicked(SleepData newData, DateTime date, String username) {
-    database.pushSleepData(DailyLogData(date, username, newData));
+  void onSleepLogClicked(DailyLogData dailyLogData, SleepData sleepData) {
+    dailyLogData.sleepData = sleepData;
+    /*
+      need to push health and journal data even if only sleep log is clicked so
+      all fields will appear in the database entry, otherwise an error will be
+      thrown if we try to look for a field that doesn't exist because it wasn't
+      pushed in the first place
+    */
+    database.pushData(dailyLogData);
+  }
+
+  @override
+  void onHealthLogClicked(DailyLogData dailyLogData, HealthData healthData) {
+    dailyLogData.healthData = healthData;
+    database.pushData(dailyLogData);
   }
 }

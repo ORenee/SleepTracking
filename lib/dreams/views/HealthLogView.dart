@@ -42,7 +42,7 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
               MeasurementTextField(
                   initialValue: widget.healthData.calories,
                   unit: 'calories',
-                  onChanged: updateCaloriesConsumed
+                  onChanged: (newValue) { updateCaloriesConsumed(newValue); }
               ),
               Padding(padding: EdgeInsets.all(20)),
               Text('Caffeine Consumed'),
@@ -73,7 +73,7 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
                   Expanded(
                     child: MeasurementTextField(
                       initialValue: widget.healthData.minutesExercised,
-                      unit: 'Minutes',
+                      unit: 'minutes',
                       onChanged: updateMinutesExercised,
                     )
                   )
@@ -82,7 +82,7 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
               Padding(padding: EdgeInsets.all(20)),
               PrimaryButton(
                 title: "Log Health Data",
-                onPress: widget.onLogClicked(widget.healthData),
+                onPress: () { widget.onLogClicked(widget.healthData); }
               ),
             ]
           ),

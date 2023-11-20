@@ -23,15 +23,15 @@ class _MeasurementTextFieldState extends State<MeasurementTextField> {
       keyboardType: TextInputType.number,
       decoration: InputDecoration(
         suffixIcon: Padding( //suffixIcon, this way it don't disappear when the TextField is unfocused
-          padding: EdgeInsets.only(top: 10, left: 5),
+          padding: EdgeInsets.only(top: 12, left: 5),
           //padding to put closer to the line
           child: Text(widget.unit),
         ),
       ),
       initialValue: widget.initialValue.toString(),
       onChanged: (newValue) {
-        widget.onChanged(newValue as int);
-      },
+        widget.onChanged(int.parse(newValue));
+      }
     );
   }
 }

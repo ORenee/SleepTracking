@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return MaterialApp(
-        home: DailyLogPage(DailyLogPresenter(), DateTime(2023, 11, 20), "katie sjobeck")
+        home: DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck")
     );
   }
 }
