@@ -1,9 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/presenter/DailyLogPresenter.dart';
+import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
-import 'package:units/dreams/views/components/Constants.dart';
 import '../presenter/SleepStatsPresenter.dart';
+import '../utils/Constants.dart';
 import '../utils/StatsSeries.dart';
 import '../views/components/StatsChart.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
@@ -61,7 +62,8 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                               context,
                               MaterialPageRoute(
                                   builder: (context) =>
-                                      SleepLogPage(new SleepLogPresenter())));
+                                      // TODO: add option to choose what day you are editing
+                                      DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck")));
                         },
                       ),
                     ]));
