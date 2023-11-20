@@ -6,21 +6,20 @@ import '../viewmodel/DailyLogData.dart';
 import '../viewmodel/Database.dart';
 
 class DailyLogPresenterBase {
-  Database database = Database();
-
-  void onSleepLogClicked(SleepData newData, DateTime date) { }
+  Future<DailyLogData> getDailyLog(DateTime date, String username) async { return DailyLogData.empty();}
+  void onSleepLogClicked(SleepData newData, DateTime date, String username) { }
 }
 
 class DailyLogPresenter implements DailyLogPresenterBase {
   Database database = Database();
 
   @override
-  void onSleepLogClicked(SleepData newData, DateTime date) {
-    //SleepData newData = SleepData(asleepTime, awakeTime, hadDream, hadNightmare, sleepQuality, timesWokenUp);
-    database.pushSleepData(DailyLogData(date, "katie sjobeck" ,newData)); // TODO: change username
+  Future<DailyLogData> getDailyLog(DateTime date, String username) async {
+    return await database.getDatabaseEntry(date, username);
   }
 
-  Future<DailyLogData> getDailyLog(DateTime date, String username) async {
-    return await database.createLogFromDatabase(date, username);
+  @override
+  void onSleepLogClicked(SleepData newData, DateTime date, String username) {
+    database.pushSleepData(DailyLogData(date, username, newData)); // TODO: change username
   }
 }

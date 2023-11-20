@@ -56,52 +56,7 @@ Future<List<DailyLogData>> getSleepData(String username) async {
           }
         }
         for(var docSnapShot in pastWeekData){
-          int wakeUpMinutes = docSnapShot.get('WakeTimeMin') ?? ""; // database stores times in minutes
-          TimeOfDay wakeUp = TimeOfDay(hour: wakeUpMinutes ~/ 60, minute: wakeUpMinutes % 60);
-
-          int bedTimeMinutes = docSnapShot.get(BED_TIME_FIELD) ?? "";
-          TimeOfDay bedTime = TimeOfDay(hour: bedTimeMinutes ~/ 60, minute: bedTimeMinutes % 60);
-            DateTime date = DateTime(docSnapShot.get(YEAR_FIELD) ?? "",
-              docSnapShot.get(MONTH_FIELD) ?? "",
-              docSnapShot.get(DAY_FIELD) ?? "");
-
-            bool hadDream = docSnapShot.get(HAD_DREAM_FIELD);
-            bool hadNightmare = docSnapShot.get(HAD_NIGHTMARE_FIELD);
-            int timesWokenUp = docSnapShot.get(TIMES_WOKEN_UP_FIELD);
-
-            // TODO: make this conversion better(future sprint, once it is actually used)
-            String sleepQualityString = docSnapShot.get(SLEEP_QUALITY_FIELD);
-            Quality sleepQuality;
-            switch(sleepQualityString) {
-              case "Excellent":
-                sleepQuality = Quality.excellent;
-                break;
-              case "Very Good":
-                sleepQuality = Quality.veryGood;
-                break;
-              case "Good":
-                sleepQuality = Quality.good;
-                break;
-              case "Decent":
-                sleepQuality = Quality.decent;
-                break;
-              case "Poor":
-                sleepQuality = Quality.poor;
-                break;
-              case "Terrible":
-                sleepQuality = Quality.terrible;
-                break;
-              default:
-                sleepQuality = Quality.excellent;
-            }
-
-            data.add(
-              DailyLogData(
-                  date,
-                  username,
-                  SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp)
-              )
-            );
+            data.add(createDailyLogFromDatabase(docSnapShot));
           }
           return data.toList(growable: true);
         },
@@ -111,7 +66,6 @@ Future<List<DailyLogData>> getSleepData(String username) async {
   }
 
   void pushSleepData(DailyLogData data) {
-    // TODO: add key for data with username and date(future sprint)
     database.doc(getDocumentID(data.username, data.date)).set({
       USERNAME_FIELD : data.username,
       DAY_FIELD : data.date.day,
@@ -127,27 +81,60 @@ Future<List<DailyLogData>> getSleepData(String username) async {
   }
 
   // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
-  Future<DailyLogData> createLogFromDatabase(DateTime date, String username) async {
+  Future<DailyLogData> getDatabaseEntry(DateTime date, String username) async {
     DailyLogData test = DailyLogData(date, username, SleepData.empty());
     await database.doc(getDocumentID(username, date)).get().then (
         (querySnapshot) {
           if(querySnapshot.exists) {
-            test = DailyLogData(
-                date,
-                username,
-                SleepData(
-                  TimeOfDay.now(),
-                  TimeOfDay.now(),
-                  true,
-                  true,
-                  Quality.poor,
-                  5
-                )
-            );
+            test = createDailyLogFromDatabase(querySnapshot);
           }
         }
     );
     return test;
+  }
+
+  DailyLogData createDailyLogFromDatabase(DocumentSnapshot<Map<String, dynamic>> docSnapShot) {
+    String username = docSnapShot.get(USERNAME_FIELD);
+    int wakeUpMinutes = docSnapShot.get(WAKE_TIME_FIELD) ?? ""; // database stores times in minutes
+    TimeOfDay wakeUp = TimeOfDay(hour: wakeUpMinutes ~/ 60, minute: wakeUpMinutes % 60);
+
+    int bedTimeMinutes = docSnapShot.get(BED_TIME_FIELD) ?? "";
+    TimeOfDay bedTime = TimeOfDay(hour: bedTimeMinutes ~/ 60, minute: bedTimeMinutes % 60);
+    DateTime date = DateTime(docSnapShot.get(YEAR_FIELD) ?? "",
+        docSnapShot.get(MONTH_FIELD) ?? "",
+        docSnapShot.get(DAY_FIELD) ?? "");
+
+    bool hadDream = docSnapShot.get(HAD_DREAM_FIELD);
+    bool hadNightmare = docSnapShot.get(HAD_NIGHTMARE_FIELD);
+    int timesWokenUp = docSnapShot.get(TIMES_WOKEN_UP_FIELD);
+
+    String sleepQualityString = docSnapShot.get(SLEEP_QUALITY_FIELD);
+    Quality sleepQuality;
+    // TODO: make this a function in the enum class
+    switch(sleepQualityString) {
+      case "Excellent":
+        sleepQuality = Quality.excellent;
+        break;
+      case "Very Good":
+        sleepQuality = Quality.veryGood;
+        break;
+      case "Good":
+        sleepQuality = Quality.good;
+        break;
+      case "Decent":
+        sleepQuality = Quality.decent;
+        break;
+      case "Poor":
+        sleepQuality = Quality.poor;
+        break;
+      case "Terrible":
+        sleepQuality = Quality.terrible;
+        break;
+      default:
+        sleepQuality = Quality.excellent;
+    }
+
+    return DailyLogData(date, username, SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp));
   }
 
   String getDocumentID(String username, DateTime date) {

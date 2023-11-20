@@ -15,24 +15,4 @@ class HealthData {
     this.hoursExercised,
     this.minutesExercised
   );
-
-  int getCaloriesConsumed(){
-    return calories;
-  }
-
-  int getCaffeineConsumed(){
-    return caffeine;
-  }
-
-  int getSugarConsumed(){
-    return sugar;
-  }
-
-  int getHoursExercised(){
-    return hoursExercised;
-  }
-
-  int getMinutesExercised(){
-    return minutesExercised;
-  }
 }

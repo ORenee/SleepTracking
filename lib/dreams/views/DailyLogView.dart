@@ -15,22 +15,21 @@ class DailyLogView {
 }
 
 class DailyLogPage extends StatefulWidget {
-  final DailyLogPresenter presenter; // TODO: switch to using base
+  final DailyLogPresenter presenter;
+  final DateTime date;
+  final String username;
 
-  DailyLogPage(this.presenter) : super();
+  DailyLogPage(this.presenter, this.date, this.username) : super();
 
   @override
   _DailyLogPageState createState() => _DailyLogPageState();
 }
 
 class _DailyLogPageState extends State<DailyLogPage> {
-  //final EatingHabitsPresenter presenter;
-  DailyLogData log = DailyLogData(DateTime.now(), "katie sjobeck", SleepData.empty());
+  DailyLogData log = DailyLogData.empty();
 
-  // TODO: change name
-  Future<void> getStatsData() async {
-    log = await widget.presenter.getDailyLog(DateTime.now(), "katie sjobeck");
-    print("TIMES WOKEN UP" + log.sleepData.timesWokenUp.toString());
+  Future<void> getDailyLogData() async {
+    log = await widget.presenter.getDailyLog(widget.date, widget.username);
   }
 
   @override
@@ -52,7 +51,7 @@ class _DailyLogPageState extends State<DailyLogPage> {
         endDrawer: hamburgerMenu(context),
         resizeToAvoidBottomInset: false,
         body: FutureBuilder(
-          future: getStatsData(),
+          future: getDailyLogData(),
           builder: (context, snapshot) {
             if (snapshot.hasError) {
               print("Error with getting sleep data from database");
@@ -60,7 +59,7 @@ class _DailyLogPageState extends State<DailyLogPage> {
             return TabBarView(
               children: [ // Pages must be in the same order as their corresponding tabs
                 DailyJournalLogPage(),
-                SleepLogPage(log.sleepData, (data) {widget.presenter.onSleepLogClicked(data, log.date);}),
+                SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(newData, log.date, log.username);}),
                 HealthLogPage(),
               ],
             );

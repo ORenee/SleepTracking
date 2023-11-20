@@ -12,16 +12,4 @@ class JournalEntryData {
       this.description,
       this.quality
   );
-
-  String getTitle(){
-    return title;
-  }
-
-  String getDescription(){
-    return description;
-  }
-
-  Quality getQuality(){
-    return quality;
-  }
 }
