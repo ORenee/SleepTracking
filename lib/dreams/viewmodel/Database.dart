@@ -82,15 +82,15 @@ Future<List<DailyLogData>> getSleepData(String username) async {
 
   // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
   Future<DailyLogData> getDatabaseEntry(DateTime date, String username) async {
-    DailyLogData test = DailyLogData(date, username, SleepData.empty());
+    DailyLogData data = DailyLogData(date, username, SleepData.empty());
     await database.doc(getDocumentID(username, date)).get().then (
         (querySnapshot) {
           if(querySnapshot.exists) {
-            test = createDailyLogFromDatabase(querySnapshot);
+            data = createDailyLogFromDatabase(querySnapshot);
           }
         }
     );
-    return test;
+    return data;
   }
 
   DailyLogData createDailyLogFromDatabase(DocumentSnapshot<Map<String, dynamic>> docSnapShot) {
@@ -109,30 +109,8 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     int timesWokenUp = docSnapShot.get(TIMES_WOKEN_UP_FIELD);
 
     String sleepQualityString = docSnapShot.get(SLEEP_QUALITY_FIELD);
-    Quality sleepQuality;
-    // TODO: make this a function in the enum class
-    switch(sleepQualityString) {
-      case "Excellent":
-        sleepQuality = Quality.excellent;
-        break;
-      case "Very Good":
-        sleepQuality = Quality.veryGood;
-        break;
-      case "Good":
-        sleepQuality = Quality.good;
-        break;
-      case "Decent":
-        sleepQuality = Quality.decent;
-        break;
-      case "Poor":
-        sleepQuality = Quality.poor;
-        break;
-      case "Terrible":
-        sleepQuality = Quality.terrible;
-        break;
-      default:
-        sleepQuality = Quality.excellent;
-    }
+    // converts string to Quality enum
+    Quality sleepQuality = Quality.values.byName(sleepQualityString.toLowerCase());
 
     return DailyLogData(date, username, SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp));
   }

@@ -10,8 +10,6 @@ class DailyJournalLogView {
 }
 
 class DailyJournalLogPage extends StatefulWidget {
-  //final EatingHabitsPresenter presenter;
-
   DailyJournalLogPage();
 
   @override
@@ -20,7 +18,6 @@ class DailyJournalLogPage extends StatefulWidget {
 
 class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements DailyJournalLogView {
   //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
-  DateTime date = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
@@ -31,13 +28,8 @@ class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements Da
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  DateFormat("EEEE MMMM d, y").format(date),
-                  style: TextStyle(fontSize: 20),
-                ),
-                Padding(padding: EdgeInsets.all(10)),
                 DailyJournalEntry(),
-                Padding(padding: EdgeInsets.all(20)), // TODO: spaced automatically
+                Padding(padding: EdgeInsets.all(20)),
                 DailyJournalEntry()
               ]
             ),

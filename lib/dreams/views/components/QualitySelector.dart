@@ -5,6 +5,9 @@ import 'package:multi_select_flutter/multi_select_flutter.dart';
 
 import '../../utils/Quality.dart';
 
+/*
+  A dropdown menu for all the values of the Quality enum
+*/
 class QualitySelector extends StatefulWidget {
   final Quality initialQuality;
   final Function(Quality) onChangeSelection;
@@ -35,7 +38,7 @@ class _QualitySelectorState extends State<QualitySelector> {
                 color: descriptor.color,
                 shape: BoxShape.circle,
               ),
-              child: Padding(padding: EdgeInsets.all(10),),
+              child: Padding(padding: EdgeInsets.all(5),),
             ),
           )
       );

@@ -9,6 +9,7 @@ import 'package:units/dreams/views/schedule_view.dart';
 import '../../utils/Constants.dart';
 
 // square brackets = optional parameter
+// tab bar is needed for the Daily Log screen
 AppBar navBar(String title, [PreferredSizeWidget? tabBar]) {
   return AppBar( // top bar
     backgroundColor: AppColors.darkGreen,

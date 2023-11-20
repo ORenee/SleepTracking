@@ -3,10 +3,10 @@ import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/components/CustomWidgets.dart';
+import 'package:units/dreams/views/components/QualitySelector.dart';
 import 'package:units/dreams/views/components/TimeSelector.dart';
 import 'package:intl/intl.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
-
 import '../viewmodel/SleepData.dart';
 
 class SleepLogView {
@@ -34,25 +34,9 @@ class SleepLogPage extends StatefulWidget {
 }
 
 class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
-  //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
-  // TimeOfDay asleepTime = TimeOfDay.now();
-  // TimeOfDay awakeTime = TimeOfDay.now();
-  // DateTime date = DateTime.now();
-  // bool hadDream = false;
-  // bool hadNightmare = false;
-  // Quality selectedSleepQuality = Quality.excellent;
-  // int timesWokenUp = 1;
 
   @override
   Widget build(BuildContext context) {
-    final List<DropdownMenuEntry<Quality>> sleepQualityEntries =
-        <DropdownMenuEntry<Quality>>[];
-    // Convert all the values of SleepQuality enum into DropDownMenuEntry
-    for (final Quality descriptor in Quality.values) {
-      sleepQualityEntries.add(DropdownMenuEntry<Quality>(
-          value: descriptor, label: descriptor.name));
-    }
-
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -105,12 +89,9 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
               Padding(padding: EdgeInsets.all(5)),
               Text('Sleep Quality'),
               Padding(padding: EdgeInsets.all(2)),
-              DropdownMenu<Quality>(
-                dropdownMenuEntries: sleepQualityEntries,
-                onSelected: (Quality? quality) {
-                  if (quality != null) updateSleepQuality(quality);
-                },
-                initialSelection: widget.sleepData.sleepQuality,
+              QualitySelector(
+                  initialQuality: widget.sleepData.sleepQuality,
+                  onChangeSelection: (newSelection) { updateSleepQuality(newSelection); }
               ),
               Padding(padding: EdgeInsets.all(10)),
               Text('Woke Up'),

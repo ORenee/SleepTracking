@@ -74,7 +74,7 @@ class SleepData {
     return timeAsleep;
   }
 
-  void setTimeAsleep(int hours, int minutes) {
+  void setTimeAsleep(int hours, int minutes){
     this.timeAsleep = Duration(days: 0, hours: hours, minutes: minutes);
   }
 }

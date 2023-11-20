@@ -15,4 +15,12 @@ class HealthData {
     this.hoursExercised,
     this.minutesExercised
   );
+
+  // empty constructor - assigns default values to variables
+  HealthData.empty():
+        calories = 0,
+        caffeine = 0,
+        sugar = 0,
+        hoursExercised = 0,
+        minutesExercised = 0;
 }

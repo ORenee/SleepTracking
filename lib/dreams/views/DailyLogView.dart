@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
+import 'package:units/dreams/viewmodel/HealthData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 import 'package:units/dreams/views/DailyJournalLogView.dart';
 import 'package:units/dreams/views/HealthLogView.dart';
@@ -11,7 +12,7 @@ import 'package:units/dreams/views/SleepLogView.dart';
 import 'components/Navigation.dart';
 
 class DailyLogView {
-
+  Future<void> getDailyLogData() async { }
 }
 
 class DailyLogPage extends StatefulWidget {
@@ -25,7 +26,7 @@ class DailyLogPage extends StatefulWidget {
   _DailyLogPageState createState() => _DailyLogPageState();
 }
 
-class _DailyLogPageState extends State<DailyLogPage> {
+class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
   DailyLogData log = DailyLogData.empty();
 
   Future<void> getDailyLogData() async {
@@ -33,13 +34,13 @@ class _DailyLogPageState extends State<DailyLogPage> {
   }
 
   @override
-  Widget build(BuildContext context) {// TODO
+  Widget build(BuildContext context) {
     return DefaultTabController(
       initialIndex: 1,
       length: 3,
       child: Scaffold(
         appBar: navBar(
-          DateFormat("EEEE MMMM d, y").format(log.date),
+          DateFormat("EEEE MMMM d, y").format(widget.date),
           const TabBar(
             tabs: [
               Tab(icon: Icon(Icons.library_books)), // Daily journal
@@ -59,8 +60,8 @@ class _DailyLogPageState extends State<DailyLogPage> {
             return TabBarView(
               children: [ // Pages must be in the same order as their corresponding tabs
                 DailyJournalLogPage(),
-                SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(newData, log.date, log.username);}),
-                HealthLogPage(),
+                SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(newData, widget.date, widget.username);}),
+                HealthLogPage(HealthData.empty(), (newData) { }),
               ],
             );
           }

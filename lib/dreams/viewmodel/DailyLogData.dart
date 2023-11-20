@@ -5,6 +5,7 @@ class DailyLogData {
   String username;
   SleepData sleepData;
   // TODO: add health data
+  // TODO: add list of journal entries
 
   // constructor - auto assigns values to variables
   DailyLogData(

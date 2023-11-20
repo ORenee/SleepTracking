@@ -20,6 +20,6 @@ class DailyLogPresenter implements DailyLogPresenterBase {
 
   @override
   void onSleepLogClicked(SleepData newData, DateTime date, String username) {
-    database.pushSleepData(DailyLogData(date, username, newData)); // TODO: change username
+    database.pushSleepData(DailyLogData(date, username, newData));
   }
 }
