@@ -34,7 +34,7 @@ class _MyHomePageState extends State<Calendar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: navBar("Calendar"),
+      appBar: navBar("Calendar", context),
       endDrawer: hamburgerMenu(context),
       body: ListView(
         children: [

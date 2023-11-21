@@ -40,8 +40,8 @@ class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
       length: 3,
       child: Scaffold(
         appBar: navBar(
-          DateFormat("EEEE MMMM d, y").format(widget.date),
-          const TabBar(
+          DateFormat("EEEE MMMM d, y").format(widget.date), context,
+          tabBar: const TabBar(
             tabs: [
               Tab(icon: Icon(Icons.library_books)), // Daily journal
               Tab(icon: Icon(Icons.bed)), // Sleep data

@@ -1,8 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/views/DailyLogView.dart';
+import 'package:units/dreams/views/AddDreamView.dart';
+import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
+import 'package:units/dreams/views/schedule_view.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/Constants.dart';
 import '../utils/StatsSeries.dart';
@@ -35,7 +39,15 @@ class _SleepStatsPageState extends State<SleepStatsPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: navBar("Statistics"),
+        appBar: navBar("Statistics", context,
+            onPress: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          SchedulePage()));
+            }
+          ),
         endDrawer: hamburgerMenu(context),
         backgroundColor: AppColors.lightPink,
         body: ListView(children: [
@@ -53,6 +65,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                       StatsChart(
                         // chart for sleep data
                         data: statsData,
+
                       ),
                       SizedBox(height: 30),
                       PrimaryButton(
@@ -79,31 +92,28 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                     Text('Sleep Journal',
                         style: TextStyle(
                           // your text
-                            fontSize: 30.0,
+                            fontSize: 26.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
                     SizedBox(height: 40),
                     PrimaryButton(
                       title: "Add dream",
                       onPress: () {
-                        // TODO: navigate to add dream page
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) =>
-                                    SleepStatsPage(new SleepStatsPresenter())));
+                                builder: (context) => AddDreamsPage(new DreamsPresenter(), 0)));
                       },
                     ),
                     SizedBox(height: 40),
                     PrimaryButton(
                       title: "View",
                       onPress: () {
-                        // TODO: navigate to view dreams page
                         Navigator.push(
                             context,
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    SleepStatsPage(new SleepStatsPresenter())));
+                                    DreamsPage(new DreamsPresenter())));
                       },
                     ), // your button beneath text
                   ],
@@ -122,7 +132,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                     Text('Health Information',
                         style: TextStyle(
                           // your text
-                            fontSize: 30.0,
+                            fontSize: 26.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
                     SizedBox(height: 30),
@@ -136,7 +146,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                                 builder: (context) =>
                                     SleepStatsPage(new SleepStatsPresenter())));
                       },
-                    ), // your button beneath text
+                    ),
                   ],
                 ),
               )),
