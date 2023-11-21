@@ -1,10 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+import 'package:units/dreams/views/schedule_view.dart';
 import '../presenter/AlarmPresenter.dart';
 import '../views/AlarmView.dart';
 import '../viewmodel/AlarmViewModel.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../utils/AlarmList.dart';
+import '../utils/Alarm.dart';
 
 class AlarmHomePage extends StatefulWidget {
   final AlarmPresenter presenter;
@@ -25,7 +28,13 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
 
   @override
   void onAlarmCreateClicked(int hoursEntered, int minutesEntered) {
-    this.widget.presenter.onAlarmCreateClicked(hoursEntered, minutesEntered);
+    //this gets the index of the last alarm used
+    int lastAlarmIndex = AlarmList.alarmList.indexWhere((Alarm) => Alarm.isMostRecent);
+    //this sets the values of that alarm
+    AlarmList.alarmList[lastAlarmIndex].setAlarmValues(hoursEntered, minutesEntered);
+    //this creates the alarm in the phones alarm app
+    FlutterAlarmClock.createAlarm(hoursEntered, minutesEntered);
+
   }
 
   @override

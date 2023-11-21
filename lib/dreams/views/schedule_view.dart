@@ -1,155 +1,125 @@
 import 'package:flutter/material.dart';
-import 'package:units/dreams/views/components/Constants.dart';
+import '../presenter/AlarmPresenter.dart';
+import 'AlarmComponent.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../utils/Alarm.dart';
+import '../utils/AlarmList.dart';
+
+
 
 class SchedulePage extends StatefulWidget {
-  const SchedulePage({Key? key}) : super(key: key);
+  SchedulePage({Key? key}) : super(key: key);
+  static List<Alarm> alarmList = AlarmList.alarmList;
 
   @override
   _HomePageState createState() => _HomePageState();
-}
-
-class EditPage extends StatefulWidget {
-   const EditPage({Key? key}) : super(key: key);
-
-   @override
-   _HomePageState createState () => _HomePageState();
-
-}
-
-class _EditPageState extends State<EditPage> {
-
-  final ButtonStyle editButtonStyle = ElevatedButton.styleFrom(
-    //alignment: Align
-    padding: EdgeInsets.all(12),
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        backgroundColor: Color(0xff83C760),
-        body: ListView(
-          children: [
-             Row(
-              children: [
-              Text('Monday',
-                  style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium!
-                  .copyWith(color: Colors.white)),
-               Spacer(),
-                 ElevatedButton(
-                  style: editButtonStyle,
-                  onPressed: () { },
-                  child:
-                    Text('Edit Schedule'),
-                  ),
-            ]),
-          ],
-        ),
-      ),
-    );
-  }
-
 }
 
 
 class _HomePageState extends State<SchedulePage> {
 
   @override
+  void initState() {
+    super.initState();
+    setState(() {
+    });
+
+  }
+
+  //main block of code for the Schedule
+  @override
   Widget build(BuildContext context) {
-    String wakeTime = '9:00am';
-    String sleepTime = '11:00pm';
+    String alarmTime = "No Alarm Set";
 
     final ButtonStyle editButtonStyle = ElevatedButton.styleFrom(
       //alignment: Align
       padding: EdgeInsets.all(12),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        // schedule has it's own appbar so it never has a back arrow on it
-        backgroundColor: AppColors.darkGreen,
-        title: Text("Schedule"),
-        automaticallyImplyLeading: false,
-      ),
-      endDrawer: hamburgerMenu(context),
+    return MaterialApp(
+      home: Scaffold(
+        appBar: navBar("Schedule", context),
+        endDrawer: hamburgerMenu(context),
         backgroundColor: Color(0xff83C760),
         body: ListView(
           children: [
               //monday
               buildRow(context, editButtonStyle, 'Monday'),
-              buildWakeContainer(context, wakeTime),
-              buildSleepContainer(context, sleepTime),
-
+              buildAlarmContainer(context, alarmTime, 0),
+              buildAlarmContainer(context, alarmTime, 1),
 
               //tuesday
               buildRow(context, editButtonStyle, "Tuesday"),
-              buildWakeContainer(context, wakeTime),
-              buildSleepContainer(context, sleepTime),
+              buildAlarmContainer(context, alarmTime, 2),
+              buildAlarmContainer(context, alarmTime, 3),
 
-            //wednesday
-
+              //wednesday
               buildRow(context, editButtonStyle, "Wednesday"),
-              buildWakeContainer(context, wakeTime),
-              buildSleepContainer(context, sleepTime),
+              buildAlarmContainer(context, alarmTime, 4),
+              buildAlarmContainer(context, alarmTime, 5),
 
-                  //thursday
+              //thursday
               buildRow(context, editButtonStyle, "Thursday"),
-              buildWakeContainer(context, wakeTime),
-              buildSleepContainer(context, sleepTime),
+              buildAlarmContainer(context, alarmTime, 6),
+              buildAlarmContainer(context, alarmTime, 7),
 
-                  //friday
+              //friday
               buildRow(context, editButtonStyle, 'Friday'),
-              buildWakeContainer(context, wakeTime),
-              buildSleepContainer(context, sleepTime),
+              buildAlarmContainer(context, alarmTime, 8),
+              buildAlarmContainer(context, alarmTime, 9),
 
-            //saturday
+              //saturday
               buildRow(context, editButtonStyle, 'Saturday'),
-              buildWakeContainer(context, wakeTime),
-              buildSleepContainer(context, sleepTime),
+              buildAlarmContainer(context, alarmTime, 10),
+              buildAlarmContainer(context, alarmTime, 11),
 
               //sunday
               buildRow(context, editButtonStyle, 'Sunday'),
-              buildWakeContainer(context, wakeTime),
-              buildSleepContainer(context, sleepTime),
+              buildAlarmContainer(context, alarmTime, 12),
+              buildAlarmContainer(context, alarmTime, 13),
           ],
         ),
-      );
-  }
-
-  //default container for each weekday, the only difference between these two is...
-  //wether it is for sleepTime or wakeTime
-  Container buildSleepContainer(BuildContext context, String sleepTime) {
-    return Container(
-              padding: const EdgeInsets.all(8.0),
-              margin: const EdgeInsets.all(10.0),
-              color: Color(0xfffb607f),
-              alignment: Alignment.center,
-              child: Text(sleepTime,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium!
-                      .copyWith(color: Colors.white)),
-            );
-  }
-
-  Container buildWakeContainer(BuildContext context, String wakeTime) {
-    return Container(
-      padding: const EdgeInsets.all(8.0),
-      margin: const EdgeInsets.all(10.0),
-      color: Color(0xfffb607f),
-      alignment: Alignment.center,
-      child: Text(wakeTime,
-          style: Theme.of(context)
-              .textTheme
-              .headlineMedium!
-              .copyWith(color: Colors.white)),
+      ),
     );
   }
 
-  //default row for the text and the edit button
+
+  /*
+      default container for the Schedule. Each container takes in alarmTime and index.
+      alarmTime is printed as the text for the alarm.
+      index is the index of where the specific alarm is in the AlarmList
+   */
+  Container buildAlarmContainer(BuildContext context, String alarmTime, int index) {
+    return Container(
+      padding: const EdgeInsets.all(8.0),
+      margin: const EdgeInsets.all(10.0),
+      color: const Color(0xfffb607f),
+      alignment: Alignment.center,
+      child: TextButton(
+        onPressed: () {
+          AlarmList.alarmList[index].isMostRecent = true; //sets the alarm to be the most recent
+          Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+            return AlarmHomePage(AlarmPresenter());
+          })).then((_) {
+            //using .then, once you return from the alarm setting page, refresh the state to display the new data
+            AlarmList.alarmList[index].isMostRecent = false; //after the alarm is set, removes the most recent tag
+            setState(() { //refreshes the state
+            });
+            });
+        },
+        child: Text(
+          //the line below sets the text displayed in each alarm
+          AlarmList.alarmList[index].alarmTime,
+          style: Theme.of(context)
+              .textTheme
+              .headlineMedium!
+              .copyWith(color: Colors.white),
+        ),
+      ),
+    );
+  }
+
+  //default row for the dayOfWeek text
   Row buildRow(BuildContext context, ButtonStyle editButtonStyle, String dayOfWeek) {
     return Row(
       children: [
@@ -158,17 +128,6 @@ class _HomePageState extends State<SchedulePage> {
                 .textTheme
                 .headlineMedium!
                 .copyWith(color: Colors.white)),
-        Spacer(),
-        ElevatedButton(
-          style: editButtonStyle,
-          onPressed: () {
-            // Navigator.of(context).push(
-            // MaterialPageRoute(builder: (context) => _EditPageState()),
-            //   );
-            },
-          child:
-          Text('Edit Schedule'),
-        ),
       ]
   );
   }
