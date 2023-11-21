@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/AlarmPresenter.dart';
-import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/views/AlarmComponent.dart';
-import 'package:units/dreams/views/DailyJournalLogView.dart';
-import 'package:units/dreams/views/DailyLogView.dart';
-import 'package:units/dreams/views/HealthLogView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/calendar_view.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dreams/views/components/Navigation.dart';
+import 'package:units/dreams/views/components/Constants.dart';
+import 'dreams/views/welcome_screen.dart';
+import 'dreams/views/login_screen.dart';
+import 'dreams/views/signup_screen.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,9 +23,14 @@ void main() async {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-
     return MaterialApp(
-        home: SchedulePage()
+      initialRoute: 'welcome_screen',
+      routes: {
+        'welcome_screen': (context) => WelcomeScreen(),
+        'registration_screen': (context) => RegistrationScreen(),
+        'login_screen': (context) => LoginScreen(),
+        'home_screen': (context) => SchedulePage()
+      },
     );
   }
 }
