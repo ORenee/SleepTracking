@@ -1,20 +1,35 @@
+
 import 'package:flutter/material.dart';
-import 'package:units/dreams/presenter/AlarmPresenter.dart';
-import 'package:units/dreams/presenter/SleepLogPresenter.dart';
+import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
-import 'package:units/dreams/views/AlarmComponent.dart';
-import 'package:units/dreams/views/SleepLogView.dart';
+import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/calendar_view.dart';
 import 'package:units/dreams/views/schedule_view.dart';
-import 'package:units/dreams/views/components/Constants.dart';
+import '../../utils/Constants.dart';
 
-AppBar navBar(String title) {
+// Can specify a specific page to navigate back to using onPress.
+// If a page is not specified, it just goes back to the last page you visited
+// tabBar is required for the tabs in the enter sleep data pages
+AppBar navBar(String title, BuildContext context, { Function? onPress,  PreferredSizeWidget? tabBar}) {
   return AppBar( // top bar
     backgroundColor: AppColors.darkGreen,
     title: Text(title),
+    leading: IconButton(
+      icon: Icon(Icons.arrow_back),
+      onPressed: () {
+        if(onPress == null){
+          Navigator.of(context).pop();
+        }
+        else{
+          onPress();
+        }
+      },
+    ),
+    bottom: tabBar,
   );
 }
+
 
 Drawer hamburgerMenu(BuildContext context) {
   return Drawer( // hamburger menu
@@ -61,7 +76,7 @@ Drawer hamburgerMenu(BuildContext context) {
           title: const Text('Enter Sleep Data'),
           onTap: () {
             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-              return SleepLogPage(new SleepLogPresenter());
+              return DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck");
             }));
           },
         ),

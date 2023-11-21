@@ -49,7 +49,7 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: navBar("Add Alarm"),
+      appBar: navBar("Add Alarm", context),
       endDrawer: hamburgerMenu(context),
       body: Center(
           child: Column(children: <Widget>[

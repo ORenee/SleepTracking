@@ -19,8 +19,6 @@ class SleepStatsPresenter implements SleepStatsPresenterBase{
   @override
   set statsDataView(SleepStatsView value) {
     _view = value;
-    // _view.updateUnit(_viewModel.value);
-    // _view.updateTimeUnit(_viewModel.valueTime);
   }
 
   @override
@@ -29,9 +27,8 @@ class SleepStatsPresenter implements SleepStatsPresenterBase{
     List<StatsSeries> series = <StatsSeries>[];
     StatsSeries currentSeries;
     data.forEach((element){
-      currentSeries = StatsSeries(date: element.getDate(),
-          timeAsleep: element.getTimeAsleep().inHours,
-          barColor:  charts.ColorUtil.fromDartColor(Colors.blue));
+      currentSeries = StatsSeries(date: element.date,
+          timeAsleep: element.sleepData.getTimeAsleep().inHours);
       series.add(currentSeries);
     });
 
