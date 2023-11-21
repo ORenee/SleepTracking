@@ -38,7 +38,7 @@ class _HomePageState extends State<SchedulePage> {
 
     return MaterialApp(
       home: Scaffold(
-        appBar: navBar("Schedule"),
+        appBar: navBar("Schedule", context),
         endDrawer: hamburgerMenu(context),
         backgroundColor: Color(0xff83C760),
         body: ListView(
