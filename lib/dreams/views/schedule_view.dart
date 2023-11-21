@@ -12,16 +12,6 @@ class SchedulePage extends StatefulWidget {
   static List<Alarm> alarmList = AlarmList.alarmList;
 
   @override
-  void update() {
-  }
-
-  // int lastAlarmUsedIndex = 0;
-  //
-  // int getLastAlarmUsedIndex() {
-  //   return this.lastAlarmUsedIndex;
-  // }
-
-  @override
   _HomePageState createState() => _HomePageState();
 }
 
@@ -32,41 +22,14 @@ class _HomePageState extends State<SchedulePage> {
   void initState() {
     super.initState();
     setState(() {
-
     });
 
   }
 
-  @override
-  void update() {
-    setState(() {
-      //
-    });
-  }
-
-  @override
-  int getAlarmIndex(int dayOfWeek, bool isWake) {
-    int index = dayOfWeek;
-    if (!isWake) index++;
-    lastAlarmUsedIndex = index;
-    return index;
-  }
-
-  @override
-  int lastAlarmUsedIndex = 0;
-
-  @override
-  int getLastAlarmUsedIndex() {
-    return this.lastAlarmUsedIndex;
-  }
-
+  //main block of code for the Schedule
   @override
   Widget build(BuildContext context) {
-    String wakeTime = '9:00am';
-    String sleepTime = '11:00pm';
-    String alarmTime = "";
-    int dayOfWeek = 0;
-    bool isWake = false;
+    String alarmTime = "No Alarm Set";
 
     final ButtonStyle editButtonStyle = ElevatedButton.styleFrom(
       //alignment: Align
@@ -82,38 +45,38 @@ class _HomePageState extends State<SchedulePage> {
           children: [
               //monday
               buildRow(context, editButtonStyle, 'Monday'),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, true, 0),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, false, 1),
+              buildAlarmContainer(context, alarmTime, 0),
+              buildAlarmContainer(context, alarmTime, 1),
 
               //tuesday
               buildRow(context, editButtonStyle, "Tuesday"),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, true, 2),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, false, 3),
+              buildAlarmContainer(context, alarmTime, 2),
+              buildAlarmContainer(context, alarmTime, 3),
 
               //wednesday
               buildRow(context, editButtonStyle, "Wednesday"),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, true, 4),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, false, 5),
+              buildAlarmContainer(context, alarmTime, 4),
+              buildAlarmContainer(context, alarmTime, 5),
 
               //thursday
               buildRow(context, editButtonStyle, "Thursday"),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, true, 6),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, false, 7),
+              buildAlarmContainer(context, alarmTime, 6),
+              buildAlarmContainer(context, alarmTime, 7),
 
               //friday
               buildRow(context, editButtonStyle, 'Friday'),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, true, 8),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, false, 9),
+              buildAlarmContainer(context, alarmTime, 8),
+              buildAlarmContainer(context, alarmTime, 9),
 
               //saturday
               buildRow(context, editButtonStyle, 'Saturday'),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, true, 10),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, false, 11),
+              buildAlarmContainer(context, alarmTime, 10),
+              buildAlarmContainer(context, alarmTime, 11),
 
               //sunday
               buildRow(context, editButtonStyle, 'Sunday'),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, true, 12),
-              buildAlarmContainer(context, alarmTime, dayOfWeek, false, 13),
+              buildAlarmContainer(context, alarmTime, 12),
+              buildAlarmContainer(context, alarmTime, 13),
           ],
         ),
       ),
@@ -121,8 +84,12 @@ class _HomePageState extends State<SchedulePage> {
   }
 
 
-
-  Container buildAlarmContainer(BuildContext context, String alarmTime, int dayOfWeek, bool isWake, int index) {
+  /*
+      default container for the Schedule. Each container takes in alarmTime and index.
+      alarmTime is printed as the text for the alarm.
+      index is the index of where the specific alarm is in the AlarmList
+   */
+  Container buildAlarmContainer(BuildContext context, String alarmTime, int index) {
     return Container(
       padding: const EdgeInsets.all(8.0),
       margin: const EdgeInsets.all(10.0),
@@ -130,22 +97,19 @@ class _HomePageState extends State<SchedulePage> {
       alignment: Alignment.center,
       child: TextButton(
         onPressed: () {
-          //AlarmList.alarmList[getAlarmIndex(dayOfWeek, isWake)].isMostRecent = true;
-          AlarmList.alarmList[index].isMostRecent = true;
-          //print(SchedulePage.alarmList.last.alarmTime + "***************");
+          AlarmList.alarmList[index].isMostRecent = true; //sets the alarm to be the most recent
           Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
             return AlarmHomePage(AlarmPresenter());
           })).then((_) {
-            AlarmList.alarmList[index].isMostRecent = false;
-            setState(() {
+            //using .then, once you return from the alarm setting page, refresh the state to display the new data
+            AlarmList.alarmList[index].isMostRecent = false; //after the alarm is set, removes the most recent tag
+            setState(() { //refreshes the state
             });
             });
         },
         child: Text(
           //the line below sets the text displayed in each alarm
-          // SchedulePage.alarmList.last.alarmTime,
           AlarmList.alarmList[index].alarmTime,
-          //AlarmList.alarmList[getAlarmIndex(dayOfWeek, isWake)].alarmTime,
           style: Theme.of(context)
               .textTheme
               .headlineMedium!
@@ -155,7 +119,7 @@ class _HomePageState extends State<SchedulePage> {
     );
   }
 
-  //default row for the text and the edit button
+  //default row for the dayOfWeek text
   Row buildRow(BuildContext context, ButtonStyle editButtonStyle, String dayOfWeek) {
     return Row(
       children: [

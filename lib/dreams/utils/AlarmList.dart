@@ -2,7 +2,17 @@ import 'Alarm.dart';
 
 class AlarmList {
 
-   //static List<Alarm>? alarmList;
+   /*
+
+   Creates and initializes of List of Alarms, called alarmList.
+   creates two alarms for each day of the week, one for wake and one for sleep
+   each alarm is initalized with two values:
+      int dayOfWeek,
+      bool isWake.
+   dayOfWeek starts at 0 for monday, 1 for tuesday... 6 for sunday.
+   isWake signifies if it is the wake alarm or not
+
+   */
    static List<Alarm> alarmList = [
       //Monday Alarms
       new Alarm.newAlarm(0, true),
@@ -26,22 +36,4 @@ class AlarmList {
       new Alarm.newAlarm(6, true),
       new Alarm.newAlarm(6, false),
    ];
-
-   // String getAlarmTime(AlarmList list, int dayOfWeek, bool isWake) {
-   //    int index = dayOfWeek;
-   //    if (!isWake) index++;
-   //
-   //    return list.alarm[index].alarmTime;
-   // }
-
-   // ??????? Jet did this, but i was never sure what he was trying to do
-   // static List<Alarm> getAlarmList(){
-   //    if (alarmList == null) {
-   //       alarmList = [];
-   //    }
-   //    return alarmList !;
-   // }
-
-
-
   }

@@ -29,8 +29,6 @@ class BasicAlarmPresenter implements AlarmPresenter {
 
   @override
   void onAlarmCreateClicked(int hoursEntered, int minutesEntered) {
-    SchedulePage.alarmList.last.setAlarmValues(hoursEntered, minutesEntered);
-    print(SchedulePage.alarmList.last.alarmTime + "++++++++++++");
     FlutterAlarmClock.createAlarm(hoursEntered, minutesEntered);
   }
 

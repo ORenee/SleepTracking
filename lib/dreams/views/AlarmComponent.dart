@@ -24,17 +24,17 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
   void initState() {
     super.initState();
     this.widget.presenter.alarmView = this;
-    print(SchedulePage.alarmList.isEmpty);
   }
 
   @override
   void onAlarmCreateClicked(int hoursEntered, int minutesEntered) {
-    //SchedulePage.alarmList.last.setAlarmValues(hoursEntered, minutesEntered);
+    //this gets the index of the last alarm used
     int lastAlarmIndex = AlarmList.alarmList.indexWhere((Alarm) => Alarm.isMostRecent);
+    //this sets the values of that alarm
     AlarmList.alarmList[lastAlarmIndex].setAlarmValues(hoursEntered, minutesEntered);
-    print(AlarmList.alarmList[lastAlarmIndex].alarmTime + "------------------");
+    //this creates the alarm in the phones alarm app
     FlutterAlarmClock.createAlarm(hoursEntered, minutesEntered);
-    //this.widget.presenter.onAlarmCreateClicked(hoursEntered, minutesEntered);
+
   }
 
   @override

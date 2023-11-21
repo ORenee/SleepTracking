@@ -1,5 +1,10 @@
 import 'AlarmList.dart';
 
+
+/*
+    Default constructor for the Alarm.
+    Sets the values to the entered parameters
+ */
 class Alarm {
   Alarm(int hour, int minute, int dayOfWeek) {
     this.hour = hour;
@@ -8,17 +13,19 @@ class Alarm {
     this.dayOfWeek = dayOfWeek;
     dayOfWeekName = getDayOfWeekName(dayOfWeek);
   }
+
+  /*
+      Constructor for a new alarm with no alarmTime.
+   */
   Alarm.newAlarm(int dayOfWeek, bool isWake) {
     this.dayOfWeek = dayOfWeek;
     this.alarmTime = "No Alarm Set";
     this.isActive = false;
   }
 
-  Alarm.initAlarm() {
-    this.isActive = false;
-    this.alarmTime = "No Alarm Set";
-  }
-
+  /*
+      sets the alarm values to the given parameters
+   */
   void setAlarmValues(int hour, int minute) {
     this.hour = hour;
     this.minute = minute;
@@ -40,6 +47,10 @@ class Alarm {
   bool isWake = false;
   bool isMostRecent = false;
 
+
+  /*
+      returns the index of the alarm
+   */
   int getAlarmIndex(int dayOfWeek, bool isWake) {
     int index = dayOfWeek;
     if (!isWake) index++;
@@ -47,10 +58,17 @@ class Alarm {
     return index;
   }
 
+  /*
+      Sets the alarm to be the most recent alarm
+   */
   void setMostRecent() {
     this.isMostRecent = true;
   }
 
+  /*
+    returns the int dayOfWeek value
+    dayOfWeek starts at 0 for monday, 1 for tuesday, ... 6 for sunday
+  */
   int getDayOfWeek() {
     return this.dayOfWeek;
   }
