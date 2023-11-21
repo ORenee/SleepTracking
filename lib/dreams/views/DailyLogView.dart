@@ -1,0 +1,72 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:units/dreams/presenter/DailyLogPresenter.dart';
+import 'package:units/dreams/viewmodel/DailyLogData.dart';
+import 'package:units/dreams/viewmodel/HealthData.dart';
+import 'package:units/dreams/viewmodel/SleepData.dart';
+import 'package:units/dreams/views/DailyJournalLogView.dart';
+import 'package:units/dreams/views/HealthLogView.dart';
+import 'package:units/dreams/views/SleepLogView.dart';
+
+import 'components/Navigation.dart';
+
+class DailyLogView {
+  Future<void> getDailyLogData() async { }
+}
+
+class DailyLogPage extends StatefulWidget {
+  final DailyLogPresenter presenter;
+  final DateTime date;
+  final String username;
+
+  DailyLogPage(this.presenter, this.date, this.username) : super();
+
+  @override
+  _DailyLogPageState createState() => _DailyLogPageState();
+}
+
+class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
+  DailyLogData log = DailyLogData.empty();
+
+  Future<void> getDailyLogData() async {
+    log = await widget.presenter.getDailyLog(widget.date, widget.username);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      initialIndex: 1,
+      length: 3,
+      child: Scaffold(
+        appBar: navBar(
+          DateFormat("EEEE MMMM d, y").format(widget.date),
+          const TabBar(
+            tabs: [
+              Tab(icon: Icon(Icons.library_books)), // Daily journal
+              Tab(icon: Icon(Icons.bed)), // Sleep data
+              Tab(icon: Icon(Icons.monitor_heart)), // Health data
+            ],
+          ),
+        ),
+        endDrawer: hamburgerMenu(context),
+        resizeToAvoidBottomInset: false,
+        body: FutureBuilder(
+          future: getDailyLogData(),
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              print("Error with getting sleep data from database");
+            }
+            return TabBarView(
+              children: [ // Pages must be in the same order as their corresponding tabs
+                DailyJournalLogPage(),
+                SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(log, newData);}),
+                HealthLogPage(log.healthData, (newData) { widget.presenter.onHealthLogClicked(log, newData);}),
+              ],
+            );
+          }
+        ),
+      ),
+    );
+  }
+}

@@ -29,8 +29,8 @@ class SleepStatsPresenter implements SleepStatsPresenterBase{
     List<StatsSeries> series = <StatsSeries>[];
     StatsSeries currentSeries;
     data.forEach((element){
-      currentSeries = StatsSeries(date: element.getDate(),
-          timeAsleep: element.getTimeAsleep().inHours,
+      currentSeries = StatsSeries(date: element.date,
+          timeAsleep: element.sleepData.getTimeAsleep().inHours,
           barColor:  charts.ColorUtil.fromDartColor(Colors.blue));
       series.add(currentSeries);
     });

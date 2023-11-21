@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
-import '../utils/SleepQuality.dart';
+import '../utils/Quality.dart';
 
 
 class SleepData {
+  // TODO: decide whether to keep it like this and remove redundant get/set methods or rename to be private (starts with underscore in dart)
   late Duration timeAsleep; // needs to be late because it's defined within constructor
   TimeOfDay bedTime;
   TimeOfDay wakeUpTime;
-  DateTime date;
   bool hadDream;
   bool hadNightmare;
-  SleepQuality sleepQuality;
+  Quality sleepQuality;
   int timesWokenUp;
 
   // constructor - auto assigns values to variables
   SleepData(
       this.bedTime,
       this.wakeUpTime,
-      this.date,
       this.hadDream,
       this.hadNightmare,
       this.sleepQuality,
@@ -39,6 +38,16 @@ class SleepData {
     }
     timeAsleep = Duration(days: 0, hours: minutesAsleep ~/ 60, minutes: minutesAsleep % 60);
   }
+
+  // empty constructor - assigns default values to variables
+  SleepData.empty():
+      bedTime = TimeOfDay.now(),
+      wakeUpTime = TimeOfDay.now(),
+      hadDream = false,
+      hadNightmare = false,
+      sleepQuality = Quality.excellent,
+      timesWokenUp = 1,
+      timeAsleep = Duration.zero;
 
   // Takes a TimeOfDay object and converts it to minutes
   int timeToMinutes(TimeOfDay time) {
@@ -68,13 +77,4 @@ class SleepData {
   void setTimeAsleep(int hours, int minutes){
     this.timeAsleep = Duration(days: 0, hours: hours, minutes: minutes);
   }
-
-  DateTime getDate(){
-    return date;
-  }
-
-  void setDate(DateTime newDate){
-    date = newDate;
-  }
-
 }

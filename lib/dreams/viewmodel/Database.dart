@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:units/dreams/utils/SleepQuality.dart';
-import 'package:units/dreams/utils/constants.dart';
+import 'package:intl/intl.dart';
+import 'package:units/dreams/utils/Quality.dart';
+import 'package:units/dreams/utils/Constants.dart';
+import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
+
+import 'HealthData.dart';
 
 class Database {
 
@@ -14,8 +18,8 @@ final database = FirebaseFirestore.instance.collection("SleepStats");
    * - to get minutes, do remainder ( x % y )
    */
 
-Future<List<SleepData>> getSleepData(String username) async {
-  var data = <SleepData>{};
+Future<List<DailyLogData>> getSleepData(String username) async {
+  var data = <DailyLogData>{};
   DateTime todaysDate = DateTime.now();
   DateTime lastWeek = todaysDate.subtract(Duration(days: 7));
   bool sameMonth = todaysDate.month == lastWeek.month;
@@ -54,46 +58,7 @@ Future<List<SleepData>> getSleepData(String username) async {
           }
         }
         for(var docSnapShot in pastWeekData){
-          int wakeUpMinutes = docSnapShot.get('WakeTimeMin') ?? ""; // database stores times in minutes
-          TimeOfDay wakeUp = TimeOfDay(hour: wakeUpMinutes ~/ 60, minute: wakeUpMinutes % 60);
-
-          int bedTimeMinutes = docSnapShot.get(BED_TIME_FIELD) ?? "";
-          TimeOfDay bedTime = TimeOfDay(hour: bedTimeMinutes ~/ 60, minute: bedTimeMinutes % 60);
-            DateTime date = DateTime(docSnapShot.get(YEAR_FIELD) ?? "",
-              docSnapShot.get(MONTH_FIELD) ?? "",
-              docSnapShot.get(DAY_FIELD) ?? "");
-
-            bool hadDream = docSnapShot.get(HAD_DREAM_FIELD);
-            bool hadNightmare = docSnapShot.get(HAD_NIGHTMARE_FIELD);
-            int timesWokenUp = docSnapShot.get(TIMES_WOKEN_UP_FIELD);
-
-            // TODO: make this conversion better(future sprint, once it is actually used)
-            String sleepQualityString = docSnapShot.get(SLEEP_QUALITY_FIELD);
-            SleepQuality sleepQuality;
-            switch(sleepQualityString) {
-              case "Excellent":
-                sleepQuality = SleepQuality.excellent;
-                break;
-              case "Very Good":
-                sleepQuality = SleepQuality.veryGood;
-                break;
-              case "Good":
-                sleepQuality = SleepQuality.good;
-                break;
-              case "Decent":
-                sleepQuality = SleepQuality.decent;
-                break;
-              case "Poor":
-                sleepQuality = SleepQuality.poor;
-                break;
-              case "Terrible":
-                sleepQuality = SleepQuality.terrible;
-                break;
-              default:
-                sleepQuality = SleepQuality.excellent;
-            }
-
-            data.add(SleepData(bedTime, wakeUp, date, hadDream, hadNightmare, sleepQuality, timesWokenUp));
+            data.add(createDailyLogFromDatabase(docSnapShot));
           }
           return data.toList(growable: true);
         },
@@ -102,19 +67,73 @@ Future<List<SleepData>> getSleepData(String username) async {
     return data.toList(growable: true);
   }
 
-  void pushSleepData(SleepData data, String username) {
-    // TODO: add key for data with username and date(future sprint)
-    database.doc().set({
-      USERNAME_FIELD : username,
+  void pushData(DailyLogData data) {
+    database.doc(getDocumentID(data.username, data.date)).set({
+      USERNAME_FIELD : data.username,
       DAY_FIELD : data.date.day,
       MONTH_FIELD : data.date.month,
       YEAR_FIELD : data.date.year,
-      BED_TIME_FIELD : data.timeToMinutes(data.bedTime),
-      WAKE_TIME_FIELD : data.timeToMinutes(data.wakeUpTime),
-      HAD_DREAM_FIELD : data.hadDream,
-      HAD_NIGHTMARE_FIELD : data.hadNightmare,
-      SLEEP_QUALITY_FIELD : data.sleepQuality.name,
-      TIMES_WOKEN_UP_FIELD : data.timesWokenUp
+      BED_TIME_FIELD : data.sleepData.timeToMinutes(data.sleepData.bedTime),
+      WAKE_TIME_FIELD : data.sleepData.timeToMinutes(data.sleepData.wakeUpTime),
+      HAD_DREAM_FIELD : data.sleepData.hadDream,
+      HAD_NIGHTMARE_FIELD : data.sleepData.hadNightmare,
+      SLEEP_QUALITY_FIELD : data.sleepData.sleepQuality.name,
+      TIMES_WOKEN_UP_FIELD : data.sleepData.timesWokenUp,
+      CALORIES_CONSUMED_FIELD : data.healthData.calories,
+      CAFFEINE_CONSUMED_FIELD : data.healthData.caffeine,
+      SUGAR_CONSUMED_FIELD : data.healthData.sugar,
+      HOURS_EXERCISED_FIELD : data.healthData.hoursExercised,
+      MINUTES_EXERCISED_FIELD : data.healthData.minutesExercised,
     });
+  }
+
+  // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
+  Future<DailyLogData> getDatabaseEntry(DateTime date, String username) async {
+    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty());
+    await database.doc(getDocumentID(username, date)).get().then (
+        (querySnapshot) {
+          if(querySnapshot.exists) {
+            data = createDailyLogFromDatabase(querySnapshot);
+          }
+        }
+    );
+    return data;
+  }
+
+  DailyLogData createDailyLogFromDatabase(DocumentSnapshot<Map<String, dynamic>> docSnapShot) {
+    String username = docSnapShot.get(USERNAME_FIELD);
+    int wakeUpMinutes = docSnapShot.get(WAKE_TIME_FIELD) ?? ""; // database stores times in minutes
+    TimeOfDay wakeUp = TimeOfDay(hour: wakeUpMinutes ~/ 60, minute: wakeUpMinutes % 60);
+
+    int bedTimeMinutes = docSnapShot.get(BED_TIME_FIELD) ?? "";
+    TimeOfDay bedTime = TimeOfDay(hour: bedTimeMinutes ~/ 60, minute: bedTimeMinutes % 60);
+    DateTime date = DateTime(docSnapShot.get(YEAR_FIELD) ?? "",
+        docSnapShot.get(MONTH_FIELD) ?? "",
+        docSnapShot.get(DAY_FIELD) ?? "");
+
+    bool hadDream = docSnapShot.get(HAD_DREAM_FIELD);
+    bool hadNightmare = docSnapShot.get(HAD_NIGHTMARE_FIELD);
+    int timesWokenUp = docSnapShot.get(TIMES_WOKEN_UP_FIELD);
+
+    String sleepQualityString = docSnapShot.get(SLEEP_QUALITY_FIELD);
+    // converts string to Quality enum
+    Quality sleepQuality = Quality.values.byName(sleepQualityString.toLowerCase());
+
+    int caloriesConsumed = docSnapShot.get(CALORIES_CONSUMED_FIELD);
+    int caffeineConsumed = docSnapShot.get(CAFFEINE_CONSUMED_FIELD);
+    int sugarConsumed = docSnapShot.get(SUGAR_CONSUMED_FIELD);
+    int hoursExercised = docSnapShot.get(HOURS_EXERCISED_FIELD);
+    int minutesExercised = docSnapShot.get(MINUTES_EXERCISED_FIELD);
+
+    return DailyLogData(
+        date,
+        username,
+        SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp),
+        HealthData(caloriesConsumed, caffeineConsumed, sugarConsumed, hoursExercised, minutesExercised),
+    );
+  }
+
+  String getDocumentID(String username, DateTime date) {
+    return username + ": " + DateFormat("yyyy-MM-dd").format(date);
   }
 }
