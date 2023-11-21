@@ -8,8 +8,9 @@ class Alarm {
     this.dayOfWeek = dayOfWeek;
     dayOfWeekName = getDayOfWeekName(dayOfWeek);
   }
-  Alarm.newAlarm(int dayOfWeek) {
+  Alarm.newAlarm(int dayOfWeek, bool isWake) {
     this.dayOfWeek = dayOfWeek;
+    this.alarmTime = "No Alarm Set";
     this.isActive = false;
   }
 
@@ -36,8 +37,23 @@ class Alarm {
   //represents what day of the week the alarm is for.
   //Monday is 0, Tuesday is 1, ... Sunday is 6.
   int dayOfWeek = 0;
+  bool isWake = false;
+  bool isMostRecent = false;
 
+  int getAlarmIndex(int dayOfWeek, bool isWake) {
+    int index = dayOfWeek;
+    if (!isWake) index++;
 
+    return index;
+  }
+
+  void setMostRecent() {
+    this.isMostRecent = true;
+  }
+
+  int getDayOfWeek() {
+    return this.dayOfWeek;
+  }
 
   //getter method to assign the name of the day to its numerical counterpart
   String getDayOfWeekName(int dayOfWeek) {

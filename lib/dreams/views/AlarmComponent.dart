@@ -29,9 +29,10 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
 
   @override
   void onAlarmCreateClicked(int hoursEntered, int minutesEntered) {
-    SchedulePage.alarmList.last.setAlarmValues(hoursEntered, minutesEntered);
-    // SchedulePage.alarmList.length
-    print(SchedulePage.alarmList.last.alarmTime + "------------------");
+    //SchedulePage.alarmList.last.setAlarmValues(hoursEntered, minutesEntered);
+    int lastAlarmIndex = AlarmList.alarmList.indexWhere((Alarm) => Alarm.isMostRecent);
+    AlarmList.alarmList[lastAlarmIndex].setAlarmValues(hoursEntered, minutesEntered);
+    print(AlarmList.alarmList[lastAlarmIndex].alarmTime + "------------------");
     FlutterAlarmClock.createAlarm(hoursEntered, minutesEntered);
     //this.widget.presenter.onAlarmCreateClicked(hoursEntered, minutesEntered);
   }
