@@ -2,11 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/Dream.dart';
-import 'package:units/dreams/views/AddDreamView.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../presenter/DailyLogPresenter.dart';
 import '../views/components/CustomWidgets.dart';
+import 'DailyLogView.dart';
 
 class DreamsPage extends StatefulWidget {
   final DreamsPresenterBase presenter;
@@ -46,7 +47,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
-                                  AddDreamsPage(this.widget.presenter, 0)));
+                                  DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 4)));
                     },
                     title: "Add dream",
                   ))),

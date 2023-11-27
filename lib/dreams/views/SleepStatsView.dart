@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/views/DailyLogView.dart';
-import 'package:units/dreams/views/AddDreamView.dart';
 import 'package:units/dreams/views/DreamsView.dart';
-import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/Constants.dart';
@@ -55,7 +53,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
               future: getStatsData(), // populate sleep stats from database
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  print("Error with getting sleep data from database");
+                  print("Error in sleepstatsview");
                 }
                 return Container(
                     margin: const EdgeInsets.all(25.0),
@@ -102,7 +100,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => AddDreamsPage(new DreamsPresenter(), 0)));
+                                builder: (context) => DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 3)));
                       },
                     ),
                     SizedBox(height: 40),
@@ -115,7 +113,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                                 builder: (context) =>
                                     DreamsPage(new DreamsPresenter())));
                       },
-                    ), // your button beneath text
+                    ),
                   ],
                 ),
               )),

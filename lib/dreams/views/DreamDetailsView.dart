@@ -2,9 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/Dream.dart';
-import 'package:units/dreams/views/AddDreamView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+
+import '../presenter/DailyLogPresenter.dart';
+import 'DailyLogView.dart';
 
 class DreamDetailsPage extends StatefulWidget {
   final DreamsPresenterBase presenter;
@@ -59,7 +61,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                               Spacer(),
                               IconButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => AddDreamsPage(this.widget.presenter, 1)));
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 4)));
                                 },
                                 icon: Icon(Icons.edit),
                                 iconSize: 20,

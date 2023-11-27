@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/utils/Constants.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
+import 'package:units/dreams/viewmodel/DreamData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
 import 'HealthData.dart';
@@ -84,12 +85,14 @@ Future<List<DailyLogData>> getSleepData(String username) async {
       SUGAR_CONSUMED_FIELD : data.healthData.sugar,
       HOURS_EXERCISED_FIELD : data.healthData.hoursExercised,
       MINUTES_EXERCISED_FIELD : data.healthData.minutesExercised,
+      DREAM_TITLE : data.dreamData.title,
+      DREAM_DESCRIPTION : data.dreamData.description,
     });
   }
 
   // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
   Future<DailyLogData> getDatabaseEntry(DateTime date, String username) async {
-    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty());
+    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty(), DreamData.empty());
     await database.doc(getDocumentID(username, date)).get().then (
         (querySnapshot) {
           if(querySnapshot.exists) {
@@ -125,11 +128,15 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     int hoursExercised = docSnapShot.get(HOURS_EXERCISED_FIELD);
     int minutesExercised = docSnapShot.get(MINUTES_EXERCISED_FIELD);
 
+    String dreamTitle = docSnapShot.get(DREAM_TITLE);
+    String dreamDescription = docSnapShot.get(DREAM_DESCRIPTION);
+
     return DailyLogData(
         date,
         username,
         SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp),
         HealthData(caloriesConsumed, caffeineConsumed, sugarConsumed, hoursExercised, minutesExercised),
+        DreamData(dreamTitle, dreamDescription)
     );
   }
 
