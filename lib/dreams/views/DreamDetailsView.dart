@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
+import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/Dream.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
@@ -10,7 +12,7 @@ import 'DailyLogView.dart';
 
 class DreamDetailsPage extends StatefulWidget {
   final DreamsPresenterBase presenter;
-  final id;
+  final DateTime id;
 
   DreamDetailsPage(this.presenter, this.id) : super();
 
@@ -23,11 +25,11 @@ class DreamDetailsView {
 }
 
 class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetailsView {
-  Dream dream = Dream(DateTime.now(), "", "");
+  DailyLogData dailyLog = DailyLogData.empty();
 
   @override
   Future<void> getDream() async {
-    dream = await this.widget.presenter.getDream(this.widget.id);
+    dailyLog = await this.widget.presenter.getDream("katie sjobeck", this.widget.id);
   }
 
   @override
@@ -42,7 +44,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   print("Error with getting dream " +
-                      this.widget.id +
+                      this.widget.id.toString() +
                       " from database");
                 }
                 return Container(
@@ -55,7 +57,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                           Row(
                             children: [
                               Text(
-                                dream.getDateFormattedLong(),
+                                DateFormat(DateFormat.MONTH_WEEKDAY_DAY).format(dailyLog.date),
                                 style: TextStyle(fontSize: 20),
                               ),
                               Spacer(),
@@ -77,7 +79,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                             style: TextStyle(fontSize: 20, color: AppColors.green),
                           ),
                           Padding(padding: EdgeInsets.all(5)),
-                          Text(dream.getTitle(),
+                          Text(dailyLog.dreamData.title,
                             style: TextStyle(fontSize: 17),
                           ),
 
@@ -87,7 +89,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                             style: TextStyle(fontSize: 20, color: AppColors.green),
                           ),
                           Padding(padding: EdgeInsets.all(5)),
-                          Text(dream.getDescription(),
+                          Text(dailyLog.dreamData.description,
                             style: TextStyle(fontSize: 17),
                           ),
 

@@ -1,11 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/Dream.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 import '../presenter/DailyLogPresenter.dart';
+import '../viewmodel/DailyLogData.dart';
 import '../views/components/CustomWidgets.dart';
 import 'DailyLogView.dart';
 
@@ -23,11 +25,11 @@ class DreamsView {
 }
 
 class _DreamsState extends State<DreamsPage> implements DreamsView {
-  List<Dream> dreams = <Dream>[];
+  List<DailyLogData> dailyLogs = <DailyLogData>[];
 
   @override
   Future<void> getDreams() async {
-    dreams = await this.widget.presenter.getDreams();
+    dailyLogs = await this.widget.presenter.getDreams("katie sjobeck");
   }
 
   @override
@@ -47,7 +49,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
-                                  DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 4)));
+                                  DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 3)));
                     },
                     title: "Add dream",
                   ))),
@@ -55,14 +57,14 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
               future: getDreams(), // populate dreams from database
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  print("Error with getting dreams from database");
+                  print("Error in dreamsview");
                 }
                 return Container(
                     margin: const EdgeInsets.all(25.0),
                     child: Column(
                         children: // for each element in dreams, create a button card
-                          dreams.map<Widget>(
-                                (dream) =>
+                          dailyLogs.map<Widget>(
+                                (log) =>
                                     Container(
                                         margin: EdgeInsets.only(
                                             left: 0,
@@ -90,12 +92,12 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                   MaterialPageRoute(
                                                       builder: (context) =>
                                                           DreamDetailsPage(
-                                                              new DreamsPresenter(), 1)));
+                                                              new DreamsPresenter(), DateTime.now())));
                                             },
                                             child: Row(
                                               children: [
                                                 Text(
-                                                  dream.getDateFormattedShort(),
+                                                  DateFormat("M/d").format(log.date),
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                       fontSize: 20,
@@ -106,7 +108,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                     width: 250,
                                                     child: Expanded(
                                                         child: Text(
-                                                      dream.getTitle(),
+                                                      log.dreamData.title,
                                                       textAlign: TextAlign.end,
                                                       overflow:
                                                           TextOverflow.ellipsis,

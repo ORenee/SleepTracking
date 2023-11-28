@@ -1,12 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
-import 'package:units/dreams/viewmodel/Dream.dart';
 import 'package:units/dreams/viewmodel/DreamData.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
-import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
-import 'package:units/dreams/views/components/Navigation.dart';
 import '../views/components/CustomWidgets.dart';
 
 class DreamLogPage extends StatefulWidget {
@@ -20,14 +17,18 @@ class DreamLogPage extends StatefulWidget {
 }
 
 class DreamLogView {
-  void updateTitle(String title) {}
-
-  void updateDescription(String description) {}
 }
 
 class _DreamLogState extends State<DreamLogPage> implements DreamLogView {
+
+  late TextEditingController _titleController;
+  late TextEditingController _descriptionController;
+
   @override
   Widget build(BuildContext context) {
+    _titleController = TextEditingController(text: widget.dreamData.title);
+    _descriptionController = TextEditingController(text: widget.dreamData.description);
+
     return Scaffold(
         backgroundColor: AppColors.white,
         body: ListView(children: [
@@ -49,11 +50,7 @@ class _DreamLogState extends State<DreamLogPage> implements DreamLogView {
                       border: OutlineInputBorder(),
                       hintText: 'Enter a title',
                     ),
-                    controller: TextEditingController(
-                        text: this
-                            .widget
-                            .dreamData
-                            .title), // auto fill if editing
+                    controller: _titleController
                   ),
 
                   // description
@@ -69,11 +66,7 @@ class _DreamLogState extends State<DreamLogPage> implements DreamLogView {
                       hintText: 'Describe your dream',
                     ),
                     maxLines: null,
-                    controller: TextEditingController(
-                        text: this
-                            .widget
-                            .dreamData
-                            .description), // auto fill if editing
+                    controller: _descriptionController
                   ),
 
                   // save button
@@ -82,30 +75,18 @@ class _DreamLogState extends State<DreamLogPage> implements DreamLogView {
                       child: PrimaryButton(
                     title: "Save",
                     onPress: () {
+                      widget.dreamData.title = _titleController.text;
+                      widget.dreamData.description = _descriptionController.text;
                       widget.onLogClicked(widget.dreamData);
                       Navigator.push(
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
-                                  DreamDetailsPage(new DreamsPresenter(), 1)));
+                                  DreamDetailsPage(new DreamsPresenter(), DateTime.now())));
                     },
                   )),
                 ],
               ))
         ]));
-  }
-
-  @override
-  void updateTitle(String title) {
-    setState(() {
-      widget.dreamData.title = title;
-    });
-  }
-
-  @override
-  void updateDescription(String description) {
-    setState(() {
-      widget.dreamData.description = description;
-    });
   }
 }

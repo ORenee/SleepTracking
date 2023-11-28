@@ -143,4 +143,48 @@ Future<List<DailyLogData>> getSleepData(String username) async {
   String getDocumentID(String username, DateTime date) {
     return username + ": " + DateFormat("yyyy-MM-dd").format(date);
   }
+
+
+Future<List<DailyLogData>> getAllDreams(String username) async {
+  var data = <DailyLogData>{};
+
+  final docRef = await database.where("Username", isEqualTo: username)
+      .get().then(
+        (querySnapshot) {
+          String title;
+      for(var docSnapShot in querySnapshot.docs){
+        title = docSnapShot.get(DREAM_TITLE);
+        if(title.isNotEmpty){ // don't grab dreams that don't have titles
+          data.add(createDailyLogFromDatabase(docSnapShot));
+        }
+      }
+      return data.toList(growable: true);
+    },
+    onError: (e) => print("Error in getting sleep data from database: $e"),
+  );
+  return data.toList(growable: true);
+}
+
+Future<DailyLogData> getDream(String username, DateTime date) async {
+  var data = <DailyLogData>{};
+
+  final docRef = await database.where("Username", isEqualTo: username)
+      .where("Month", isEqualTo: date.month).where("Day", isEqualTo: date.day).where("Year", isEqualTo: date.year)
+      .get().then(
+        (querySnapshot) {
+      String title;
+      for(var docSnapShot in querySnapshot.docs){ // docSnapShot should be length 1 or 0
+        title = docSnapShot.get(DREAM_TITLE);
+        if(title.isNotEmpty){ // don't grab dreams that don't have titles
+          return createDailyLogFromDatabase(docSnapShot);
+        }
+      }
+      return DailyLogData.empty();
+    },
+    onError: (e) => print("Error in getting sleep data from database: $e"),
+  );
+  return DailyLogData.empty();
+}
+
+
 }

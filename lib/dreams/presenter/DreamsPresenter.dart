@@ -1,11 +1,12 @@
 
+import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/Database.dart';
 import 'package:units/dreams/viewmodel/Dream.dart';
 
 
 class DreamsPresenterBase {
-  Future<List<Dream>> getDreams() async { return <Dream>[];}
-  Future<Dream> getDream(int id) async {return Dream(DateTime.now(), "", "");}
+  Future<List<DailyLogData>> getDreams(String username) async { return <DailyLogData>[];}
+  Future<DailyLogData> getDream(String username, DateTime date) async {return DailyLogData.empty();}
   Future<void> saveDream(String title, String description) async {}
 }
 
@@ -14,17 +15,12 @@ class DreamsPresenter implements DreamsPresenterBase{
 
 
   @override
-  Future<List<Dream>> getDreams() async {
-
-    final dreams = <Dream>[];
-    dreams.add(Dream(DateTime(2023, 11, 5), "Spooky", "This is the description of the dream."));
-    dreams.add(Dream(DateTime(2023, 11, 5), "Lorum Ipsum Lorum Ipsum Lorum Ipsum", "This is the description of the dream."));
-
-    return dreams;
+  Future<List<DailyLogData>> getDreams(String username) async {
+    return await database.getAllDreams(username);
   }
 
-  Future<Dream> getDream(int id) async {
-    return Dream(DateTime(2023, 11, 5), "Spooky", "This is the description of the dream.");
+  Future<DailyLogData> getDream(String username, DateTime date) async {
+    return await database.getDream(username, date);
   }
 
   Future<void> saveDream(String title, String description) async{
