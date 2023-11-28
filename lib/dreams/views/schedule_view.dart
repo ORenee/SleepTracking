@@ -18,6 +18,25 @@ class SchedulePage extends StatefulWidget {
 
 class _HomePageState extends State<SchedulePage> {
 
+  String? validatePassword(String input) {
+    RegExp regex =
+    RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$');
+    if (input.isEmpty) {
+      print('Please enter password'); //TODO: make the return values actually be what i want it to be
+    } else {
+      if (regex.hasMatch(input)) {
+        print('success');
+      }
+      else if (!regex.hasMatch(input)) {
+          print('failure');
+      } else {
+        return null;
+      }
+    }
+  }
+
+
+
   @override
   void initState() {
     super.initState();
@@ -97,6 +116,11 @@ class _HomePageState extends State<SchedulePage> {
       alignment: Alignment.center,
       child: TextButton(
         onPressed: () {
+
+          String p = "P!";
+
+          validatePassword(p);
+
           AlarmList.alarmList[index].isMostRecent = true; //sets the alarm to be the most recent
           Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
             return AlarmHomePage(AlarmPresenter());

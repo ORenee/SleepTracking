@@ -1,29 +1,30 @@
 
 class DataValadation {
 
-  String checkAlarmTime(String input) {
-    String output = input;
-
-
-
-    return output;
+  //validates the hour time to make sure it isnt out of bounds
+  //if the number is out of bounds, it sets it to the nearest min/max
+  //eg. if you enter "0:45" itll set the value to "1:45"
+  int checkAlarmHourTime(int hour) {
+    //check to see if the hour is within 1-12
+    if (hour < 1 || hour > 12) {
+      if (hour > 12) hour = 12;
+      if (hour < 1) hour = 1;
+    }
+    return hour;
   }
 
-  // String checkPassword(String input) {
-  //   String output = input;
-  //
-  //   if (input.length < 6) {
-  //     print("Password must be atleast 6 characters long");
-  //     checkPassword(input);
-  //   }
-  //
-  //   if (!regex.hasMatch(input))
-  //
-  //   if (input.contains(other))
-  //
-  //
-  //   return output;
-  // }
+  //validates the minute time to make sure it isnt out of bounds
+  //if the number is out of bounds, it sets it to the nearest min/max
+  //eg. if you enter "5:67" itll set the value to "5:59"
+  int checkAlarmMinuteTime(int minute) {
+    //check to see if the minute is within 0-59
+    if (minute < 0 || minute > 59) {
+      if (minute < 0) minute = 0;
+      if (minute > 59) minute = 59;
+    }
+    return minute;
+  }
+
 
   /*
     Taken from the internet. Regex is scary.
@@ -42,10 +43,10 @@ class DataValadation {
     RegExp regex =
     RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$');
     if (input.isEmpty) {
-      return 'Please enter password'; //TODO: make the return values actually be what i want it to be
+      print('Please enter password'); //TODO: make the return values actually be what i want it to be
     } else {
-      if (!regex.hasMatch(input)) {
-        return 'Enter valid password';
+      if (regex.hasMatch(input)) {
+        print('Enter valid password');
       } else {
         return null;
       }

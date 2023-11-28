@@ -9,7 +9,7 @@ class Alarm {
   Alarm(int hour, int minute, int dayOfWeek) {
     this.hour = hour;
     this.minute = minute;
-    this.alarmTime = hour.toString() + ":" + minute.toString();
+    this.alarmTime = hour.toString().padLeft(2, '0') + ":" + minute.toString().padLeft(2, '0');
     this.dayOfWeek = dayOfWeek;
     dayOfWeekName = getDayOfWeekName(dayOfWeek);
   }
@@ -30,7 +30,7 @@ class Alarm {
     this.hour = hour;
     this.minute = minute;
     this.isActive = true;
-    this.alarmTime = hour.toString() + ":" + minute.toString();
+    this.alarmTime = hour.toString().padLeft(2, '0') + ":" + minute.toString().padLeft(2, '0');
     dayOfWeekName = getDayOfWeekName(dayOfWeek);
   }
 
