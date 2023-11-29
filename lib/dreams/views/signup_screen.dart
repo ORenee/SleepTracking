@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:units/dreams/utils/DataValadation.dart';
 import 'components/CustomWidgets.dart';
 
 //code for designing the UI of our text field where the user writes his email id or password
@@ -73,6 +74,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     showSpinner = true;
                   });
                   try {
+                    //this makes sure the password fits the requirements
+                    //for the requirements, see DataValadation.dart
+                    DataValadation().validatePassword(password);
                     final newUser = await _auth.createUserWithEmailAndPassword(
                         email: email, password: password);
                     if (newUser != null) {
@@ -85,7 +89,19 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     showSpinner = false;
                   });
                 },
-              )
+              ),
+
+              Text(//password requirements:
+                """Password should contain atleast:
+             * one upper case letter
+             * one lower case letter
+             * one digit
+             * one special character
+             * 8 characters in length
+                  """,
+                style: const TextStyle(fontSize: 16).copyWith(color: Colors.red),
+                textAlign: TextAlign.left,
+               )
             ],
           ),
         ),

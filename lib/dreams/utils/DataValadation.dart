@@ -39,18 +39,25 @@ class DataValadation {
     source: https://stackoverflow.com/questions/56253787/how-to-handle-textfield-validation-in-password-in-flutter
   */
 
-  String? validatePassword(String input) {
+  String validatePassword(String input) {
     RegExp regex =
     RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$');
     if (input.isEmpty) {
-      print('Please enter password'); //TODO: make the return values actually be what i want it to be
+      print('Please enter password');
+      throw FormatException("Cannot have an empty password");
     } else {
-      if (regex.hasMatch(input)) {
-        print('Enter valid password');
+      if (!regex.hasMatch(input)) {
+        throw FormatException('''Enter valid password. Password should contain atleast:
+                   * one upper case letter
+                   * one lower case letter
+                   * one digit
+                   * one special character
+                   * 8 characters in length''');
       } else {
-        return null;
+          return input;
       }
     }
+
   }
 
 }
