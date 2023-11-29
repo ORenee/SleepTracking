@@ -55,18 +55,25 @@ class DataValadation {
   }
 
 
-  /*
-    Taken from the internet. Regex is scary.
-    Here is an explanation of what this does:
-      r'^
-      (?=.*[A-Z])       // should contain at least one upper case
-      (?=.*[a-z])       // should contain at least one lower case
-      (?=.*?[0-9])      // should contain at least one digit
-      (?=.*?[!@#\$&*~]) // should contain at least one Special character
-      .{8,}             // Must be at least 8 characters in length
-    $
-    source: https://stackoverflow.com/questions/56253787/how-to-handle-textfield-validation-in-password-in-flutter
-  */
+  ///Taken from the internet. Regex is scary.
+  ///
+  ///Here is an explanation of what this does:
+  ///
+  ///  r'^
+  ///
+  ///  (?=.*[A-Z])        -should contain at least one upper case
+  ///
+  ///  (?=.*[a-z])        -should contain at least one lower case
+  ///
+  ///  (?=.*?[0-9])       -should contain at least one digit
+  ///
+  ///  (?=.*?[!@#\$&*~])  -should contain at least one Special character
+  ///
+  ///  .{8,}              -Must be at least 8 characters in length
+  ///
+  /// $
+  ///
+  ///source: https://stackoverflow.com/questions/56253787/how-to-handle-textfield-validation-in-password-in-flutter
   String validatePassword(String input) {
     RegExp regex =
     RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$');
