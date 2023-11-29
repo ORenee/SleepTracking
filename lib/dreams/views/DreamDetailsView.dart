@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
-import 'package:units/dreams/viewmodel/Dream.dart';
+import 'package:units/dreams/viewmodel/DreamListItem.dart';
+import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 
@@ -25,17 +26,21 @@ class DreamDetailsView {
 }
 
 class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetailsView {
-  DailyLogData dailyLog = DailyLogData.empty();
+  DreamListItem dream = DreamListItem.empty();
 
   @override
   Future<void> getDream() async {
-    dailyLog = await this.widget.presenter.getDream("katie sjobeck", this.widget.id);
+    dream = await this.widget.presenter.getDream("katie sjobeck", this.widget.id);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: navBar("View Dream", context),
+        appBar: navBar("View Dream", context, 
+            onPress: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => DreamsPage(this.widget.presenter)));
+            }
+        ),
         endDrawer: hamburgerMenu(context),
         backgroundColor: AppColors.white,
         body: ListView(children: [
@@ -57,13 +62,13 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                           Row(
                             children: [
                               Text(
-                                DateFormat(DateFormat.MONTH_WEEKDAY_DAY).format(dailyLog.date),
+                                DateFormat(DateFormat.MONTH_WEEKDAY_DAY).format(dream.date),
                                 style: TextStyle(fontSize: 20),
                               ),
                               Spacer(),
                               IconButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 4)));
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), dream.date, "katie sjobeck", 3)));
                                 },
                                 icon: Icon(Icons.edit),
                                 iconSize: 20,
@@ -79,7 +84,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                             style: TextStyle(fontSize: 20, color: AppColors.green),
                           ),
                           Padding(padding: EdgeInsets.all(5)),
-                          Text(dailyLog.dreamData.title,
+                          Text(dream.title,
                             style: TextStyle(fontSize: 17),
                           ),
 
@@ -89,7 +94,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                             style: TextStyle(fontSize: 20, color: AppColors.green),
                           ),
                           Padding(padding: EdgeInsets.all(5)),
-                          Text(dailyLog.dreamData.description,
+                          Text(dream.description,
                             style: TextStyle(fontSize: 17),
                           ),
 

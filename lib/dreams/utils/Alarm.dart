@@ -19,7 +19,7 @@ class Alarm {
    */
   Alarm.newAlarm(int dayOfWeek, bool isWake) {
     this.dayOfWeek = dayOfWeek;
-    this.alarmTime = "No Alarm Set";
+    this.alarmTime = "No alarm set";
     this.isActive = false;
   }
 
@@ -37,7 +37,7 @@ class Alarm {
   int hour = 0;
   int minute = 0;
   //the alarm time formatted properly
-  String alarmTime = "No Alarm Set";
+  String alarmTime = "No alarm set";
   //used to see if the alarm is still active
   bool isActive = true;
   String dayOfWeekName = "";
@@ -98,7 +98,7 @@ class Alarm {
         dayOfWeekName = "Sunday";
         break;
       default:
-        dayOfWeekName = "No Alarm Set";
+        dayOfWeekName = "No alarm set";
     }
     return dayOfWeekName;
   }

@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+import 'package:units/dreams/views/components/CustomWidgets.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import '../presenter/AlarmPresenter.dart';
+import '../utils/Constants.dart';
 import '../views/AlarmView.dart';
 import '../viewmodel/AlarmViewModel.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
@@ -62,7 +64,7 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
               width: 60,
               decoration: BoxDecoration(
                   shape: BoxShape.rectangle,
-                  color: Colors.lightBlue,
+                  color: AppColors.lightPink,
                   borderRadius: BorderRadius.circular(11)),
               child: Center(
                 child: TextField(
@@ -77,7 +79,7 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
               width: 60,
               decoration: BoxDecoration(
                   shape: BoxShape.rectangle,
-                  color: Colors.lightBlue,
+                  color: AppColors.lightPink,
                   borderRadius: BorderRadius.circular(11)),
               child: Center(
                 child: TextField(
@@ -89,31 +91,36 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
           ],
         ),
         Container(
-          margin: const EdgeInsets.all(25),
-          child: TextButton(
-            child: const Text(
-              'Create alarm',
-              style: TextStyle(fontSize: 20.0),
-            ),
-            onPressed: () {
-              int hour;
-              int minutes;
-              hour = int.parse(_hourController.text);
-              minutes = int.parse(_minuteController.text);
+          margin: const EdgeInsets.all(50),
+          child: Column(
+            children: [
+              Center(
+                child: PrimaryButton(
+                  title: 'Create alarm',
+                  onPress: () {
+                    int hour;
+                    int minutes;
+                    hour = int.parse(_hourController.text);
+                    minutes = int.parse(_minuteController.text);
 
-              onAlarmCreateClicked(hour, minutes);
-            },
+                    onAlarmCreateClicked(hour, minutes);
+                  },
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.only(left: 12, top: 30),
+                child: SecondaryButton(
+                    title: "Show all alarms",
+                    onPress: () {
+                      onAlarmViewClicked();
+                    }
+                ),
+              )
+            ],
+
           ),
         ),
-        ElevatedButton(
-          onPressed: () {
-            onAlarmViewClicked();
-          },
-          child: const Text(
-            'Show Alarms',
-            style: TextStyle(fontSize: 20.0),
-          ),
-        ),
+
     ])),
     );
   }

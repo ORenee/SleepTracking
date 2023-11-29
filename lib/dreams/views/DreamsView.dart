@@ -2,8 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
-import 'package:units/dreams/viewmodel/Dream.dart';
+import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
+import 'package:units/dreams/viewmodel/DreamListItem.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
+import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 import '../presenter/DailyLogPresenter.dart';
@@ -25,17 +27,21 @@ class DreamsView {
 }
 
 class _DreamsState extends State<DreamsPage> implements DreamsView {
-  List<DailyLogData> dailyLogs = <DailyLogData>[];
+  List<DreamListItem> dreams = <DreamListItem>[];
 
   @override
   Future<void> getDreams() async {
-    dailyLogs = await this.widget.presenter.getDreams("katie sjobeck");
+    dreams = await this.widget.presenter.getDreams("katie sjobeck");
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: navBar("Dreams", context),
+        appBar: navBar("Dreams", context,
+            onPress: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => SleepStatsPage(SleepStatsPresenter())));
+            }
+        ),
         endDrawer: hamburgerMenu(context),
         backgroundColor: AppColors.lightPink,
         body: ListView(children: [
@@ -63,8 +69,8 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                     margin: const EdgeInsets.all(25.0),
                     child: Column(
                         children: // for each element in dreams, create a button card
-                          dailyLogs.map<Widget>(
-                                (log) =>
+                          dreams.map<Widget>(
+                                (dream) =>
                                     Container(
                                         margin: EdgeInsets.only(
                                             left: 0,
@@ -92,12 +98,12 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                   MaterialPageRoute(
                                                       builder: (context) =>
                                                           DreamDetailsPage(
-                                                              new DreamsPresenter(), DateTime.now())));
+                                                              new DreamsPresenter(), dream.date)));
                                             },
                                             child: Row(
                                               children: [
                                                 Text(
-                                                  DateFormat("M/d").format(log.date),
+                                                  DateFormat("M/d").format(dream.date),
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                       fontSize: 20,
@@ -108,7 +114,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                     width: 250,
                                                     child: Expanded(
                                                         child: Text(
-                                                      log.dreamData.title,
+                                                      dream.title,
                                                       textAlign: TextAlign.end,
                                                       overflow:
                                                           TextOverflow.ellipsis,

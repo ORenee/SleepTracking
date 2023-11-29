@@ -1,6 +1,8 @@
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
 import 'package:flutter/material.dart';
+import 'package:units/dreams/presenter/DailyLogPresenter.dart';
+import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 
 class Calendar extends StatefulWidget {
@@ -44,6 +46,9 @@ class _MyHomePageState extends State<Calendar> {
               setState(() {
                 _calendarFormat = format;
               });
+            },
+            onDaySelected: (date, events) {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), date, "katie sjobeck")));
             },
             focusedDay: _focusedDay,
             firstDay: _firstDay,

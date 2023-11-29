@@ -7,6 +7,7 @@ import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/DreamData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
+import 'DreamListItem.dart';
 import 'HealthData.dart';
 
 class Database {
@@ -145,46 +146,58 @@ Future<List<DailyLogData>> getSleepData(String username) async {
   }
 
 
-Future<List<DailyLogData>> getAllDreams(String username) async {
-  var data = <DailyLogData>{};
+  DreamListItem createDreamFromDatabase(DocumentSnapshot<Map<String, dynamic>> docSnapShot) {
+    DateTime date = DateTime(docSnapShot.get(YEAR_FIELD) ?? "",
+        docSnapShot.get(MONTH_FIELD) ?? "",
+        docSnapShot.get(DAY_FIELD) ?? "");
+    String title = docSnapShot.get(DREAM_TITLE);
+    String description = docSnapShot.get(DREAM_DESCRIPTION);
 
-  final docRef = await database.where("Username", isEqualTo: username)
-      .get().then(
-        (querySnapshot) {
-          String title;
-      for(var docSnapShot in querySnapshot.docs){
-        title = docSnapShot.get(DREAM_TITLE);
-        if(title.isNotEmpty){ // don't grab dreams that don't have titles
-          data.add(createDailyLogFromDatabase(docSnapShot));
+    return DreamListItem(date, title, description);
+  }
+
+  Future<List<DreamListItem>> getAllDreams(String username) async {
+    var data = <DreamListItem>{};
+
+    final docRef = await database.where("Username", isEqualTo: username)
+        .get().then(
+          (querySnapshot) {
+            String title;
+        for(var docSnapShot in querySnapshot.docs){
+          title = docSnapShot.get(DREAM_TITLE);
+          if(title.isNotEmpty){ // don't grab dreams that don't have titles
+            data.add(createDreamFromDatabase(docSnapShot));
+          }
         }
-      }
-      return data.toList(growable: true);
-    },
-    onError: (e) => print("Error in getting sleep data from database: $e"),
-  );
-  return data.toList(growable: true);
-}
+        return data.toList(growable: true);
+      },
+      onError: (e) => print("Error in getting dreams data from database: $e"),
+    );
+    return data.toList(growable: true);
+  }
 
-Future<DailyLogData> getDream(String username, DateTime date) async {
-  var data = <DailyLogData>{};
-
-  final docRef = await database.where("Username", isEqualTo: username)
-      .where("Month", isEqualTo: date.month).where("Day", isEqualTo: date.day).where("Year", isEqualTo: date.year)
-      .get().then(
-        (querySnapshot) {
-      String title;
-      for(var docSnapShot in querySnapshot.docs){ // docSnapShot should be length 1 or 0
-        title = docSnapShot.get(DREAM_TITLE);
-        if(title.isNotEmpty){ // don't grab dreams that don't have titles
-          return createDailyLogFromDatabase(docSnapShot);
+  Future<DreamListItem> getDream(String username, DateTime date) async {
+    String title = "", description = "";
+    int month, day, year;
+    final docRef = await database.where("Username", isEqualTo: username).get().then(
+      (querySnapshot) {
+        for (var docSnapShot in querySnapshot.docs) {
+          title = docSnapShot.get(DREAM_TITLE);
+          month = docSnapShot.get(MONTH_FIELD);
+          day = docSnapShot.get(DAY_FIELD);
+          year = docSnapShot.get(YEAR_FIELD);
+          if (title.isNotEmpty &&
+              month == date.month &&
+              day == date.day &&
+              year == date.year) {
+            // don't grab dreams that don't have titles
+            description = docSnapShot.get(DREAM_DESCRIPTION);
+            break;
+          }
         }
-      }
-      return DailyLogData.empty();
-    },
-    onError: (e) => print("Error in getting sleep data from database: $e"),
-  );
-  return DailyLogData.empty();
-}
-
-
+      },
+      onError: (e) => print("Error in getting dream data from database: $e"),
+    );
+    return DreamListItem(date, title, description);
+  }
 }

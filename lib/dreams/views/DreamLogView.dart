@@ -38,8 +38,13 @@ class _DreamLogState extends State<DreamLogPage> implements DreamLogView {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Center(
+                    child: Text("Dreams",
+                      style: TextStyle(fontSize: 25, color: AppColors.black),
+                    ),
+                  ),
                   // title
-                  Padding(padding: EdgeInsets.all(15)),
+                  Padding(padding: EdgeInsets.only(left: 15, right: 15, top: 15)),
                   Text(
                     "Title",
                     style: TextStyle(fontSize: 20, color: AppColors.green),

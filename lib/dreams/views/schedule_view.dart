@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:units/dreams/utils/Constants.dart';
 import '../presenter/AlarmPresenter.dart';
 import 'AlarmComponent.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
@@ -29,7 +30,7 @@ class _HomePageState extends State<SchedulePage> {
   //main block of code for the Schedule
   @override
   Widget build(BuildContext context) {
-    String alarmTime = "No Alarm Set";
+    String alarmTime = "No alarm set";
 
     final ButtonStyle editButtonStyle = ElevatedButton.styleFrom(
       //alignment: Align
@@ -38,11 +39,15 @@ class _HomePageState extends State<SchedulePage> {
 
     return MaterialApp(
       home: Scaffold(
-        appBar: navBar("Schedule", context),
+        appBar: AppBar( // schedule has it's own nav bar because it's the home page and there's no back button
+          backgroundColor: AppColors.darkGreen,
+          title: Text("Schedule")
+        ),
         endDrawer: hamburgerMenu(context),
-        backgroundColor: Color(0xff83C760),
+        backgroundColor: AppColors.lightPink,
         body: ListView(
           children: [
+
               //monday
               buildRow(context, editButtonStyle, 'Monday'),
               buildAlarmContainer(context, alarmTime, 0),
@@ -93,7 +98,7 @@ class _HomePageState extends State<SchedulePage> {
     return Container(
       padding: const EdgeInsets.all(8.0),
       margin: const EdgeInsets.all(10.0),
-      color: const Color(0xfffb607f),
+      color: AppColors.darkPink,
       alignment: Alignment.center,
       child: TextButton(
         onPressed: () {
@@ -110,10 +115,11 @@ class _HomePageState extends State<SchedulePage> {
         child: Text(
           //the line below sets the text displayed in each alarm
           AlarmList.alarmList[index].alarmTime,
-          style: Theme.of(context)
-              .textTheme
-              .headlineMedium!
-              .copyWith(color: Colors.white),
+          style: TextStyle(
+            fontSize: 32,
+            fontWeight: FontWeight.w300,
+            color: AppColors.white
+          ),
         ),
       ),
     );
@@ -123,11 +129,16 @@ class _HomePageState extends State<SchedulePage> {
   Row buildRow(BuildContext context, ButtonStyle editButtonStyle, String dayOfWeek) {
     return Row(
       children: [
-        Text(dayOfWeek,
-            style: Theme.of(context)
-                .textTheme
-                .headlineMedium!
-                .copyWith(color: Colors.white)),
+        Container(
+          padding: const EdgeInsets.only(left: 15, right: 15, top: 15),
+          child: Text(dayOfWeek,
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineMedium!
+                  .copyWith(color: AppColors.black)
+          ),
+        )
+
       ]
   );
   }

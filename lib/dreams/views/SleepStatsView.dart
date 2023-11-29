@@ -87,23 +87,13 @@ class _SleepStatsPageState extends State<SleepStatsPage>
               child: Center(
                 child: Column(
                   children: <Widget>[
-                    Text('Sleep Journal',
+                    Text('Dreams',
                         style: TextStyle(
                           // your text
                             fontSize: 26.0,
                             fontWeight: FontWeight.bold,
                             color: Colors.black)),
-                    SizedBox(height: 40),
-                    PrimaryButton(
-                      title: "Add dream",
-                      onPress: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 3)));
-                      },
-                    ),
-                    SizedBox(height: 40),
+                    SizedBox(height: 30),
                     PrimaryButton(
                       title: "View",
                       onPress: () {
@@ -114,35 +104,15 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                                     DreamsPage(new DreamsPresenter())));
                       },
                     ),
-                  ],
-                ),
-              )),
-          Container(
-            // health info box
-              margin: const EdgeInsets.all(25.0),
-              padding: const EdgeInsets.all(15.0),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-              ),
-              child: Center(
-                child: Column(
-                  children: <Widget>[
-                    Text('Health Information',
-                        style: TextStyle(
-                          // your text
-                            fontSize: 26.0,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black)),
-                    SizedBox(height: 30),
+                    SizedBox(height: 40),
                     PrimaryButton(
-                      title: "View",
+                      title: "Add Dream",
                       onPress: () {
-                        // TODO: navigate to view health info page
                         Navigator.push(
                             context,
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    SleepStatsPage(new SleepStatsPresenter())));
+                                    DreamsPage(DreamsPresenter())));
                       },
                     ),
                   ],
