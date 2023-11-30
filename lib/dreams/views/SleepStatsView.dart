@@ -13,6 +13,8 @@ import '../utils/StatsSeries.dart';
 import '../views/components/StatsChart.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 import '../views/components/CustomWidgets.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 
 class SleepStatsPage extends StatefulWidget {
   final SleepStatsPresenterBase presenter;
@@ -34,6 +36,15 @@ class _SleepStatsPageState extends State<SleepStatsPage>
   @override
   Future<void> getStatsData() async {
     statsData = await this.widget.presenter.getStatsData();
+  }
+
+  final _auth = FirebaseAuth.instance;
+  dynamic user;
+  late String userEmail;
+
+  void getCurrentUserEmail() async {
+    user = _auth.currentUser!;
+    userEmail = user.email;
   }
 
   @override
@@ -71,12 +82,13 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                       PrimaryButton(
                         title: "Add sleep data",
                         onPress: () {
+                          getCurrentUserEmail();
                           Navigator.push(
                               context,
                               MaterialPageRoute(
                                   builder: (context) =>
                                       // TODO: add option to choose what day you are editing
-                                      DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck")));
+                                      DailyLogPage(DailyLogPresenter(), DateTime.now(), userEmail)));
                         },
                       ),
                     ]));
