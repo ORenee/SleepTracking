@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_alarm_clock/flutter_alarm_clock.dart';
+import 'package:units/dreams/utils/DataValadation.dart';
 import 'package:units/dreams/views/components/CustomWidgets.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import '../presenter/AlarmPresenter.dart';
@@ -103,7 +104,13 @@ class _AlarmHomePageState extends State<AlarmHomePage> implements AlarmView {
                     hour = int.parse(_hourController.text);
                     minutes = int.parse(_minuteController.text);
 
-                    onAlarmCreateClicked(hour, minutes);
+                    //validates the hour and minute time to make sure it isnt out of bounds
+	              //if the number is out of bounds, it sets it to the nearest min/max
+	              //eg. if you enter "5:67" itll set the value to "5:59"
+	              hour = DataValadation().checkAlarmHourTime(hour);
+	              minutes = DataValadation().checkAlarmMinuteTime(minutes);
+
+	              onAlarmCreateClicked(hour, minutes);
                   },
                 ),
               ),

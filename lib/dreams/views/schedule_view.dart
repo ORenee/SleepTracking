@@ -19,6 +19,7 @@ class SchedulePage extends StatefulWidget {
 
 class _HomePageState extends State<SchedulePage> {
 
+
   @override
   void initState() {
     super.initState();
@@ -89,11 +90,13 @@ class _HomePageState extends State<SchedulePage> {
   }
 
 
-  /*
-      default container for the Schedule. Each container takes in alarmTime and index.
-      alarmTime is printed as the text for the alarm.
-      index is the index of where the specific alarm is in the AlarmList
-   */
+  ///default container for the Schedule.
+  ///
+  ///Each container takes in alarmTime and index.
+  ///
+  ///alarmTime is printed as the text for the alarm.
+  ///
+  ///index is the index of where the specific alarm is in the AlarmList
   Container buildAlarmContainer(BuildContext context, String alarmTime, int index) {
     return Container(
       padding: const EdgeInsets.all(8.0),
@@ -125,7 +128,7 @@ class _HomePageState extends State<SchedulePage> {
     );
   }
 
-  //default row for the dayOfWeek text
+  ///default row for the dayOfWeek text
   Row buildRow(BuildContext context, ButtonStyle editButtonStyle, String dayOfWeek) {
     return Row(
       children: [
