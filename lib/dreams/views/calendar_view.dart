@@ -1,9 +1,12 @@
+import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'dart:collection';
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+
+import '../utils/Constants.dart';
 
 class Calendar extends StatefulWidget {
   const Calendar():super();
@@ -18,6 +21,7 @@ class _MyHomePageState extends State<Calendar> {
   late DateTime _lastDay;
   late DateTime _selectedDay;
   late CalendarFormat _calendarFormat;
+  bool fillView = true;
 
   int getHashCode(DateTime key){
     return key.day * 1000000 + key.month * 10000 + key.year;
@@ -31,6 +35,7 @@ class _MyHomePageState extends State<Calendar> {
     _lastDay = DateTime.now().add(const Duration(days: 1000));
     _selectedDay = DateTime.now();
     _calendarFormat = CalendarFormat.month;
+    fillView = true;
   }
 
   @override
@@ -38,13 +43,17 @@ class _MyHomePageState extends State<Calendar> {
     return Scaffold(
       appBar: navBar("Calendar", context),
       endDrawer: hamburgerMenu(context),
-      body: ListView(
-        children: [
-          TableCalendar(
+      body: TableCalendar(
+            shouldFillViewport: fillView,
             calendarFormat: _calendarFormat,
             onFormatChanged: (format) {
               setState(() {
                 _calendarFormat = format;
+                if(format == CalendarFormat.month){
+                  fillView = true;
+                } else{
+                  fillView = false;
+                }
               });
             },
             onDaySelected: (date, events) {
@@ -53,11 +62,23 @@ class _MyHomePageState extends State<Calendar> {
             focusedDay: _focusedDay,
             firstDay: _firstDay,
             lastDay: _lastDay,
-            calendarStyle: const CalendarStyle(
-                weekendTextStyle: TextStyle(
-                  color: Colors.purple,
-                ),
+            calendarStyle: CalendarStyle(
+              weekendTextStyle: TextStyle(
+                color: AppColors.black,
               ),
+              weekendDecoration: BoxDecoration(
+                border: Border.all(color: AppColors.lightPink),
+                shape: BoxShape.circle,
+              ),
+              todayDecoration: BoxDecoration(
+                color: AppColors.pink,
+                shape: BoxShape.circle,
+              ),
+              defaultDecoration: BoxDecoration(
+                border: Border.all(color: AppColors.lightPink),
+                shape: BoxShape.circle,
+              ),
+            ),
             calendarBuilders: CalendarBuilders(
               headerTitleBuilder: (context, day) {
                 return Container(
@@ -67,8 +88,6 @@ class _MyHomePageState extends State<Calendar> {
             },
           ),
         ),
-        ],
-      ),
     );
   }
 }
