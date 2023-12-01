@@ -4,8 +4,10 @@ import 'package:intl/intl.dart';
 import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/utils/Constants.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
+import 'package:units/dreams/viewmodel/DreamData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
+import 'DreamListItem.dart';
 import 'HealthData.dart';
 
 class Database {
@@ -84,12 +86,14 @@ Future<List<DailyLogData>> getSleepData(String username) async {
       SUGAR_CONSUMED_FIELD : data.healthData.sugar,
       HOURS_EXERCISED_FIELD : data.healthData.hoursExercised,
       MINUTES_EXERCISED_FIELD : data.healthData.minutesExercised,
+      DREAM_TITLE : data.dreamData.title,
+      DREAM_DESCRIPTION : data.dreamData.description,
     });
   }
 
   // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
   Future<DailyLogData> getDatabaseEntry(DateTime date, String username) async {
-    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty());
+    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty(), DreamData.empty());
     await database.doc(getDocumentID(username, date)).get().then (
         (querySnapshot) {
           if(querySnapshot.exists) {
@@ -125,15 +129,75 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     int hoursExercised = docSnapShot.get(HOURS_EXERCISED_FIELD);
     int minutesExercised = docSnapShot.get(MINUTES_EXERCISED_FIELD);
 
+    String dreamTitle = docSnapShot.get(DREAM_TITLE);
+    String dreamDescription = docSnapShot.get(DREAM_DESCRIPTION);
+
     return DailyLogData(
         date,
         username,
         SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp),
         HealthData(caloriesConsumed, caffeineConsumed, sugarConsumed, hoursExercised, minutesExercised),
+        DreamData(dreamTitle, dreamDescription)
     );
   }
 
   String getDocumentID(String username, DateTime date) {
     return username + ": " + DateFormat("yyyy-MM-dd").format(date);
+  }
+
+
+  DreamListItem createDreamFromDatabase(DocumentSnapshot<Map<String, dynamic>> docSnapShot) {
+    DateTime date = DateTime(docSnapShot.get(YEAR_FIELD) ?? "",
+        docSnapShot.get(MONTH_FIELD) ?? "",
+        docSnapShot.get(DAY_FIELD) ?? "");
+    String title = docSnapShot.get(DREAM_TITLE);
+    String description = docSnapShot.get(DREAM_DESCRIPTION);
+
+    return DreamListItem(date, title, description);
+  }
+
+  Future<List<DreamListItem>> getAllDreams(String username) async {
+    var data = <DreamListItem>{};
+
+    final docRef = await database.where("Username", isEqualTo: username)
+        .get().then(
+          (querySnapshot) {
+            String title;
+        for(var docSnapShot in querySnapshot.docs){
+          title = docSnapShot.get(DREAM_TITLE);
+          if(title.isNotEmpty){ // don't grab dreams that don't have titles
+            data.add(createDreamFromDatabase(docSnapShot));
+          }
+        }
+        return data.toList(growable: true);
+      },
+      onError: (e) => print("Error in getting dreams data from database: $e"),
+    );
+    return data.toList(growable: true);
+  }
+
+  Future<DreamListItem> getDream(String username, DateTime date) async {
+    String title = "", description = "";
+    int month, day, year;
+    final docRef = await database.where("Username", isEqualTo: username).get().then(
+      (querySnapshot) {
+        for (var docSnapShot in querySnapshot.docs) {
+          title = docSnapShot.get(DREAM_TITLE);
+          month = docSnapShot.get(MONTH_FIELD);
+          day = docSnapShot.get(DAY_FIELD);
+          year = docSnapShot.get(YEAR_FIELD);
+          if (title.isNotEmpty &&
+              month == date.month &&
+              day == date.day &&
+              year == date.year) {
+            // don't grab dreams that don't have titles
+            description = docSnapShot.get(DREAM_DESCRIPTION);
+            break;
+          }
+        }
+      },
+      onError: (e) => print("Error in getting dream data from database: $e"),
+    );
+    return DreamListItem(date, title, description);
   }
 }

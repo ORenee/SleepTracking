@@ -1,14 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
-import 'package:units/dreams/viewmodel/Dream.dart';
-import 'package:units/dreams/views/AddDreamView.dart';
+import 'package:units/dreams/viewmodel/DailyLogData.dart';
+import 'package:units/dreams/viewmodel/DreamListItem.dart';
+import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 
+import '../presenter/DailyLogPresenter.dart';
+import 'DailyLogView.dart';
+
 class DreamDetailsPage extends StatefulWidget {
   final DreamsPresenterBase presenter;
-  final id;
+  final DateTime id;
 
   DreamDetailsPage(this.presenter, this.id) : super();
 
@@ -21,17 +26,21 @@ class DreamDetailsView {
 }
 
 class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetailsView {
-  Dream dream = Dream(DateTime.now(), "", "");
+  DreamListItem dream = DreamListItem.empty();
 
   @override
   Future<void> getDream() async {
-    dream = await this.widget.presenter.getDream(this.widget.id);
+    dream = await this.widget.presenter.getDream("katie sjobeck", this.widget.id);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: navBar("View Dream", context),
+        appBar: navBar("View Dream", context, 
+            onPress: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => DreamsPage(this.widget.presenter)));
+            }
+        ),
         endDrawer: hamburgerMenu(context),
         backgroundColor: AppColors.white,
         body: ListView(children: [
@@ -40,7 +49,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   print("Error with getting dream " +
-                      this.widget.id +
+                      this.widget.id.toString() +
                       " from database");
                 }
                 return Container(
@@ -53,13 +62,13 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                           Row(
                             children: [
                               Text(
-                                dream.getDateFormattedLong(),
+                                DateFormat(DateFormat.MONTH_WEEKDAY_DAY).format(dream.date),
                                 style: TextStyle(fontSize: 20),
                               ),
                               Spacer(),
                               IconButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => AddDreamsPage(this.widget.presenter, 1)));
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), dream.date, "katie sjobeck", 3)));
                                 },
                                 icon: Icon(Icons.edit),
                                 iconSize: 20,
@@ -75,7 +84,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                             style: TextStyle(fontSize: 20, color: AppColors.green),
                           ),
                           Padding(padding: EdgeInsets.all(5)),
-                          Text(dream.getTitle(),
+                          Text(dream.title,
                             style: TextStyle(fontSize: 17),
                           ),
 
@@ -85,7 +94,7 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                             style: TextStyle(fontSize: 20, color: AppColors.green),
                           ),
                           Padding(padding: EdgeInsets.all(5)),
-                          Text(dream.getDescription(),
+                          Text(dream.description,
                             style: TextStyle(fontSize: 17),
                           ),
 

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:units/dreams/utils/DataValadation.dart';
 import 'package:units/dreams/views/components/MeasurementTextField.dart';
 
 import '../presenter/SleepStatsPresenter.dart';
@@ -102,35 +103,35 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
   @override
   void updateCaloriesConsumed(int calories) {
     setState(() {
-      widget.healthData.calories = calories;
+      widget.healthData.calories = DataValadation().checkHealthLogInput(calories);
     });
   }
 
   @override
   void updateCaffeineConsumed(int caffeine) {
     setState(() {
-      widget.healthData.caffeine = caffeine;
+      widget.healthData.caffeine = DataValadation().checkHealthLogInput(caffeine);
     });
   }
 
   @override
   void updateSugarConsumed(int sugar) {
     setState(() {
-      widget.healthData.sugar = sugar;
+      widget.healthData.sugar = DataValadation().checkHealthLogInput(sugar);
     });
   }
 
   @override
   void updateHoursExercised(int hours) {
     setState(() {
-      widget.healthData.hoursExercised = hours;
+      widget.healthData.hoursExercised = DataValadation().checkHourTime(hours);
     });
   }
 
   @override
   void updateMinutesExercised(int minutes) {
     setState(() {
-      widget.healthData.minutesExercised = minutes;
+      widget.healthData.minutesExercised = DataValadation().checkAlarmMinuteTime(minutes);
     });
   }
 }
