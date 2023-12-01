@@ -29,74 +29,69 @@ class HealthLogPage extends StatefulWidget {
 
 
 class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView {
-  //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Calories Consumed'),
-              MeasurementTextField(
-                  initialValue: widget.healthData.calories,
-                  unit: 'calories',
-                  onChanged: (newValue) { updateCaloriesConsumed(newValue); }
-              ),
-              Padding(padding: EdgeInsets.all(20)),
-              Text('Caffeine Consumed'),
-              MeasurementTextField(
-                  initialValue: widget.healthData.caffeine,
-                  unit: 'mg',
-                  onChanged: updateCaffeineConsumed
-              ),
-              Padding(padding: EdgeInsets.all(20)),
-              Text('Sugar Consumed'),
-              MeasurementTextField(
-                  initialValue: 0,
-                  unit: 'grams',
-                  onChanged: (newValue) { }
-              ),
-              Padding(padding: EdgeInsets.all(20)),
-              Text('Time Exercised'),
-              Row(
-                children: [
-                  Expanded (
-                    child: MeasurementTextField(
-                      initialValue: widget.healthData.hoursExercised,
-                      unit: 'hours',
-                      onChanged: updateHoursExercised,
-                    )
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
-                  Expanded(
-                    child: MeasurementTextField(
-                      initialValue: widget.healthData.minutesExercised,
-                      unit: 'minutes',
-                      onChanged: updateMinutesExercised,
-                    )
+    return Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Calories Consumed'),
+            MeasurementTextField(
+                initialValue: widget.healthData.calories,
+                unit: 'calories',
+                onChanged: (newValue) { updateCaloriesConsumed(newValue); }
+            ),
+            Padding(padding: EdgeInsets.all(20)),
+            Text('Caffeine Consumed'),
+            MeasurementTextField(
+                initialValue: widget.healthData.caffeine,
+                unit: 'mg',
+                onChanged: updateCaffeineConsumed
+            ),
+            Padding(padding: EdgeInsets.all(20)),
+            Text('Sugar Consumed'),
+            MeasurementTextField(
+                initialValue: 0,
+                unit: 'grams',
+                onChanged: (newValue) { }
+            ),
+            Padding(padding: EdgeInsets.all(20)),
+            Text('Time Exercised'),
+            Row(
+              children: [
+                Expanded (
+                  child: MeasurementTextField(
+                    initialValue: widget.healthData.hoursExercised,
+                    unit: 'hours',
+                    onChanged: updateHoursExercised,
                   )
-                ],
-              ),
-              Padding(padding: EdgeInsets.all(20)),
-              PrimaryButton(
-                title: "Log Health Data",
-                onPress: () {
-                  widget.onLogClicked(widget.healthData);
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (BuildContext context) {
-                    return SleepStatsPage(new SleepStatsPresenter());
-                  }));
-                }
-              ),
-            ]
-          ),
+                ),
+                Padding(padding: EdgeInsets.all(10)),
+                Expanded(
+                  child: MeasurementTextField(
+                    initialValue: widget.healthData.minutesExercised,
+                    unit: 'minutes',
+                    onChanged: updateMinutesExercised,
+                  )
+                )
+              ],
+            ),
+            Padding(padding: EdgeInsets.all(20)),
+            PrimaryButton(
+              title: "Log Health Data",
+              onPress: () {
+                widget.onLogClicked(widget.healthData);
+                Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (BuildContext context) {
+                  return SleepStatsPage(new SleepStatsPresenter());
+                }));
+              }
+            ),
+          ]
         ),
-      ),
-    );
+      );
   }
 
   @override

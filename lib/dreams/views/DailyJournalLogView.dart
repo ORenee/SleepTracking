@@ -21,20 +21,18 @@ class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements Da
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                DailyJournalEntry(),
-                Padding(padding: EdgeInsets.all(20)),
-                DailyJournalEntry()
-              ]
-            ),
-          ),
-      )
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DailyJournalEntry(),
+            Padding(padding: EdgeInsets.all(20)),
+            DailyJournalEntry()
+          ]
+        ),
+      ),
     );
   }
 }

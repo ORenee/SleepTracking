@@ -24,7 +24,8 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
 
     return Container (
       decoration: BoxDecoration(
-          border: Border.all(color: AppColors.darkGreen, width: 2)
+        border: Border.all(color: AppColors.green, width: 2),
+        color: AppColors.white
       ),
       padding: EdgeInsets.all(15),
       child: Column(

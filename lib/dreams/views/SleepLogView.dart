@@ -7,6 +7,7 @@ import 'package:units/dreams/views/components/QualitySelector.dart';
 import 'package:units/dreams/views/components/TimeSelector.dart';
 import 'package:intl/intl.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../utils/Constants.dart';
 import '../viewmodel/SleepData.dart';
 
 class SleepLogView {
@@ -37,14 +38,22 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+    return Padding(
+      padding: EdgeInsets.all(20),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.green, width: 2),
+            color: AppColors.white
+          ),
+          padding: EdgeInsets.all(15),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Asleep At'),
+              Text(
+                'Asleep At',
+                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+              ),
               TimeSelectorButton(
                 startTime: widget.sleepData.getBedTime(),
                 onChangeTime: (newTime) {
@@ -52,7 +61,10 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
                 },
               ),
               Padding(padding: EdgeInsets.all(5)),
-              Text('Awake At'),
+              Text(
+                'Awake At',
+                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+              ),
               TimeSelectorButton(
                 startTime: widget.sleepData.getWakeUpTime(),
                 onChangeTime: (newTime) {
@@ -71,6 +83,7 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
                       if (!selected) updateHadNightmare(false);
                     }
                   },
+                  activeColor: AppColors.pink,
                 ),
                 Text('Had a Dream')
               ]),
@@ -83,21 +96,29 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
                       : (selected) {
                           if (selected != null) updateHadNightmare(selected);
                         },
+                  activeColor: AppColors.pink,
                 ),
                 Text('Had a Nightmare')
               ]),
               Padding(padding: EdgeInsets.all(5)),
-              Text('Sleep Quality'),
+              Text(
+                'Sleep Quality',
+                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+              ),
               Padding(padding: EdgeInsets.all(2)),
               QualitySelector(
                   initialQuality: widget.sleepData.sleepQuality,
                   onChangeSelection: (newSelection) { updateSleepQuality(newSelection); }
               ),
               Padding(padding: EdgeInsets.all(10)),
-              Text('Woke Up'),
+              Text(
+                'Woke Up',
+                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+              ),
               TimesWokenUpCounter(
-                  initialCount: widget.sleepData.timesWokenUp,
-                  onCountChanged: updateTimesWokenUp),
+                initialCount: widget.sleepData.timesWokenUp,
+                onCountChanged: updateTimesWokenUp
+              ),
               Padding(padding: EdgeInsets.all(10)),
               PrimaryButton(
                 title: "Log Sleep Data",
@@ -109,11 +130,9 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
                   }));
                 },
               ),
-
             ],
           ),
         ),
-      ),
     );
   }
 
@@ -178,7 +197,7 @@ class _TimesWokenUpCounterState extends State<TimesWokenUpCounter> {
     return Row(
       children: [
         IconButton(
-            onPressed: (count == 1)
+            onPressed: (count == 0)
                 ? null
                 : () {
                     count--;
