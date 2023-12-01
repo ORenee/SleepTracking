@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-class Dream {
+class DreamListItem {
 
   DateTime date;
   String title;
   String description;
 
-  Dream(this.date, this.title, this.description);
+  DreamListItem(this.date, this.title, this.description);
+
+  DreamListItem.empty():
+      date = DateTime.now(),
+      title = "",
+      description = "";
 
   String getDateFormattedShort(){
     return DateFormat("M/d").format(date);

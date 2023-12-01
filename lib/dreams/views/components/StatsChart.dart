@@ -60,7 +60,7 @@ class StatsChart extends StatelessWidget {
                         color: Colors.black)),
               ),
               Padding(padding: EdgeInsets.all(5)),
-              Text('Sleep Data',
+              Text('Time Asleep',
                   style: TextStyle(
                     // your text
                       fontSize: 26.0,
