@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:units/dreams/views/components/MeasurementTextField.dart';
 
 import '../presenter/SleepStatsPresenter.dart';
+import '../utils/Constants.dart';
 import '../viewmodel/HealthData.dart';
 import 'SleepStatsView.dart';
 import 'components/CustomWidgets.dart';
@@ -33,32 +34,51 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
   @override
   Widget build(BuildContext context) {
     return Padding(
-        padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(20),
+      child: Container(
+        decoration: BoxDecoration(
+            border: Border.all(color: AppColors.green, width: 2),
+            color: AppColors.white
+        ),
+        padding: EdgeInsets.all(15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Calories Consumed'),
+            Text(
+              'Calories Consumed',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
             MeasurementTextField(
                 initialValue: widget.healthData.calories,
                 unit: 'calories',
                 onChanged: (newValue) { updateCaloriesConsumed(newValue); }
             ),
             Padding(padding: EdgeInsets.all(20)),
-            Text('Caffeine Consumed'),
+            Text(
+              'Caffeine Consumed',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
             MeasurementTextField(
                 initialValue: widget.healthData.caffeine,
                 unit: 'mg',
                 onChanged: updateCaffeineConsumed
             ),
             Padding(padding: EdgeInsets.all(20)),
-            Text('Sugar Consumed'),
+            Text(
+              'Sugar Consumed',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
             MeasurementTextField(
                 initialValue: 0,
                 unit: 'grams',
                 onChanged: (newValue) { }
             ),
             Padding(padding: EdgeInsets.all(20)),
-            Text('Time Exercised'),
+            Text(
+              'Time Exercised',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
             Row(
               children: [
                 Expanded (
@@ -91,7 +111,8 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
             ),
           ]
         ),
-      );
+      ),
+    );
   }
 
   @override

@@ -40,99 +40,99 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.all(20),
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.green, width: 2),
-            color: AppColors.white
-          ),
-          padding: EdgeInsets.all(15),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Asleep At',
-                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
-              ),
-              TimeSelectorButton(
-                startTime: widget.sleepData.getBedTime(),
-                onChangeTime: (newTime) {
-                  updateAsleepTime(newTime);
-                },
-              ),
-              Padding(padding: EdgeInsets.all(5)),
-              Text(
-                'Awake At',
-                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
-              ),
-              TimeSelectorButton(
-                startTime: widget.sleepData.getWakeUpTime(),
-                onChangeTime: (newTime) {
-                  updateAwakeTime(newTime);
-                },
-              ),
-              Padding(padding: EdgeInsets.all(5)),
-              Row(children: [
-                Checkbox(
-                  value: widget.sleepData.hadDream,
-                  onChanged: (selected) {
-                    if (selected != null) {
-                      updateHadDream(selected);
-
-                      // Reset nightmare checkbox if dream checkbox is unselected
-                      if (!selected) updateHadNightmare(false);
-                    }
-                  },
-                  activeColor: AppColors.pink,
-                ),
-                Text('Had a Dream')
-              ]),
-              Row(children: [
-                Checkbox(
-                  value: widget.sleepData.hadNightmare,
-                  // Only enable the nightmare checkbox if the user has dreamt
-                  onChanged: !widget.sleepData.hadDream
-                      ? null
-                      : (selected) {
-                          if (selected != null) updateHadNightmare(selected);
-                        },
-                  activeColor: AppColors.pink,
-                ),
-                Text('Had a Nightmare')
-              ]),
-              Padding(padding: EdgeInsets.all(5)),
-              Text(
-                'Sleep Quality',
-                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
-              ),
-              Padding(padding: EdgeInsets.all(2)),
-              QualitySelector(
-                  initialQuality: widget.sleepData.sleepQuality,
-                  onChangeSelection: (newSelection) { updateSleepQuality(newSelection); }
-              ),
-              Padding(padding: EdgeInsets.all(10)),
-              Text(
-                'Woke Up',
-                style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
-              ),
-              TimesWokenUpCounter(
-                initialCount: widget.sleepData.timesWokenUp,
-                onCountChanged: updateTimesWokenUp
-              ),
-              Padding(padding: EdgeInsets.all(10)),
-              PrimaryButton(
-                title: "Log Sleep Data",
-                onPress: () {
-                  widget.onLogClicked(widget.sleepData);
-                  Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (BuildContext context) {
-                    return SleepStatsPage(new SleepStatsPresenter());
-                  }));
-                },
-              ),
-            ],
-          ),
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.green, width: 2),
+          color: AppColors.white
         ),
+        padding: EdgeInsets.all(15),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Asleep At',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
+            TimeSelectorButton(
+              startTime: widget.sleepData.getBedTime(),
+              onChangeTime: (newTime) {
+                updateAsleepTime(newTime);
+              },
+            ),
+            Padding(padding: EdgeInsets.all(5)),
+            Text(
+              'Awake At',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
+            TimeSelectorButton(
+              startTime: widget.sleepData.getWakeUpTime(),
+              onChangeTime: (newTime) {
+                updateAwakeTime(newTime);
+              },
+            ),
+            Padding(padding: EdgeInsets.all(5)),
+            Row(children: [
+              Checkbox(
+                value: widget.sleepData.hadDream,
+                onChanged: (selected) {
+                  if (selected != null) {
+                    updateHadDream(selected);
+
+                    // Reset nightmare checkbox if dream checkbox is unselected
+                    if (!selected) updateHadNightmare(false);
+                  }
+                },
+                activeColor: AppColors.pink,
+              ),
+              Text('Had a Dream')
+            ]),
+            Row(children: [
+              Checkbox(
+                value: widget.sleepData.hadNightmare,
+                // Only enable the nightmare checkbox if the user has dreamt
+                onChanged: !widget.sleepData.hadDream
+                    ? null
+                    : (selected) {
+                        if (selected != null) updateHadNightmare(selected);
+                      },
+                activeColor: AppColors.pink,
+              ),
+              Text('Had a Nightmare')
+            ]),
+            Padding(padding: EdgeInsets.all(5)),
+            Text(
+              'Sleep Quality',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
+            Padding(padding: EdgeInsets.all(2)),
+            QualitySelector(
+                initialQuality: widget.sleepData.sleepQuality,
+                onChangeSelection: (newSelection) { updateSleepQuality(newSelection); }
+            ),
+            Padding(padding: EdgeInsets.all(10)),
+            Text(
+              'Woke Up',
+              style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+            ),
+            TimesWokenUpCounter(
+              initialCount: widget.sleepData.timesWokenUp,
+              onCountChanged: updateTimesWokenUp
+            ),
+            Padding(padding: EdgeInsets.all(5)),
+            PrimaryButton(
+              title: "Log Sleep Data",
+              onPress: () {
+                widget.onLogClicked(widget.sleepData);
+                Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (BuildContext context) {
+                  return SleepStatsPage(new SleepStatsPresenter());
+                }));
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 
