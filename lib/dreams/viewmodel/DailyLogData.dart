@@ -1,6 +1,7 @@
 import 'package:units/dreams/viewmodel/DreamData.dart';
 
 import 'HealthData.dart';
+import 'JournalEntryData.dart';
 import 'SleepData.dart';
 
 class DailyLogData {
@@ -9,7 +10,7 @@ class DailyLogData {
   SleepData sleepData;
   HealthData healthData;
   DreamData dreamData;
-  // TODO: add list of journal entries
+  List<JournalEntryData> journalEntries;
 
   // constructor - auto assigns values to variables
   DailyLogData(
@@ -17,7 +18,8 @@ class DailyLogData {
       this.username,
       this.sleepData,
       this.healthData,
-      this.dreamData
+      this.dreamData,
+      this.journalEntries
   );
 
   // empty constructor - assigns default values to variables
@@ -26,5 +28,6 @@ class DailyLogData {
     username = "",
     sleepData = SleepData.empty(),
     healthData = HealthData.empty(),
-    dreamData = DreamData.empty();
+    dreamData = DreamData.empty(),
+    journalEntries = [];
 }

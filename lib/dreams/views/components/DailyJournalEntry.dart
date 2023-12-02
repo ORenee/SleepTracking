@@ -11,10 +11,12 @@ import '../../viewmodel/JournalEntryData.dart';
 
 class DailyJournalEntry extends StatefulWidget {
   final JournalEntryData journalEntry;
+  final Function(String) onChangeTitle;
+  final Function(String) onChangeDescription;
   final Function onLogClicked;
   final Function onDeleteClicked;
 
-  DailyJournalEntry(this.journalEntry, this.onLogClicked, this.onDeleteClicked());
+  DailyJournalEntry(this.journalEntry, this.onChangeTitle, this.onChangeDescription, this.onLogClicked, this.onDeleteClicked());
 
   @override
   State<DailyJournalEntry> createState()=> _DailyJournalEntryState();
@@ -47,6 +49,7 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
                 border: OutlineInputBorder(),
               ),
               controller: _titleController,
+              onChanged: (value) { widget.onChangeTitle(value); },
             ),
             Padding(padding: EdgeInsets.all(10)),
             Text('Description'),
@@ -60,6 +63,7 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
                     border: OutlineInputBorder(),
                   ),
                   controller: _descriptionController,
+                  onChanged: (value) { widget.onChangeDescription(value); },
                 )
             ),
             Padding(padding: EdgeInsets.all(10)),

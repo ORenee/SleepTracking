@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/viewmodel/DreamData.dart';
 import 'package:units/dreams/viewmodel/HealthData.dart';
+import 'package:units/dreams/viewmodel/JournalEntryData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 
 import '../viewmodel/DailyLogData.dart';
@@ -12,6 +13,7 @@ class DailyLogPresenterBase {
   void onSleepLogClicked(DailyLogData dailyLogData, SleepData sleepData) {}
   void onHealthLogClicked(DailyLogData dailyLogData, HealthData healthData) {}
   void onDreamLogClicked(DailyLogData dailyLogData, DreamData healthData) {}
+  void onJournalEntryLogClicked(DailyLogData dailyLogData, JournalEntryData journalEntryData) {}
 }
 
 class DailyLogPresenter implements DailyLogPresenterBase {
@@ -43,6 +45,12 @@ class DailyLogPresenter implements DailyLogPresenterBase {
   @override
   void onDreamLogClicked(DailyLogData dailyLogData, DreamData dreamData) {
     dailyLogData.dreamData = dreamData;
+    database.pushData(dailyLogData);
+  }
+
+  @override
+  void onJournalEntryLogClicked(DailyLogData dailyLogData, JournalEntryData journalEntryData) {
+    dailyLogData.journalEntries.add(journalEntryData);
     database.pushData(dailyLogData);
   }
 }

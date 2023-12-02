@@ -7,12 +7,18 @@ import 'components/DailyJournalEntry.dart';
 import 'components/Navigation.dart';
 
 class DailyJournalLogView {
+  void updateTitle(JournalEntryData entry, String newTitle) {}
+
+  void updateDescription(JournalEntryData entry, String newDescription) {}
+
   void createNewJournalEntry() {}
+
   void deleteJournalEntry(JournalEntryData entry) {}
 }
 
 class DailyJournalLogPage extends StatefulWidget {
   final Function(JournalEntryData data) onLogClicked;
+  //final Function(JournalEntryData deletedEntry) onDeleteClicked;
   final List<JournalEntryData> journalEntries;
 
   DailyJournalLogPage(this.journalEntries, this.onLogClicked);
@@ -30,7 +36,8 @@ class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements Da
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: Stack(
-          children: [SingleChildScrollView(
+          children: [
+            SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -48,7 +55,9 @@ class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements Da
                   else for(JournalEntryData entry in widget.journalEntries)
                     DailyJournalEntry(
                       entry,
-                      (){},
+                      (title) { updateTitle(entry, title); },
+                      (description) { updateDescription(entry, description); },
+                      () { widget.onLogClicked(entry); },
                       () { deleteJournalEntry(entry); }
                     )
                 ]
@@ -67,6 +76,20 @@ class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements Da
         ),
       ),
     );
+  }
+
+  @override
+  void updateTitle(JournalEntryData entry, String newTitle) {
+    setState(() {
+      entry.title = newTitle;
+    });
+  }
+
+  @override
+  void updateDescription(JournalEntryData entry, String newDescription) {
+    setState(() {
+      entry.description = newDescription;
+    });
   }
 
   @override

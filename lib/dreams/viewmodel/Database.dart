@@ -5,7 +5,9 @@ import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/utils/Constants.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/DreamData.dart';
+import 'package:units/dreams/viewmodel/JournalEntryData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
+import 'package:units/dreams/views/components/DailyJournalEntry.dart';
 
 import 'DreamListItem.dart';
 import 'HealthData.dart';
@@ -70,6 +72,13 @@ Future<List<DailyLogData>> getSleepData(String username) async {
   }
 
   void pushData(DailyLogData data) {
+    List<Map> mapJournalEntries = [];
+    data.journalEntries.forEach(
+      (journalEntry) {
+        mapJournalEntries.add(journalEntry.toMap());
+      }
+    );
+
     database.doc(getDocumentID(data.username, data.date)).set({
       USERNAME_FIELD : data.username,
       DAY_FIELD : data.date.day,
@@ -86,14 +95,15 @@ Future<List<DailyLogData>> getSleepData(String username) async {
       SUGAR_CONSUMED_FIELD : data.healthData.sugar,
       HOURS_EXERCISED_FIELD : data.healthData.hoursExercised,
       MINUTES_EXERCISED_FIELD : data.healthData.minutesExercised,
-      DREAM_TITLE : data.dreamData.title,
-      DREAM_DESCRIPTION : data.dreamData.description,
+      DREAM_TITLE_FIELD : data.dreamData.title,
+      DREAM_DESCRIPTION_FIELD : data.dreamData.description,
+      JOURNAL_ENTRIES_FIELD : mapJournalEntries
     });
   }
 
   // searches the database for a entry from the given user at a given date, and creates one with default values if none exists
   Future<DailyLogData> getDatabaseEntry(DateTime date, String username) async {
-    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty(), DreamData.empty());
+    DailyLogData data = DailyLogData(date, username, SleepData.empty(), HealthData.empty(), DreamData.empty(), []);
     await database.doc(getDocumentID(username, date)).get().then (
         (querySnapshot) {
           if(querySnapshot.exists) {
@@ -104,7 +114,7 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     return data;
   }
 
-  DailyLogData createDailyLogFromDatabase(DocumentSnapshot<Map<String, dynamic>> docSnapShot) {
+  DailyLogData createDailyLogFromDatabase(DocumentSnapshot docSnapShot) {
     String username = docSnapShot.get(USERNAME_FIELD);
     int wakeUpMinutes = docSnapShot.get(WAKE_TIME_FIELD) ?? ""; // database stores times in minutes
     TimeOfDay wakeUp = TimeOfDay(hour: wakeUpMinutes ~/ 60, minute: wakeUpMinutes % 60);
@@ -129,15 +139,37 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     int hoursExercised = docSnapShot.get(HOURS_EXERCISED_FIELD);
     int minutesExercised = docSnapShot.get(MINUTES_EXERCISED_FIELD);
 
-    String dreamTitle = docSnapShot.get(DREAM_TITLE);
-    String dreamDescription = docSnapShot.get(DREAM_DESCRIPTION);
+    String dreamTitle = docSnapShot.get(DREAM_TITLE_FIELD);
+    String dreamDescription = docSnapShot.get(DREAM_DESCRIPTION_FIELD);
+
+    //List<Map<int, dynamic>> mapJournalEntries =  docSnapShot.get(JOURNAL_ENTRIES_FIELD) as List<Map<int, dynamic>>;
+    List<JournalEntryData> journalEntries = [];
+
+    // database stores object arrays as a list of Maps
+    List<Map<String, dynamic>> mapJournalEntries = List<Map<String, dynamic>>.generate(
+        docSnapShot.get(JOURNAL_ENTRIES_FIELD).length,
+            (int index) => Map<String,dynamic>
+            .from(docSnapShot.get(JOURNAL_ENTRIES_FIELD).elementAt(index)));
+
+    mapJournalEntries.forEach(
+      (map) {
+        journalEntries.add(
+          JournalEntryData(
+            map[JOURNAL_TITLE_FIELD],
+            map[JOURNAL_DESCRIPTION_FIELD]
+          )
+        );
+      }
+    );
+
 
     return DailyLogData(
-        date,
-        username,
-        SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp),
-        HealthData(caloriesConsumed, caffeineConsumed, sugarConsumed, hoursExercised, minutesExercised),
-        DreamData(dreamTitle, dreamDescription)
+      date,
+      username,
+      SleepData(bedTime, wakeUp, hadDream, hadNightmare, sleepQuality, timesWokenUp),
+      HealthData(caloriesConsumed, caffeineConsumed, sugarConsumed, hoursExercised, minutesExercised),
+      DreamData(dreamTitle, dreamDescription),
+      journalEntries
     );
   }
 
@@ -150,8 +182,8 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     DateTime date = DateTime(docSnapShot.get(YEAR_FIELD) ?? "",
         docSnapShot.get(MONTH_FIELD) ?? "",
         docSnapShot.get(DAY_FIELD) ?? "");
-    String title = docSnapShot.get(DREAM_TITLE);
-    String description = docSnapShot.get(DREAM_DESCRIPTION);
+    String title = docSnapShot.get(DREAM_TITLE_FIELD);
+    String description = docSnapShot.get(DREAM_DESCRIPTION_FIELD);
 
     return DreamListItem(date, title, description);
   }
@@ -164,7 +196,7 @@ Future<List<DailyLogData>> getSleepData(String username) async {
           (querySnapshot) {
             String title;
         for(var docSnapShot in querySnapshot.docs){
-          title = docSnapShot.get(DREAM_TITLE);
+          title = docSnapShot.get(DREAM_TITLE_FIELD);
           if(title.isNotEmpty){ // don't grab dreams that don't have titles
             data.add(createDreamFromDatabase(docSnapShot));
           }
@@ -182,7 +214,7 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     final docRef = await database.where("Username", isEqualTo: username).get().then(
       (querySnapshot) {
         for (var docSnapShot in querySnapshot.docs) {
-          title = docSnapShot.get(DREAM_TITLE);
+          title = docSnapShot.get(DREAM_TITLE_FIELD);
           month = docSnapShot.get(MONTH_FIELD);
           day = docSnapShot.get(DAY_FIELD);
           year = docSnapShot.get(YEAR_FIELD);
@@ -191,7 +223,7 @@ Future<List<DailyLogData>> getSleepData(String username) async {
               day == date.day &&
               year == date.year) {
             // don't grab dreams that don't have titles
-            description = docSnapShot.get(DREAM_DESCRIPTION);
+            description = docSnapShot.get(DREAM_DESCRIPTION_FIELD);
             break;
           }
         }
