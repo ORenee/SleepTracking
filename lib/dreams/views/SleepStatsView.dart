@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/views/DailyLogView.dart';
-import 'package:units/dreams/views/AddDreamView.dart';
 import 'package:units/dreams/views/DreamsView.dart';
-import 'package:units/dreams/views/SleepLogView.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import '../presenter/SleepStatsPresenter.dart';
 import '../utils/Constants.dart';
@@ -55,7 +53,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
               future: getStatsData(), // populate sleep stats from database
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  print("Error with getting sleep data from database");
+                  print("Error in sleepstatsview");
                 }
                 return Container(
                     margin: const EdgeInsets.all(25.0),
@@ -89,47 +87,7 @@ class _SleepStatsPageState extends State<SleepStatsPage>
               child: Center(
                 child: Column(
                   children: <Widget>[
-                    Text('Sleep Journal',
-                        style: TextStyle(
-                          // your text
-                            fontSize: 26.0,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black)),
-                    SizedBox(height: 40),
-                    PrimaryButton(
-                      title: "Add dream",
-                      onPress: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => AddDreamsPage(new DreamsPresenter(), 0)));
-                      },
-                    ),
-                    SizedBox(height: 40),
-                    PrimaryButton(
-                      title: "View",
-                      onPress: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    DreamsPage(new DreamsPresenter())));
-                      },
-                    ), // your button beneath text
-                  ],
-                ),
-              )),
-          Container(
-            // health info box
-              margin: const EdgeInsets.all(25.0),
-              padding: const EdgeInsets.all(15.0),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-              ),
-              child: Center(
-                child: Column(
-                  children: <Widget>[
-                    Text('Health Information',
+                    Text('Dreams',
                         style: TextStyle(
                           // your text
                             fontSize: 26.0,
@@ -139,12 +97,22 @@ class _SleepStatsPageState extends State<SleepStatsPage>
                     PrimaryButton(
                       title: "View",
                       onPress: () {
-                        // TODO: navigate to view health info page
                         Navigator.push(
                             context,
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    SleepStatsPage(new SleepStatsPresenter())));
+                                    DreamsPage(new DreamsPresenter())));
+                      },
+                    ),
+                    SizedBox(height: 40),
+                    PrimaryButton(
+                      title: "Add Dream",
+                      onPress: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    DreamsPage(DreamsPresenter())));
                       },
                     ),
                   ],

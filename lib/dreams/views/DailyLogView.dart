@@ -7,6 +7,8 @@ import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/HealthData.dart';
 import 'package:units/dreams/viewmodel/SleepData.dart';
 import 'package:units/dreams/views/DailyJournalLogView.dart';
+import 'package:units/dreams/views/DreamLogView.dart';
+import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/HealthLogView.dart';
 import 'package:units/dreams/views/SleepLogView.dart';
 
@@ -20,8 +22,9 @@ class DailyLogPage extends StatefulWidget {
   final DailyLogPresenter presenter;
   final DateTime date;
   final String username;
+  final int initialIndex;
 
-  DailyLogPage(this.presenter, this.date, this.username) : super();
+  DailyLogPage(this.presenter, this.date, this.username, [this.initialIndex = 1]) : super();
 
   @override
   _DailyLogPageState createState() => _DailyLogPageState();
@@ -37,7 +40,7 @@ class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      initialIndex: 1,
+      initialIndex: this.widget.initialIndex,
       length: 3,
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(), // Tap anywhere to get rid of keyboard
@@ -50,7 +53,8 @@ class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
               tabs: [
                 Tab(icon: Icon(Icons.library_books)), // Daily journal
                 Tab(icon: Icon(Icons.bed)), // Sleep data
-                Tab(icon: Icon(Icons.monitor_heart)), // Health data
+                Tab(icon: Icon(Icons.monitor_heart)), // Health data,
+                Tab(icon: Icon(Icons.cloud)), // Dream data
               ],
             ),
           ),
@@ -99,6 +103,7 @@ class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
                     DailyJournalLogPage([], (newData) {}),
                     SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(log, newData);}),
                     HealthLogPage(log.healthData, (newData) { widget.presenter.onHealthLogClicked(log, newData);}),
+                    DreamLogPage(log.dreamData, (newData) { widget.presenter.onDreamLogClicked(log, newData);}),
                   ],
                 );
               }

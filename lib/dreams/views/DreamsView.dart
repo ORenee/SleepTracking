@@ -1,12 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
-import 'package:units/dreams/viewmodel/Dream.dart';
-import 'package:units/dreams/views/AddDreamView.dart';
+import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
+import 'package:units/dreams/viewmodel/DreamListItem.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
+import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import '../presenter/DailyLogPresenter.dart';
+import '../viewmodel/DailyLogData.dart';
 import '../views/components/CustomWidgets.dart';
+import 'DailyLogView.dart';
 
 class DreamsPage extends StatefulWidget {
   final DreamsPresenterBase presenter;
@@ -22,17 +27,21 @@ class DreamsView {
 }
 
 class _DreamsState extends State<DreamsPage> implements DreamsView {
-  List<Dream> dreams = <Dream>[];
+  List<DreamListItem> dreams = <DreamListItem>[];
 
   @override
   Future<void> getDreams() async {
-    dreams = await this.widget.presenter.getDreams();
+    dreams = await this.widget.presenter.getDreams("katie sjobeck");
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: navBar("Dreams", context),
+        appBar: navBar("Dreams", context,
+            onPress: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => SleepStatsPage(SleepStatsPresenter())));
+            }
+        ),
         endDrawer: hamburgerMenu(context),
         backgroundColor: AppColors.lightPink,
         body: ListView(children: [
@@ -46,7 +55,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
-                                  AddDreamsPage(this.widget.presenter, 0)));
+                                  DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 3)));
                     },
                     title: "Add dream",
                   ))),
@@ -54,7 +63,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
               future: getDreams(), // populate dreams from database
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  print("Error with getting dreams from database");
+                  print("Error in dreamsview");
                 }
                 return Container(
                     margin: const EdgeInsets.all(25.0),
@@ -89,12 +98,12 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                   MaterialPageRoute(
                                                       builder: (context) =>
                                                           DreamDetailsPage(
-                                                              new DreamsPresenter(), 1)));
+                                                              new DreamsPresenter(), dream.date)));
                                             },
                                             child: Row(
                                               children: [
                                                 Text(
-                                                  dream.getDateFormattedShort(),
+                                                  DateFormat("M/d").format(dream.date),
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                       fontSize: 20,
@@ -105,7 +114,7 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                                                     width: 250,
                                                     child: Expanded(
                                                         child: Text(
-                                                      dream.getTitle(),
+                                                      dream.title,
                                                       textAlign: TextAlign.end,
                                                       overflow:
                                                           TextOverflow.ellipsis,

@@ -28,3 +28,5 @@ const CAFFEINE_CONSUMED_FIELD = "Caffeine Consumed";
 const SUGAR_CONSUMED_FIELD = "Sugar Consumed";
 const HOURS_EXERCISED_FIELD = "Hours Exercised";
 const MINUTES_EXERCISED_FIELD = "Minutes Exercised";
+const DREAM_TITLE = "Dream Title";
+const DREAM_DESCRIPTION = "Dream Description";
