@@ -25,6 +25,8 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
 
   @override
   Widget build(BuildContext context) {
+    TextEditingController _titleController = TextEditingController(text: widget.journalEntry.title);
+    TextEditingController _descriptionController = TextEditingController(text: widget.journalEntry.description);
 
     return Padding(
       padding: EdgeInsets.only(left: 20, right: 20, bottom: 10, top: 10),
@@ -44,6 +46,7 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
               decoration: InputDecoration(
                 border: OutlineInputBorder(),
               ),
+              controller: _titleController,
             ),
             Padding(padding: EdgeInsets.all(10)),
             Text('Description'),
@@ -56,6 +59,7 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
                   decoration: InputDecoration(
                     border: OutlineInputBorder(),
                   ),
+                  controller: _descriptionController,
                 )
             ),
             Padding(padding: EdgeInsets.all(10)),
@@ -73,7 +77,7 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
             Padding(padding: EdgeInsets.all(10)),
             Row(
               children: [
-                PrimaryButton(title: 'Log Journal Entry', onPress: () { widget.onLogClicked(); }),
+                PrimaryButton(title: 'Save Journal Entry', onPress: () { widget.onLogClicked(); }),
                 Padding(padding: EdgeInsets.all(10)),
                 PrimaryButton(title: 'Delete', onPress: () { widget.onDeleteClicked(); }),
               ],

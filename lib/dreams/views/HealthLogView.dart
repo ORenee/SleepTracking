@@ -101,7 +101,7 @@ class _HealthLogPageState extends State<HealthLogPage> implements HealthLogView 
             ),
             Padding(padding: EdgeInsets.all(20)),
             PrimaryButton(
-              title: "Log Health Data",
+              title: "Save Health Data",
               onPress: () {
                 widget.onLogClicked(widget.healthData);
                 Navigator.of(context)

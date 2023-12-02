@@ -30,86 +30,99 @@ class DailyLogPage extends StatefulWidget {
   _DailyLogPageState createState() => _DailyLogPageState();
 }
 
-class _DailyLogPageState extends State<DailyLogPage> implements DailyLogView {
+class _DailyLogPageState extends State<DailyLogPage> with SingleTickerProviderStateMixin implements DailyLogView {
   DailyLogData log = DailyLogData.empty();
+  late TabController _tabController;
+  final List<String> titleList = ["Journal", "Sleep", "Health", "Dreams"];
+  late String currentTitle;
 
   Future<void> getDailyLogData() async {
     log = await widget.presenter.getDailyLog(widget.date, widget.username);
   }
 
   @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 4, initialIndex: widget.initialIndex, vsync: this);
+    _tabController.addListener(() { changeTitle(); });
+    currentTitle = titleList.elementAt(widget.initialIndex);
+  }
+
+  // This function is called, every time active tab is changed to update the nav bar title
+  void changeTitle() {
+    setState(() {
+      // get index of active tab & change current appbar title
+      currentTitle = titleList[_tabController.index];
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      initialIndex: this.widget.initialIndex,
-      length: 3,
-      child: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(), // Tap anywhere to get rid of keyboard
-        child: Scaffold(
-          appBar: navBar(
-            "Daily Log",
-            context,
-            tabBar: const TabBar(
-              indicatorColor: AppColors.green,
-              tabs: [
-                Tab(icon: Icon(Icons.library_books)), // Daily journal
-                Tab(icon: Icon(Icons.bed)), // Sleep data
-                Tab(icon: Icon(Icons.monitor_heart)), // Health data,
-                Tab(icon: Icon(Icons.cloud)), // Dream data
-              ],
-            ),
-          ),
-          bottomNavigationBar: BottomAppBar(
-            color: AppColors.darkGreen,
-            elevation: 5,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                IconButton(
-                  onPressed: (){
-                    Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return DailyLogPage(widget.presenter, widget.date.subtract(Duration(days: 1)), "katie sjobeck");
-                    }));
-                  },
-                  icon: Icon(Icons.arrow_back_outlined),
-                  color: AppColors.white,
-                ),
-                Text(
-                  DateFormat("EEEE MMMM d, y").format(widget.date),
-                  style: TextStyle(fontSize: 20, color: AppColors.white),
-                ),
-                IconButton(
-                  onPressed: (){
-                    Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                      return DailyLogPage(widget.presenter, widget.date.add(Duration(days: 1)), "katie sjobeck");
-                    }));
-                  },
-                  icon: Icon(Icons.arrow_forward_outlined),
-                  color: AppColors.white
-                ),
-              ],
-            ),
-          ),
-          endDrawer: hamburgerMenu(context),
-          resizeToAvoidBottomInset: false,
-          backgroundColor: AppColors.lightPink,
-          body: FutureBuilder(
-              future: getDailyLogData(),
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  print("Error with getting sleep data from database");
-                }
-                return TabBarView(
-                  children: [ // Pages must be in the same order as their corresponding tabs
-                    DailyJournalLogPage([], (newData) {}),
-                    SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(log, newData);}),
-                    HealthLogPage(log.healthData, (newData) { widget.presenter.onHealthLogClicked(log, newData);}),
-                    DreamLogPage(log.dreamData, (newData) { widget.presenter.onDreamLogClicked(log, newData);}),
-                  ],
-                );
-              }
+    return Scaffold(
+        appBar: navBar(
+          currentTitle,
+          context,
+          tabBar: TabBar(
+            controller: _tabController,
+            indicatorColor: AppColors.green,
+            tabs: [
+              Tab(icon: Icon(Icons.library_books)), // Daily journal
+              Tab(icon: Icon(Icons.bed)), // Sleep data
+              Tab(icon: Icon(Icons.monitor_heart)), // Health data,
+              Tab(icon: Icon(Icons.cloud)), // Dream data
+            ],
           ),
         ),
-      ),
-    );
+        bottomNavigationBar: BottomAppBar(
+          color: AppColors.darkGreen,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              IconButton(
+                onPressed: (){
+                  Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                    return DailyLogPage(widget.presenter, widget.date.subtract(Duration(days: 1)), "katie sjobeck");
+                  }));
+                },
+                icon: Icon(Icons.arrow_back_outlined),
+                color: AppColors.white,
+              ),
+              Text(
+                DateFormat("EEEE MMMM d, y").format(widget.date),
+                style: TextStyle(fontSize: 20, color: AppColors.white),
+              ),
+              IconButton(
+                onPressed: (){
+                  Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
+                    return DailyLogPage(widget.presenter, widget.date.add(Duration(days: 1)), "katie sjobeck");
+                  }));
+                },
+                icon: Icon(Icons.arrow_forward_outlined),
+                color: AppColors.white
+              ),
+            ],
+          ),
+        ),
+        endDrawer: hamburgerMenu(context),
+        resizeToAvoidBottomInset: false,
+        backgroundColor: AppColors.lightPink,
+        body: FutureBuilder(
+            future: getDailyLogData(),
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                print("Error with getting sleep data from database");
+              }
+              return TabBarView(
+                controller: _tabController,
+                children: [ // Pages must be in the same order as their corresponding tabs
+                  DailyJournalLogPage([], (newData) {}),
+                  SleepLogPage(log.sleepData, (newData) {widget.presenter.onSleepLogClicked(log, newData);}),
+                  HealthLogPage(log.healthData, (newData) { widget.presenter.onHealthLogClicked(log, newData);}),
+                  DreamLogPage(log.dreamData, (newData) { widget.presenter.onDreamLogClicked(log, newData);}),
+                ],
+              );
+            }
+        ),
+      );
   }
 }

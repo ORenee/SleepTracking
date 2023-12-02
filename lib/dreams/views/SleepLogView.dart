@@ -121,7 +121,7 @@ class _SleepLogPageState extends State<SleepLogPage> implements SleepLogView {
             ),
             Padding(padding: EdgeInsets.all(5)),
             PrimaryButton(
-              title: "Log Sleep Data",
+              title: "Save Sleep Data",
               onPress: () {
                 widget.onLogClicked(widget.sleepData);
                 Navigator.of(context)
@@ -210,7 +210,8 @@ class _TimesWokenUpCounterState extends State<TimesWokenUpCounter> {
               count++;
               widget.onCountChanged(count);
             },
-            icon: Icon(Icons.add_circle_outline))
+            icon: Icon(Icons.add_circle_outline)
+        )
       ],
     );
   }

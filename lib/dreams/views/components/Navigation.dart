@@ -2,9 +2,11 @@
 import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
+import 'package:units/dreams/viewmodel/JournalEntryData.dart';
 import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
 import 'package:units/dreams/views/calendar_view.dart';
+import 'package:units/dreams/views/components/DailyJournalEntry.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import '../../utils/Constants.dart';
 
