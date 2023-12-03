@@ -12,6 +12,8 @@ import '../presenter/DailyLogPresenter.dart';
 import '../viewmodel/DailyLogData.dart';
 import '../views/components/CustomWidgets.dart';
 import 'DailyLogView.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 
 class DreamsPage extends StatefulWidget {
   final DreamsPresenterBase presenter;
@@ -29,9 +31,19 @@ class DreamsView {
 class _DreamsState extends State<DreamsPage> implements DreamsView {
   List<DreamListItem> dreams = <DreamListItem>[];
 
+  final _auth = FirebaseAuth.instance;
+  dynamic user;
+  late String userEmail;
+
+  void getCurrentUserEmail() async {
+    user = _auth.currentUser!;
+    userEmail = user.email;
+  }
+
   @override
   Future<void> getDreams() async {
-    dreams = await this.widget.presenter.getDreams("katie sjobeck");
+    getCurrentUserEmail();
+    dreams = await this.widget.presenter.getDreams(userEmail);
   }
 
   @override
@@ -51,11 +63,12 @@ class _DreamsState extends State<DreamsPage> implements DreamsView {
                   alignment: Alignment.center,
                   child: PrimaryButton(
                     onPress: () {
+                      getCurrentUserEmail();
                       Navigator.push(
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
-                                  DailyLogPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck", 3)));
+                                  DailyLogPage(DailyLogPresenter(), DateTime.now(), userEmail, 3)));
                     },
                     title: "Add dream",
                   ))),
