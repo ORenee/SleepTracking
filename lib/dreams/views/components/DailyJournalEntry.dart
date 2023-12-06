@@ -80,7 +80,7 @@ class _DailyJournalEntryState extends State<DailyJournalEntry> {
             Text('Tags'),
             Padding(padding: EdgeInsets.all(5)),
             MultiSelectDialogField(
-              initialValue: tags,
+              initialValue: _selectedTags,
               dialogHeight: 200,
               items: tags,
               decoration: BoxDecoration(

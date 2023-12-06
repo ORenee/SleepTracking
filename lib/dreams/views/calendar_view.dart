@@ -7,6 +7,7 @@ import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 
 import '../utils/Constants.dart';
+import 'DailySummaryView.dart';
 
 class Calendar extends StatefulWidget {
   const Calendar():super();
@@ -57,7 +58,7 @@ class _MyHomePageState extends State<Calendar> {
               });
             },
             onDaySelected: (date, events) {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), date, "katie sjobeck")));
+              Navigator.push(context, MaterialPageRoute(builder: (context) => DailySummaryPage(DailyLogPresenter(), date, "katie sjobeck")));
             },
             focusedDay: _focusedDay,
             firstDay: _firstDay,

@@ -21,7 +21,7 @@ class JournalEntryData {
         id = index,
         title = "",
         description = "",
-        tags = [];
+        tags = <JournalTag>[];
 
   // convert JournalEntryData to map for database storage
   Map<String, dynamic> toMap() {
