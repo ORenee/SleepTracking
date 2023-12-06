@@ -6,6 +6,8 @@ import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/DreamListItem.dart';
 import 'package:units/dreams/views/DreamsView.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 
 import '../presenter/DailyLogPresenter.dart';
 import '../utils/Constants.dart';
@@ -28,9 +30,19 @@ class DreamDetailsView {
 class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetailsView {
   DreamListItem dream = DreamListItem.empty();
 
+  final _auth = FirebaseAuth.instance;
+  dynamic user;
+  late String userEmail;
+
+  void getCurrentUserEmail() async {
+    user = _auth.currentUser!;
+    userEmail = user.email;
+  }
+
   @override
   Future<void> getDream() async {
-    dream = await this.widget.presenter.getDream("katie sjobeck", this.widget.id);
+    getCurrentUserEmail();
+    dream = await this.widget.presenter.getDream(userEmail, this.widget.id);
   }
 
   @override
@@ -68,7 +80,8 @@ class _DreamDetailsState extends State<DreamDetailsPage> implements DreamDetails
                               Spacer(),
                               IconButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), dream.date, "katie sjobeck", 3)));
+                                  getCurrentUserEmail();
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), dream.date, userEmail, 3)));
                                 },
                                 icon: Icon(Icons.edit),
                                 iconSize: 20,

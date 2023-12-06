@@ -10,6 +10,7 @@ import 'package:units/dreams/views/calendar_view.dart';
 import 'package:units/dreams/views/components/DailyJournalEntry.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import '../../utils/Constants.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 // Can specify a specific page to navigate back to using onPress.
 // If a page is not specified, it just goes back to the last page you visited
@@ -78,8 +79,20 @@ Drawer hamburgerMenu(BuildContext context) {
           ),
           title: const Text('View Sleep Data'),
           onTap: () {
+
+            final _auth = FirebaseAuth.instance;
+            dynamic user;
+            late String userEmail;
+
+            void getCurrentUserEmail() async {
+              user = _auth.currentUser!;
+              userEmail = user.email;
+            }
+
+            getCurrentUserEmail();
+
             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-              return DailySummaryPage(DailyLogPresenter(), DateTime.now(), "katie sjobeck");
+              return DailyLogPage(DailyLogPresenter(), DateTime.now(), userEmail);
             }));
           },
         ),

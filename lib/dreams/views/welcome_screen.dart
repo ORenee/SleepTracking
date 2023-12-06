@@ -23,12 +23,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     Navigator.pushNamed(context, 'login_screen');
                   },
                 ),
-                PrimaryButton(
-                    title: 'Register',
-                    onPress: () {
-                      Navigator.pushNamed(context, 'registration_screen');
-                    }),
-              ]),
+                Padding(
+                padding: EdgeInsets.only(top: 8),
+                  child: PrimaryButton(
+                      title: 'Register',
+                      onPress: () {
+                        Navigator.pushNamed(context, 'registration_screen');
+                      }),
+                )]),
         )
     );
   }

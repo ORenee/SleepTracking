@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DailyLogPresenter.dart';
 import 'package:units/dreams/views/DailyLogView.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 
 import '../utils/Constants.dart';
 import 'DailySummaryView.dart';
@@ -26,6 +28,15 @@ class _MyHomePageState extends State<Calendar> {
 
   int getHashCode(DateTime key){
     return key.day * 1000000 + key.month * 10000 + key.year;
+  }
+
+  final _auth = FirebaseAuth.instance;
+  dynamic user;
+  late String userEmail;
+
+  void getCurrentUserEmail() async {
+    user = _auth.currentUser!;
+    userEmail = user.email;
   }
 
   @override
@@ -58,7 +69,8 @@ class _MyHomePageState extends State<Calendar> {
               });
             },
             onDaySelected: (date, events) {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => DailySummaryPage(DailyLogPresenter(), date, "katie sjobeck")));
+              getCurrentUserEmail();
+              Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), date, userEmail)));
             },
             focusedDay: _focusedDay,
             firstDay: _firstDay,

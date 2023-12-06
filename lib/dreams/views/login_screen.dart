@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'components/CustomWidgets.dart';
 import 'package:flutter/material.dart';
+import 'components/Constants.dart';
 
 //code for designing the UI of our text field where the user writes his email id or password
 
@@ -12,11 +13,11 @@ const kTextFieldDecoration = InputDecoration(
       borderRadius: BorderRadius.all(Radius.circular(32.0)),
     ),
     enabledBorder: OutlineInputBorder(
-      borderSide: BorderSide(color: Colors.lightBlueAccent, width: 1.0),
+      borderSide: BorderSide(color: Color.fromRGBO(251, 96, 127, 1), width: 1.0),
       borderRadius: BorderRadius.all(Radius.circular(32.0)),
     ),
     focusedBorder: OutlineInputBorder(
-      borderSide: BorderSide(color: Colors.lightBlueAccent, width: 2.0),
+      borderSide: BorderSide(color: Color.fromRGBO(251, 96, 127, 1), width: 2.0),
       borderRadius: BorderRadius.all(Radius.circular(32.0)),
     ));
 
@@ -35,6 +36,14 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+        appBar: AppBar(
+          backgroundColor: AppColors.darkGreen,
+          leading: BackButton(
+            color: Colors.white,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          title: Text("Go Back"),
+        ),
         body: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.0),
