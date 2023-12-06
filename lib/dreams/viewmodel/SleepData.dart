@@ -67,7 +67,7 @@ class SleepData {
   }
 
   void setWakeUpTime(TimeOfDay newWakeUp){
-    this.bedTime = newWakeUp;
+    this.wakeUpTime = newWakeUp;
   }
 
   Duration getTimeAsleep(){

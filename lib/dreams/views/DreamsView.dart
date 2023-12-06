@@ -6,7 +6,7 @@ import 'package:units/dreams/presenter/SleepStatsPresenter.dart';
 import 'package:units/dreams/viewmodel/DreamListItem.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
 import 'package:units/dreams/views/SleepStatsView.dart';
-import 'package:units/dreams/views/components/Constants.dart';
+import 'package:units/dreams/utils/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 import '../presenter/DailyLogPresenter.dart';
 import '../viewmodel/DailyLogData.dart';

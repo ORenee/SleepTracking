@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/DreamData.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
-import 'package:units/dreams/views/components/Constants.dart';
+import '../utils/Constants.dart';
 import '../views/components/CustomWidgets.dart';
 
 class DreamLogPage extends StatefulWidget {
@@ -27,71 +27,70 @@ class _DreamLogState extends State<DreamLogPage> implements DreamLogView {
   @override
   Widget build(BuildContext context) {
     _titleController = TextEditingController(text: widget.dreamData.title);
+    _titleController.selection = TextSelection.fromPosition(TextPosition(offset: _titleController.text.length));
     _descriptionController = TextEditingController(text: widget.dreamData.description);
+    _descriptionController.selection = TextSelection.fromPosition(TextPosition(offset: _descriptionController.text.length));
 
-    return Scaffold(
-        backgroundColor: AppColors.white,
-        body: ListView(children: [
-          Container(
-              margin: const EdgeInsets.all(25.0),
-              color: AppColors.white,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Text("Dreams",
-                      style: TextStyle(fontSize: 25, color: AppColors.black),
-                    ),
-                  ),
-                  // title
-                  Padding(padding: EdgeInsets.only(left: 15, right: 15, top: 15)),
-                  Text(
-                    "Title",
-                    style: TextStyle(fontSize: 20, color: AppColors.green),
-                  ),
-                  Padding(padding: EdgeInsets.all(5)),
-                  TextField(
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: 'Enter a title',
-                    ),
-                    controller: _titleController
-                  ),
+    return Container(
+      margin: const EdgeInsets.all(20.0),
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+          border: Border.all(color: AppColors.green, width: 2),
+          color: AppColors.white
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Title",
+            style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+          ),
+          Padding(padding: EdgeInsets.all(5)),
+          TextField(
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              hintText: 'Enter a title',
+            ),
+            controller: _titleController
+          ),
 
-                  // description
-                  Padding(padding: EdgeInsets.all(15)),
-                  Text(
-                    "Description",
-                    style: TextStyle(fontSize: 20, color: AppColors.green),
-                  ),
-                  Padding(padding: EdgeInsets.all(5)),
-                  TextField(
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      hintText: 'Describe your dream',
-                    ),
-                    maxLines: null,
-                    controller: _descriptionController
-                  ),
-
-                  // save button
-                  Padding(padding: EdgeInsets.all(15)),
-                  Center(
-                      child: PrimaryButton(
-                    title: "Save",
-                    onPress: () {
-                      widget.dreamData.title = _titleController.text;
-                      widget.dreamData.description = _descriptionController.text;
-                      widget.onLogClicked(widget.dreamData);
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) =>
-                                  DreamDetailsPage(new DreamsPresenter(), DateTime.now())));
-                    },
-                  )),
-                ],
-              ))
-        ]));
+          // description
+          Padding(padding: EdgeInsets.all(15)),
+          Text(
+            "Description",
+            style: TextStyle(fontSize: 20, color: AppColors.darkGreen),
+          ),
+          Padding(padding: EdgeInsets.all(5)),
+          Expanded(
+            child: TextField(
+              expands: true,
+              textAlignVertical: TextAlignVertical.top,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: 'Describe your dream'
+              ),
+              maxLines: null,
+              keyboardType: TextInputType.multiline,
+              controller: _descriptionController
+            ),
+          ),
+          // save button
+          Padding(padding: EdgeInsets.all(15)),
+          PrimaryButton(
+            title: "Save Dream",
+            onPress: () {
+              widget.dreamData.title = _titleController.text;
+              widget.dreamData.description = _descriptionController.text;
+              widget.onLogClicked(widget.dreamData);
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          DreamDetailsPage(new DreamsPresenter(), DateTime.now())));
+            },
+          ),
+        ],
+      )
+    );
   }
 }
