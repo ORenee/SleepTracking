@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/DreamData.dart';
 import 'package:units/dreams/views/DreamDetailsView.dart';
-import 'package:units/dreams/views/components/Constants.dart';
+import '../utils/Constants.dart';
 import '../views/components/CustomWidgets.dart';
 
 class DreamLogPage extends StatefulWidget {
@@ -27,7 +27,9 @@ class _DreamLogState extends State<DreamLogPage> implements DreamLogView {
   @override
   Widget build(BuildContext context) {
     _titleController = TextEditingController(text: widget.dreamData.title);
+    _titleController.selection = TextSelection.fromPosition(TextPosition(offset: _titleController.text.length));
     _descriptionController = TextEditingController(text: widget.dreamData.description);
+    _descriptionController.selection = TextSelection.fromPosition(TextPosition(offset: _descriptionController.text.length));
 
     return Container(
       margin: const EdgeInsets.all(20.0),

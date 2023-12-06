@@ -2,34 +2,28 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:units/dreams/utils/Constants.dart';
+import '../utils/JournalTag.dart';
 import '../viewmodel/JournalEntryData.dart';
 import 'components/DailyJournalEntry.dart';
 import 'components/Navigation.dart';
 
 class DailyJournalLogView {
-  void updateTitle(JournalEntryData entry, String newTitle) {}
-
-  void updateDescription(JournalEntryData entry, String newDescription) {}
-
   void createNewJournalEntry() {}
-
   void deleteJournalEntry(JournalEntryData entry) {}
 }
 
 class DailyJournalLogPage extends StatefulWidget {
   final Function(JournalEntryData data) onLogClicked;
-  //final Function(JournalEntryData deletedEntry) onDeleteClicked;
+  final Function(JournalEntryData deletedEntry) onDeleteClicked;
   final List<JournalEntryData> journalEntries;
 
-  DailyJournalLogPage(this.journalEntries, this.onLogClicked);
+  DailyJournalLogPage(this.journalEntries, this.onLogClicked, this.onDeleteClicked);
 
   @override
   _DailyJournalLogPageState createState() => _DailyJournalLogPageState();
 }
 
 class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements DailyJournalLogView {
-  //TODO: get these values from the database through the presenter, if this is a new log use these values otherwise use existing ones
-
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -55,10 +49,13 @@ class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements Da
                   else for(JournalEntryData entry in widget.journalEntries)
                     DailyJournalEntry(
                       entry,
-                      (title) { updateTitle(entry, title); },
-                      (description) { updateDescription(entry, description); },
                       () { widget.onLogClicked(entry); },
-                      () { deleteJournalEntry(entry); }
+                      () {
+                        // Removes entry from the database (if it exists)
+                        widget.onDeleteClicked(entry);
+                        // Removes entry from the UI
+                        deleteJournalEntry(entry);
+                      }
                     )
                 ]
               ),
@@ -72,30 +69,16 @@ class _DailyJournalLogPageState extends State<DailyJournalLogPage> implements Da
                 child: Center(child: Icon(Icons.edit_note, size: 30,)),
               ),
             )
-        ]
+          ]
         ),
       ),
     );
   }
 
   @override
-  void updateTitle(JournalEntryData entry, String newTitle) {
-    setState(() {
-      entry.title = newTitle;
-    });
-  }
-
-  @override
-  void updateDescription(JournalEntryData entry, String newDescription) {
-    setState(() {
-      entry.description = newDescription;
-    });
-  }
-
-  @override
   void createNewJournalEntry() {
     setState(() {
-      widget.journalEntries.add(JournalEntryData.empty());
+      widget.journalEntries.add(JournalEntryData.empty(widget.journalEntries.length));
     });
   }
 

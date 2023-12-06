@@ -14,6 +14,7 @@ class DailyLogPresenterBase {
   void onHealthLogClicked(DailyLogData dailyLogData, HealthData healthData) {}
   void onDreamLogClicked(DailyLogData dailyLogData, DreamData healthData) {}
   void onJournalEntryLogClicked(DailyLogData dailyLogData, JournalEntryData journalEntryData) {}
+  void onJournalEntryDeleteClicked(DailyLogData dailyLogData, JournalEntryData journalEntryData) {}
 }
 
 class DailyLogPresenter implements DailyLogPresenterBase {
@@ -50,7 +51,22 @@ class DailyLogPresenter implements DailyLogPresenterBase {
 
   @override
   void onJournalEntryLogClicked(DailyLogData dailyLogData, JournalEntryData journalEntryData) {
-    dailyLogData.journalEntries.add(journalEntryData);
+    int entryIndex = dailyLogData.journalEntries.indexWhere((element) => element.id == journalEntryData.id);
+    // if entry already exists edit the existing one, otherwise add a new entry
+    if(entryIndex == -1)
+      dailyLogData.journalEntries.add(journalEntryData);
+    else
+      dailyLogData.journalEntries[entryIndex] = journalEntryData;
+
     database.pushData(dailyLogData);
   }
+
+  @override
+  void onJournalEntryDeleteClicked(DailyLogData dailyLogData, JournalEntryData journalEntryData) {
+    int entryIndex = dailyLogData.journalEntries.indexWhere((element) => element.id == journalEntryData.id);
+    if(entryIndex != -1)
+      dailyLogData.journalEntries.removeAt(entryIndex);
+    database.pushData(dailyLogData);
+  }
+
 }

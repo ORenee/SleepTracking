@@ -31,5 +31,7 @@ const MINUTES_EXERCISED_FIELD = "Minutes Exercised";
 const DREAM_TITLE_FIELD = "Dream Title";
 const DREAM_DESCRIPTION_FIELD = "Dream Description";
 const JOURNAL_ENTRIES_FIELD = "Journal Entries";
+const JOURNAL_ID_FIELD = "Entry ID";
 const JOURNAL_TITLE_FIELD = "Title";
 const JOURNAL_DESCRIPTION_FIELD = "Description";
+const JOURNAL_TAGS_FIELD = "Tags";

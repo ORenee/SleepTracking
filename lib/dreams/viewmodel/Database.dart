@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
+import 'package:units/dreams/utils/JournalTag.dart';
 import 'package:units/dreams/utils/Quality.dart';
 import 'package:units/dreams/utils/Constants.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
@@ -142,7 +143,6 @@ Future<List<DailyLogData>> getSleepData(String username) async {
     String dreamTitle = docSnapShot.get(DREAM_TITLE_FIELD);
     String dreamDescription = docSnapShot.get(DREAM_DESCRIPTION_FIELD);
 
-    //List<Map<int, dynamic>> mapJournalEntries =  docSnapShot.get(JOURNAL_ENTRIES_FIELD) as List<Map<int, dynamic>>;
     List<JournalEntryData> journalEntries = [];
 
     // database stores object arrays as a list of Maps
@@ -151,12 +151,19 @@ Future<List<DailyLogData>> getSleepData(String username) async {
             (int index) => Map<String,dynamic>
             .from(docSnapShot.get(JOURNAL_ENTRIES_FIELD).elementAt(index)));
 
-    mapJournalEntries.forEach(
-      (map) {
+    // convert Maps to JournalEntryData and and them to the list
+    mapJournalEntries.asMap().forEach(
+      (index, map) {
+        List<String> tagStrings = List<String>.from(map[JOURNAL_TAGS_FIELD]);
+        List<JournalTag> tags = [];
+        tagStrings.forEach((element) { tags.add(JournalTag.values.byName(element.toLowerCase())); });
+
         journalEntries.add(
           JournalEntryData(
+            index,
             map[JOURNAL_TITLE_FIELD],
-            map[JOURNAL_DESCRIPTION_FIELD]
+            map[JOURNAL_DESCRIPTION_FIELD],
+            tags,
           )
         );
       }

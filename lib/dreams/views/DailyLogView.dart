@@ -115,7 +115,7 @@ class _DailyLogPageState extends State<DailyLogPage> with SingleTickerProviderSt
               return TabBarView(
                 controller: _tabController,
                 children: [ // Pages must be in the same order as their corresponding tabs
-                  DailyJournalLogPage(log.journalEntries, (newData) { widget.presenter.onJournalEntryLogClicked(log, newData); }),
+                  DailyJournalLogPage(log.journalEntries, (newData) { widget.presenter.onJournalEntryLogClicked(log, newData); }, (deletedEntry) {widget.presenter.onJournalEntryDeleteClicked(log, deletedEntry); }),
                   SleepLogPage(log.sleepData, (newData) { widget.presenter.onSleepLogClicked(log, newData); }),
                   HealthLogPage(log.healthData, (newData) { widget.presenter.onHealthLogClicked(log, newData); }),
                   DreamLogPage(log.dreamData, (newData) { widget.presenter.onDreamLogClicked(log, newData); }),

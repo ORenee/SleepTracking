@@ -5,10 +5,10 @@ import 'package:units/dreams/presenter/DreamsPresenter.dart';
 import 'package:units/dreams/viewmodel/DailyLogData.dart';
 import 'package:units/dreams/viewmodel/DreamListItem.dart';
 import 'package:units/dreams/views/DreamsView.dart';
-import 'package:units/dreams/views/components/Constants.dart';
 import 'package:units/dreams/views/components/Navigation.dart';
 
 import '../presenter/DailyLogPresenter.dart';
+import '../utils/Constants.dart';
 import 'DailyLogView.dart';
 
 class DreamDetailsPage extends StatefulWidget {

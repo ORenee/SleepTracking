@@ -10,7 +10,6 @@ import 'package:units/dreams/views/components/DailyJournalEntry.dart';
 import 'package:units/dreams/views/schedule_view.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'dreams/views/components/Navigation.dart';
-import 'package:units/dreams/views/components/Constants.dart';
 import 'dreams/views/welcome_screen.dart';
 import 'dreams/views/login_screen.dart';
 import 'dreams/views/signup_screen.dart';
