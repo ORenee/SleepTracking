@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:units/dreams/utils/DataValadation.dart';
+import '../utils/Constants.dart';
 import 'components/CustomWidgets.dart';
-import 'components/Constants.dart';
 
 //code for designing the UI of our text field where the user writes his email id or password
 

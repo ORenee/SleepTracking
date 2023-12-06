@@ -92,7 +92,7 @@ Drawer hamburgerMenu(BuildContext context) {
             getCurrentUserEmail();
 
             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-              return DailyLogPage(DailyLogPresenter(), DateTime.now(), userEmail);
+              return DailySummaryPage(DailyLogPresenter(), DateTime.now(), userEmail);
             }));
           },
         ),

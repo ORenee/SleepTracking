@@ -81,7 +81,7 @@ class _DailyLogPageState extends State<DailyLogPage> with SingleTickerProviderSt
             IconButton(
               onPressed: (){
                 Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                  return DailyLogPage(widget.presenter, widget.date.subtract(Duration(days: 1)), "katie sjobeck");
+                  return DailyLogPage(widget.presenter, widget.date.subtract(Duration(days: 1)), widget.username);
                 }));
               },
               icon: Icon(Icons.arrow_back_outlined),
@@ -94,7 +94,7 @@ class _DailyLogPageState extends State<DailyLogPage> with SingleTickerProviderSt
             IconButton(
               onPressed: (){
                 Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                  return DailyLogPage(widget.presenter, widget.date.add(Duration(days: 1)), "katie sjobeck");
+                  return DailyLogPage(widget.presenter, widget.date.add(Duration(days: 1)), widget.username);
                 }));
               },
               icon: Icon(Icons.arrow_forward_outlined),

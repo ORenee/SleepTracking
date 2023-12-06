@@ -59,7 +59,7 @@ class _DailySummaryPageState extends State<DailySummaryPage> {
                       IconButton(
                         onPressed: (){
                           Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                            return DailySummaryPage(widget.presenter, widget.date.subtract(Duration(days: 1)), "katie sjobeck");
+                            return DailySummaryPage(widget.presenter, widget.date.subtract(Duration(days: 1)), widget.username);
                           }));
                         },
                         icon: Icon(Icons.arrow_back_outlined),
@@ -71,7 +71,7 @@ class _DailySummaryPageState extends State<DailySummaryPage> {
                       IconButton(
                           onPressed: (){
                             Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context) {
-                              return DailySummaryPage(widget.presenter, widget.date.add(Duration(days: 1)), "katie sjobeck");
+                              return DailySummaryPage(widget.presenter, widget.date.add(Duration(days: 1)), widget.username);
                             }));
                           },
                           icon: Icon(Icons.arrow_forward_outlined),

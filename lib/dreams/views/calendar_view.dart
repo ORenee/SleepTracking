@@ -70,7 +70,7 @@ class _MyHomePageState extends State<Calendar> {
             },
             onDaySelected: (date, events) {
               getCurrentUserEmail();
-              Navigator.push(context, MaterialPageRoute(builder: (context) => DailyLogPage(DailyLogPresenter(), date, userEmail)));
+              Navigator.push(context, MaterialPageRoute(builder: (context) => DailySummaryPage(DailyLogPresenter(), date, userEmail)));
             },
             focusedDay: _focusedDay,
             firstDay: _firstDay,
